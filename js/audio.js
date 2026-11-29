@@ -47,15 +47,32 @@ function clip(text, overrides) {
   return buffers.get(id);
 }
 
-// Quietly download every clip once so the service worker has them for offline play.
-export async function warmCache() {
+// Clip ids for these lines (to download ahead of time, see warmCache).
+export async function clipIds(texts, profile) {
   await audioReady;
-  const catalog = await fetch('levels/index.json').then(r => r.json()).catch(() => []);
-  const maps = await Promise.all([...new Set(catalog.map(m => m.audioProfile).filter(Boolean))].map(voiceProfile));
-  const ids = [...maps.filter(Boolean).flatMap(m => Object.values(m)), ...Object.values(manifest), ...Object.values(tones)];
-  for (const id of new Set(ids)) {
-    try { await fetch(`audio/${id}.m4a`); } catch (e) { return; }
-  }
+  const overrides = await voiceProfile(profile);
+  return texts.filter(Boolean).map(t => (t.startsWith('♪') ? tones[t] : overrides?.[t] || manifest[t])).filter(Boolean);
+}
+
+// Quietly download clips that are not on the device yet, `first` ones (the newest adventures) before the rest,
+// so they play without waiting and work offline. Clips already in the service worker's permanent cache are
+// skipped without touching the network. One at a time, so it never competes with play for long.
+let warming = null;
+export function warmCache(first = []) {
+  warming = (warming || Promise.resolve()).then(async () => {
+    if (!('caches' in self)) return;
+    await audioReady;
+    const cache = await caches.open('momo-audio');
+    const catalog = await fetch('levels/index.json').then(r => r.json()).catch(() => []);
+    const maps = await Promise.all([...new Set(catalog.map(m => m.audioProfile).filter(Boolean))].map(voiceProfile));
+    const all = [...first, ...maps.filter(Boolean).flatMap(m => Object.values(m)), ...Object.values(manifest), ...Object.values(tones)];
+    for (const id of new Set(all)) {
+      const href = new URL(`audio/${id}.m4a`, location.href).href;
+      if (await cache.match(href)) continue;
+      try { await fetch(href); } catch (e) { return; }     // offline: try again next time
+    }
+  }).catch(() => {});
+  return warming;
 }
 
 // Start fetching/decoding clips ahead of time (e.g. everything an item may say).

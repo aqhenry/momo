@@ -1,6 +1,6 @@
 import { h, wait, stageItems } from './ui.js';
 import { store } from './store.js';
-import { speak, stopSpeaking, preload, warmCache, sfx, praise, retry } from './audio.js';
+import { speak, stopSpeaking, preload, warmCache, clipIds, sfx, praise, retry } from './audio.js';
 import { S, PRAISE, stageDone } from './phrases.js';
 import { BLOCKS, RARITY, blockURL, iconEl } from './blocks.js';
 import { answerXP, COMBO_XP, isCombo, levelOf, levelUpDrop, openChest, CHESTS, materialPack } from './rewards.js';
@@ -163,6 +163,8 @@ async function screenLevel(id) {
   const level = await loadLevel(id);
   const st = levelStats(level);
   const nextIdx = level.stages.findIndex(s => !store.stage(id, s.id)?.done);
+  // opening an adventure: make sure its voice clips are on the device (only missing ones are downloaded)
+  if (navigator.serviceWorker?.controller) clipIds(levelTexts(level), level.audioProfile).then(warmCache).catch(() => {});
 
   const board = h('div.map-board');
   const nodes = level.stages.map((s, i) => {
@@ -610,8 +612,47 @@ for (const t of ['stone', 'cobble', 'planks', 'dirt', 'grass']) {
 }
 initScene();
 Promise.all([measureFont(), document.fonts.load('24px Pixel'), document.fonts.load('32px Kai')]).catch(() => {}).then(route);
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js').then(() => setTimeout(warmCache, 4000)).catch(() => {});
+// Offline-first service worker (sw.js). Only on the published https site: local previews always load fresh files.
+// A new release downloads in the background; it is applied (one quick reload) only on the home screen, never
+// in the middle of a stage, so there is no need to close and reopen the app after publishing.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || localStorage.getItem('momo.sw') === '1')) {
+  const onHome = () => ['', '#', '#/'].includes(location.hash);
+  const whenHome = fn => {
+    if (onHome()) return fn();
+    const check = () => { if (onHome()) { window.removeEventListener('hashchange', check); fn(); } };
+    window.addEventListener('hashchange', check);
+  };
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloading) return;
+    whenHome(() => { if (!reloading) { reloading = true; location.reload(); } });
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    const apply = () => whenHome(() => reg.waiting?.postMessage('skipWaiting'));
+    if (reg.waiting) apply();
+    reg.addEventListener('updatefound', () => {
+      const w = reg.installing;
+      w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) apply(); });
+    });
+    // look for a new release whenever the app comes back to the front
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+    setTimeout(async () => {
+      // the newest two adventures' clips first, then everything else not yet on the device
+      const index = await loadIndex().catch(() => []);
+      const first = [];
+      for (const meta of index.slice(0, 2)) {
+        const lv = await loadLevel(meta.id).catch(() => null);
+        if (lv) first.push(...await clipIds(levelTexts(lv), lv.audioProfile));
+      }
+      warmCache(first);
+    }, 4000);
+  }).catch(() => {});
+}
+
+// Everything an adventure may say (for downloading its clips ahead of time).
+function levelTexts(level) {
+  return [level.intro, ...Object.values(level.speech || {}), ...Object.values(S), ...level.stages.flatMap(s => s.items.flatMap(itemTexts))];
 }
 
 // 1..99 in Chinese numerals: 十一, 二十, 二十三 (chapter labels; a plain lookup stopped at 十)
