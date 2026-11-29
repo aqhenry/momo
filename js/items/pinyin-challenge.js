@@ -1,6 +1,6 @@
 // jqx practice: find letters, assemble spoken components, and write from sound.
 import { h, shuffle, shake, promptEl } from '../ui.js';
-import { gridSVG, joinSounds, stripTone, toneOf, withTone } from '../pinyin.js';
+import { gridSVG, joinSounds, stripTone, toneOf, withTone, INITIALS as ALL_INITIALS } from '../pinyin.js';
 import { spriteEl } from '../sprites.js';
 import { sfx, speak, stopSpeaking } from '../audio.js';
 import { S } from '../phrases.js';
@@ -169,9 +169,11 @@ export function renderDictation(root, item, ctx) {
   };
   paint();
 
+  // initial (any of pinyin.js INITIALS, so two-letter zh / ch / sh count too) + only vowels; the initial is optional when `bare`
   function hasLetters() {
     const s = stripTone(got[active]);
-    return /[aoeiuü]$/.test(s) && (bare ? /^[a-z]*[aoeiuü]+$/.test(s) : /^[^aoeiuü][aoeiuü]+$/.test(s));
+    const ini = ALL_INITIALS.find(i => s.startsWith(i) && s.length > i.length) || '';
+    return (ini || bare) && /^[aoeiuü]+$/.test(s.slice(ini.length));
   }
 
   function paint() {
@@ -201,7 +203,7 @@ export function renderDictation(root, item, ctx) {
       const keys = h(`div.dictation-keys.steps${letters === vowels && rows.length > 1 ? '.vowels' : ''}`);
       for (const letter of letters) keys.append(h('button.letter-key.py', {
         'aria-label': letter, onclick: () => {
-          if (locked || [...got[active]].length >= 4) return;
+          if (locked || [...got[active]].length >= 6) return;   // zhuang / chuang are six letters
           got[active] += letter;
           selectedTone = null;
           slots[active].classList.remove('try-again');

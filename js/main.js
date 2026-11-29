@@ -128,7 +128,7 @@ async function screenHome() {
     return h('button.world-row', { onclick: () => { sfx.tap(); go(`#/level/${meta.id}`); } },
       iconEl(meta.block || 'grass'),
       h('div.wr-text',
-        h('div.wr-tag', meta.chapter ? `第${'一二三四五六七八九十'[meta.chapter - 1]}大关 · ${meta.subject}` : meta.subject),
+        h('div.wr-tag', meta.chapter ? `第${cnNumber(meta.chapter)}大关 · ${meta.subject}` : meta.subject),
         h('div.wr-title', meta.title),
         h('div.wr-sub', meta.subtitle || '')),
       h('div.wr-progress', h('div', spriteEl('star'), ` ${st.stars}`), h('div', `${st.done}/${st.total}关`)));
@@ -612,4 +612,12 @@ initScene();
 Promise.all([measureFont(), document.fonts.load('24px Pixel'), document.fonts.load('32px Kai')]).catch(() => {}).then(route);
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').then(() => setTimeout(warmCache, 4000)).catch(() => {});
+}
+
+// 1..99 in Chinese numerals: 十一, 二十, 二十三 (chapter labels; a plain lookup stopped at 十)
+function cnNumber(n) {
+  const d = '零一二三四五六七八九';
+  if (n <= 10) return n === 10 ? '十' : d[n];
+  const t = Math.floor(n / 10), u = n % 10;
+  return `${t > 1 ? d[t] : ''}十${u ? d[u] : ''}`;
 }
