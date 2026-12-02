@@ -18,6 +18,8 @@ const fresh = () => ({
   stats: { crafted: 0, smelted: 0, fished: 0 },
   pets: {},       // pet id -> date tamed (workbench 宠物 tab)
   fishing: null,  // { start: xp when the line was cast }
+  bank: {},       // item key -> { box 0..5, due: day number, seen } (spaced review for the daily dungeon, js/battle.js)
+  daily: { last: null, streak: 0, best: 0, days: {} },   // daily dungeon check-ins (days: date -> stars)
 });
 
 let state = load();
@@ -124,6 +126,18 @@ export const store = {
   setFurnace(f) { state.furnace = f; save(); },
   setFishing(f) { state.fishing = f; save(); },
   tamePet(id) { state.pets[id] = new Date().toISOString(); save(); },
+  // an answer to a level question (first try or not) moves it up or down the review boxes
+  recordItem(key, firstTry, today) {
+    if (!key) return;
+    state.bank ||= {};
+    const b = state.bank[key] || { box: 1, due: today, seen: 0 };
+    b.seen++;
+    if (firstTry) { b.box = Math.min(5, b.box + 1); b.due = today + [1, 1, 2, 4, 8, 16][b.box]; }
+    else { b.box = 0; b.due = today + 1; }
+    state.bank[key] = b;
+    save();
+  },
+  setDaily(d) { state.daily = d; save(); },
   bump(stat, n = 1) { state.stats[stat] = (state.stats[stat] || 0) + n; save(); },
   claimTrophy(id) { state.trophies[id] = (state.trophies[id] || 0) + 1; save(); },
 

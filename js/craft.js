@@ -99,6 +99,10 @@ export const ACHIEVEMENTS = [
   { id: 'zoo-all', block: 'crown_block', title: '闯过国王的动物园' },
   { id: 'xuedi', block: 'easel_block', title: '会背《雪地里的小画家》' },
   { id: 'qiutian', block: 'autumn_block', title: '会背《秋天》' },
+  { id: 'streak-3', block: 'campfire_block', title: '每日副本连续打卡 3 天' },
+  { id: 'streak-7', block: 'lantern_block', title: '每日副本连续打卡 7 天' },
+  { id: 'streak-14', block: 'meteor_block', title: '每日副本连续打卡 14 天' },
+  { id: 'streak-30', block: 'aurora_block', title: '每日副本连续打卡 30 天' },
 ];
 
 const stagesDone = s => Object.values(s.progress).reduce((a, lv) => a + Object.values(lv).filter(x => x.done).length, 0);

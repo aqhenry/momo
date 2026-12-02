@@ -36,6 +36,13 @@ export const S = {
   writeConfirm: '是这个数吗？对就点它，不对就擦掉重写。',
   pointNext: '从左往右，一个词一个词地点。',
   fourSame: '这个算式已经写过了，换一个不一样的。',
+  battleStart: '怪物来了！答对题目就能打败它们。',
+  bossCome: '大怪物来了！连续答对，打败它！',
+  battleWin: '胜利！今天的副本打完啦！',
+  battleAgain: '今天的奖励已经领过了。这次是练习，也能拿到一点材料。',
+  mistakeMob: '这是一只错题怪，上次你在这里出过错，这次打败它！',
+  checkinMore: '又打卡成功啦，继续保持！',
+  checkin: k => (n => `连续打卡${n}天！`)(cn(k)),   // 1..12 recorded; longer streaks use checkinMore
   epicFind: '哇，开到了紫色的宝贝方块！',
   legendFind: '太厉害了，传说方块！',
   replayChest: '这一关玩过啦，奖励少一点哦。做新任务能拿到更好的宝箱！',

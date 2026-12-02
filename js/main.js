@@ -1,6 +1,7 @@
 import { h, wait, stageItems } from './ui.js';
 import { store } from './store.js';
-import { speak, stopSpeaking, preload, warmCache, clipIds, sfx, praise, retry } from './audio.js';
+import { speak, stopSpeaking, preload, warmCache, clipIds, voiceMap, sfx, praise, retry } from './audio.js';
+import { buildDaily, battleUI, finishDaily, showBattleReward, doneToday, weekDots, today, BOSS } from './battle.js';
 import { S, PRAISE, stageDone } from './phrases.js';
 import { BLOCKS, RARITY, blockURL, iconEl } from './blocks.js';
 import { answerXP, COMBO_XP, isCombo, levelOf, levelUpDrop, openChest, CHESTS, materialPack } from './rewards.js';
@@ -58,9 +59,22 @@ async function loadIndex() {
 async function loadLevel(id) {
   if (!levelCache[id]) {
     const meta = (await loadIndex()).find(l => l.id === id);
-    levelCache[id] = await fetch(meta.path).then(r => r.json());
+    const level = await fetch(meta?.path || `levels/${id}/level.json`).then(r => r.json());
+    // a stable key per question, for the spaced review that feeds the daily dungeon (js/battle.js)
+    level.stages.forEach(st => st.items.forEach((it, i) => { it._key = `${level.id}/${st.id}/${i}`; }));
+    levelCache[id] = level;
   }
   return levelCache[id];
+}
+
+// ---------- daily dungeon ----------
+async function screenBattle() {
+  const local = location.hostname === 'localhost';
+  const only = local ? new URLSearchParams(location.search).get('only') : null;   // test aid: ?only=choice
+  const { level, mobs } = await buildDaily({ loadIndex, loadLevel, profile: await voiceMap('jqx-b'), only });
+  if (local) window.__battle = level;
+  if (!level.stages[0].items.length) { go('#/'); return; }
+  await screenPlay('battle', 'daily', { level, mobs, onFinish: ({ stars }) => showBattleReward(app, finishDaily(stars), { go }) });
 }
 
 const starsText = n => '★'.repeat(n) + '☆'.repeat(3 - n);   // parent page
@@ -79,6 +93,7 @@ async function route() {
   app.className = '';
   try {
     if (name === 'level') await screenLevel(a);
+    else if (name === 'battle') await screenBattle();
     else if (name === 'play') await screenPlay(a, b);
     else if (name === 'build') await screenBuild();
     else if (name === 'book') screenBook();
@@ -147,6 +162,12 @@ async function screenHome() {
       h('div.home-main',
         h('div.mc-panel.worlds', h('div.panel-title', '冒险任务'), h('div.world-list', rows)),
         h('div.home-side',
+          h(`button.mc-btn.daily-btn${doneToday() ? '.done' : ''}`, { onclick: () => { sfx.tap(); go(`#/battle/${Date.now()}`); } },
+            picEl(`art:${BOSS}`, 'daily-boss'),
+            h('div.daily-text', h('div.daily-title', '每日副本'),
+              h('div.daily-sub', spriteEl('flame'), doneToday() ? `今天完成了 · 连续 ${store.state.daily.streak} 天` : `连续 ${store.state.daily?.streak || 0} 天`),
+              h('div.week-dots', weekDots())),
+            doneToday() ? h('span.daily-check', spriteEl('check')) : h('span.alert-dot', '!')),
           latest ? h('button.mc-btn.big.go', { onclick: () => { sfx.tap(); go(`#/level/${latest.id}`); } }, '开始冒险') : null,
           h('div.mc-panel',
             h('div.build-preview', preview.map(t => iconEl(t))),
@@ -213,8 +234,11 @@ async function screenLevel(id) {
 }
 
 // ---------- play ----------
-async function screenPlay(levelId, stageId) {
-  const level = await loadLevel(levelId);
+// opts (daily dungeon, js/battle.js): { level, mobs, onFinish } — a generated one-stage level fought as a battle
+async function screenPlay(levelId, stageId, opts = {}) {
+  const here = location.hash;
+  const level = opts.level || await loadLevel(levelId);
+  const ui = opts.mobs ? battleUI(opts.mobs) : null;
   const stageIdx = level.stages.findIndex(s => s.id === stageId);
   const stage = level.stages[stageIdx];
   const practice = level.rewardPolicy === 'practice';
@@ -253,11 +277,11 @@ async function screenPlay(levelId, stageId) {
     tapAfter = now + 240;
   }, true);
   app.append(h('div.screen',
-    topBar(kid ? iconBtn('back', pause) : backBtn(`#/level/${levelId}`, 'cross'), h('div.plate', picEl(stage.icon || 'sprite:pickaxe'), stage.title),
+    topBar(kid ? iconBtn('back', pause) : backBtn(`#/level/${levelId}`, 'cross'), ui ? ui.arena : h('div.plate', picEl(stage.icon || 'sprite:pickaxe'), stage.title),
       h('button.mc-btn.icon', { 'aria-label': '再听一次', onclick: () => say(current?._ask || current?.say || '') }, spriteEl('speaker'))),
     h('div.play-wrap',
       h('div.mc-panel.play-panel', body),
-      h('div.hud', challenge ? heartRow : null, xp, hotbar))));
+      h('div.hud', challenge ? (ui ? h('div.bt-hud', ui.player, heartRow) : heartRow) : null, xp, hotbar))));
 
   let current = null;
   let firstTry = 0;
@@ -266,7 +290,7 @@ async function screenPlay(levelId, stageId) {
   const earned = [];
   let paused = false, pendingNext = null, cooldownTimer = null;
   // the hearts rule is explained once per adventure (until a stage of it is finished), not before every stage
-  const explainHearts = challenge && !level.stages.some(s => store.stage(levelId, s.id)?.done);
+  const explainHearts = challenge && !ui && !level.stages.some(s => store.stage(levelId, s.id)?.done);
 
   function pause() {
     if (paused) return;
@@ -279,7 +303,7 @@ async function screenPlay(levelId, stageId) {
           if (pendingNext) { const resume = pendingNext; pendingNext = null; resume(); }
           else say(current?.say);
         } }, spriteEl('forward'), '继续玩'),
-        h('button.mc-btn', { onclick: () => go(`#/level/${levelId}`) }, spriteEl('map'), '回地图'))));
+        h('button.mc-btn', { onclick: () => go(ui ? '#/' : `#/level/${levelId}`) }, spriteEl('map'), ui ? '回首页' : '回地图'))));
     app.append(overlay);
     say(level.speech?.pause);
   }
@@ -297,15 +321,19 @@ async function screenPlay(levelId, stageId) {
     let attempts = 0, solved = false;
     const limit = triesFor(current);
     // the syllable a tone question is about, played on its own and clearly shaped (see tools/tone_build.py)
-    const snd = level.toneSounds && current.sound ? `♪${current.sound}` : null;
+    // a daily-dungeon question keeps the settings of the adventure it came from (writing pad, letter bank, tones)
+    const src = current._src || level;
+    const speech = { ...level.speech, ...src.speech };
+    const snd = src.toneSounds && current.sound ? `♪${current.sound}` : null;
+    const pre = ui?.show(i);            // a new monster (or the boss) arriving
     current._ask = [current.say, snd, snd];
     const ctx = {
       practice,
       challenge,
-      write: level.inputMode === 'write',
-      dictation: level.dictation,
-      toneSounds: !!level.toneSounds,
-      speech: level.speech || {},
+      write: src.inputMode === 'write',
+      dictation: src.dictation,
+      toneSounds: !!src.toneSounds,
+      speech,
       say: (t, fallback) => say(t, { fallback }),
       // a slip that is not an answer (tapping ahead while point-reading, repeating an equation): a gentle hint, no heart
       nudge(hint) {
@@ -322,6 +350,7 @@ async function screenPlay(levelId, stageId) {
           return;
         }
         sfx.wrong();
+        ui?.wrong();
         tapAfter = performance.now() + 1200;      // think before the next tap
         // show the pause: inputs dim and ignore touches until it is over (a tap that does nothing looks broken)
         body.classList.add('cooldown');
@@ -339,6 +368,8 @@ async function screenPlay(levelId, stageId) {
         solved = true;
         const first = attempts === 0 && !current._redo;
         if (first) firstTry++;
+        ui?.right(first);
+        if (!current._redo) store.recordItem(current._key, first, today());   // spaced review (js/battle.js)
         if (practice || first) streak++; else streak = 0;
         // XP instead of a block per answer; a full XP bar (level-up) gives one block.
         let gain = answerXP(current, practice || first);
@@ -375,7 +406,7 @@ async function screenPlay(levelId, stageId) {
         if (ups.length) lines.push(S.levelUp);
         await say(lines);
         await wait(350);
-        if (!body.isConnected || location.hash !== `#/play/${levelId}/${stageId}`) return;
+        if (!body.isConnected || location.hash !== here) return;
         advance(i);
       },
     };
@@ -384,6 +415,8 @@ async function screenPlay(levelId, stageId) {
       solved = true;
       body.classList.add('revealed');
       try { ctx.reveal?.(); } catch (e) { console.error(e); }
+      ui?.missed();
+      if (!current._redo) store.recordItem(current._key, false, today());
       slots[i].className = 'hb-slot missed';
       slots[i].replaceChildren(spriteEl('cross'));
       const again = !current._redo;
@@ -395,20 +428,21 @@ async function screenPlay(levelId, stageId) {
       }
       await say([again ? S.reveal : S.revealLast, snd, current.after]);
       await wait(600);
-      if (!body.isConnected || location.hash !== `#/play/${levelId}/${stageId}`) return;
+      if (!body.isConnected || location.hash !== here) return;
       advance(i);
     }
     preload(itemTexts(current), { profile: level.audioProfile });
     ITEM_TYPES[current.type](body, current, ctx);
     setTimeout(() => {
       if (!body.isConnected || current !== items[i] || paused) return;
+      if (ui && i === 0) { say([S.battleStart, pre, ...current._ask]); return; }
       if (explainHearts && i === 0) { say([S.challengeIntro, ...current._ask]); return; }
       if (current._redo && !items[i - 1]?._redo) { say([S.redo, ...current._ask]); return; }
       const guide = kid && (i === 0 || items[i - 1].type !== current.type)
-        ? current.type === 'dictation' ? level.speech.letters : current.type === 'pinyinLab' ? level.speech.labGuide
-          : level.inputMode === 'write' && i === 0 && ['calc', 'craft'].includes(current.type) ? level.speech.write : null
+        ? current.type === 'dictation' ? speech.letters : current.type === 'pinyinLab' ? speech.labGuide
+          : src.inputMode === 'write' && (i === 0 || items[i - 1]._src !== src) && ['calc', 'craft'].includes(current.type) ? speech.write : null
         : null;
-      say([...current._ask, guide]);
+      say([pre, ...current._ask, guide]);
     }, 350);
   }
 
@@ -426,7 +460,7 @@ async function screenPlay(levelId, stageId) {
       h('div.challenge-title', '生命值用完了'),
       h('div.pause-actions',
         h('button.mc-btn.go', { onclick: () => { overlay.remove(); route(); } }, spriteEl('forward'), '再挑战'),
-        h('button.mc-btn', { onclick: () => go(`#/level/${levelId}`) }, spriteEl('map'), '回地图'))));
+        h('button.mc-btn', { onclick: () => go(ui ? "#/" : `#/level/${levelId}`) }, spriteEl("map"), ui ? "回首页" : "回地图"))));
     setTimeout(() => { if (body.isConnected) { app.append(overlay); say(S.outOfHearts); } }, 900);
   }
 
@@ -434,6 +468,7 @@ async function screenPlay(levelId, stageId) {
     const total = baseTotal;
     const rate = firstTry / total;
     const stars = practice ? 3 : rate >= 0.9 ? 3 : rate >= 0.7 ? 2 : 1;
+    if (opts.onFinish) { opts.onFinish({ stars, firstTry, total, mistakes }); return; }
     const replay = !!store.stage(levelId, stageId)?.done;
     store.finishStage(levelId, stageId, { stars, firstTry, total, mistakes });
     const chest = openChest(stars, practice ? false : replay, level.blockSet);
@@ -652,7 +687,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || localStor
 
 // Everything an adventure may say (for downloading its clips ahead of time).
 function levelTexts(level) {
-  return [level.intro, ...Object.values(level.speech || {}), ...Object.values(S), ...level.stages.flatMap(s => s.items.flatMap(itemTexts))];
+  return [level.intro, ...Object.values(level.speech || {}), ...Object.values(S).filter(v => typeof v === 'string'), ...level.stages.flatMap(s => s.items.flatMap(itemTexts))];
 }
 
 // 1..99 in Chinese numerals: 十一, 二十, 二十三 (chapter labels; a plain lookup stopped at 十)

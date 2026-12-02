@@ -150,6 +150,11 @@ export const BLOCKS = {
   paint_block:      { name: '颜料方块', rarity: 2, set: 'snowpaint' },
   easel_block:      { name: '画架方块', rarity: 3, obtain: 'achieve' },
   autumn_block:     { name: '金秋方块', rarity: 3, obtain: 'achieve', glow: true },
+  // daily dungeon check-in streaks (js/battle.js)
+  campfire_block:   { name: '篝火方块', rarity: 2, obtain: 'achieve', glow: true },
+  lantern_block:    { name: '灯笼方块', rarity: 3, obtain: 'achieve', glow: true },
+  meteor_block:     { name: '流星方块', rarity: 3, obtain: 'achieve', glow: true },
+  aurora_block:     { name: '极光方块', rarity: 4, obtain: 'achieve', glow: true },
 };
 
 // blocks of a rarity that can drop in an adventure using `set` (base blocks always can)
@@ -594,6 +599,23 @@ Object.assign(PAINT, {
   autumn_block: (px, r) => each((x, y) => {
     const edge = x === 0 || y === 0 || x === 15 || y === 15;
     px(x, y, edge ? '#a05a18' : r() < 0.25 ? '#ffd23a' : r() < 0.3 ? '#e8502a' : '#f2a030');
+  }),
+  campfire_block: (px, r) => each((x, y) => {
+    const log = y > 11 && (Math.abs(x - y + 5) < 2 || Math.abs(x + y - 26) < 2);
+    const fl = y <= 11 && Math.abs(x - 7.5) < (12 - y) * 0.45 + 1;
+    px(x, y, log ? '#7a4a22' : fl ? (Math.abs(x - 7.5) < (12 - y) * 0.2 ? '#ffe066' : '#ff8a20') : shade([40, 36, 44], 0.9 + r() * 0.2));
+  }),
+  lantern_block: px => each((x, y) => {
+    const edge = x < 2 || x > 13 || y < 2 || y > 13, rib = x % 4 === 1;
+    px(x, y, y < 1 || y > 14 ? '#ffd23a' : edge ? '#b8202a' : rib ? '#e0303a' : '#ff6a3a');
+  }),
+  meteor_block: (px, r) => each((x, y) => {
+    const head = Math.hypot(x - 11, y - 4) < 2.2, tail = Math.abs((x - 11) + (y - 4)) < 1.4 && x < 11;
+    px(x, y, head ? '#fff6c8' : tail ? (x > 6 ? '#ffd23a' : '#ff8a20') : r() < 0.04 ? '#ffffff' : '#1a1a3a');
+  }),
+  aurora_block: px => each((x, y) => {
+    const band = Math.sin(x * 0.7) * 2 + y;
+    px(x, y, band < 5 ? '#2a1a5a' : band < 8 ? '#5ad8a0' : band < 10 ? '#5ab0e8' : band < 12 ? '#b06ae0' : '#1a1a3a');
   }),
   crown_block: px => each((x, y) => {
     const edge = x === 0 || y === 0 || x === 15 || y === 15;

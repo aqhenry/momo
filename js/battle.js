@@ -1,0 +1,268 @@
+// 每日副本 (daily dungeon): a short battle built from questions he has already met in the adventures.
+//   - Questions come from every adventure (except the first two, recorded in another voice), picked by a simple
+//     spaced-review schedule (state.bank, updated by every answer in the adventures too): questions he got
+//     wrong come back first as angry "错题怪", then ones that are due, then ones he has not reviewed yet,
+//     newer adventures a little more often. Simple 10-以内 sums get fresh numbers each time.
+//   - Each question is one exchange: a right answer is a sword hit (first try = critical), a wrong one is the
+//     monster's attack (a heart, as in challenge mode). Three monsters of two questions, then a boss of three.
+//   - Finishing it once a day is the check-in: streak (a missed day takes 2 off, never resets to zero),
+//     milestone blocks at 3 / 7 / 14 / 30 days, a chest by stars and a material pack. Replays the same day are
+//     practice: a small material pack only.
+import { h, shuffle } from './ui.js';
+import { store } from './store.js';
+import { picEl } from './pics.js';
+import { spriteEl } from './sprites.js';
+import { sfx, speak } from './audio.js';
+import { burst, banner } from './fx.js';
+import { S } from './phrases.js';
+import { BLOCKS, RARITY, iconEl } from './blocks.js';
+import { openChest, materialPack } from './rewards.js';
+
+export const MOBS = ['mob_slime', 'mob_mushroom', 'mob_ghost', 'mob_bat', 'mob_golem'];
+const MOB_NAMES = { mob_slime: '史莱姆', mob_mushroom: '蘑菇怪', mob_ghost: '小幽灵', mob_bat: '蝙蝠', mob_golem: '石头人', boss_slime_king: '史莱姆国王' };
+export const BOSS = 'boss_slime_king';
+const PROFILE = 'jqx-b';
+const QUIZ = new Set(['choice', 'calc', 'dictation', 'stroke', 'pinyinLab', 'letterHunt', 'order', 'blend', 'spell', 'craft', 'pattern', 'mathExplore', 'tapText']);
+const CAPS = { stroke: 1, dictation: 2, letterHunt: 1, order: 1, mathExplore: 1, tapText: 1, pinyinLab: 2 };
+const HARD = new Set(['dictation', 'stroke', 'pinyinLab', 'order', 'spell', 'mathExplore']);
+const PLAN = { 语文: 2, 数学: 2, 英语: 2 };   // regular questions per subject (one maths question is freshly generated)
+const BOSS_HP = 3, MOB_HP = 2;
+const STREAK_BLOCKS = [[3, 'streak-3', 'campfire_block'], [7, 'streak-7', 'lantern_block'], [14, 'streak-14', 'meteor_block'], [30, 'streak-30', 'aurora_block']];
+
+const pad2 = n => String(n).padStart(2, '0');
+export const dateKey = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+export const dayNum = (key = dateKey()) => Math.round(Date.parse(`${key}T00:00:00Z`) / 864e5);
+export const today = () => dayNum();
+export const doneToday = () => store.state.daily?.last === dateKey();
+
+// ---------- choosing questions ----------
+function subjectOf(meta, stage) {
+  if (meta.subject === '英语' || /^en/.test(stage.id)) return '英语';
+  if (meta.subject?.includes('数学')) return '数学';
+  return '语文';
+}
+
+const SIMPLE = /^(\d+)([+-])(\d+)=□$/;
+function freshSum(mathLines, src) {
+  const q = mathLines[Math.floor(Math.random() * mathLines.length)];
+  return { type: 'calc', eq: q.eq, say: q.say, pad: 9, _key: null, _src: src };
+}
+
+// Build today's dungeon as a one-stage level for the play screen (js/main.js screenPlay).
+// `only` (a question type) is a test aid for local previews: a dungeon of just that type.
+export async function buildDaily({ loadIndex, loadLevel, profile, only = null }) {
+  const index = await loadIndex();
+  const has = t => !t || !!profile[t];
+  const maxCh = Math.max(...index.map(m => m.chapter || 0));
+  const pool = [];
+  let mathSrc = null, speech = {};
+  for (const meta of index) {
+    if (meta.audioProfile !== PROFILE) continue;
+    const level = await loadLevel(meta.id);
+    const src = { dictation: level.dictation, toneSounds: level.toneSounds, inputMode: level.inputMode, speech: level.speech };
+    if (level.inputMode === 'write' && !mathSrc) mathSrc = src;
+    speech = { ...level.speech, ...speech };              // interaction lines (newest adventure wins)
+    level.stages.forEach(stage => stage.items.forEach((it, i) => {
+      if (!QUIZ.has(it.type) || !has(it.say) || !has(it.after) || (only && it.type !== only)) return;
+      pool.push({ it, key: `${level.id}/${stage.id}/${i}`, subject: subjectOf(meta, stage), recency: (meta.chapter || 1) / maxCh, src });
+    }));
+  }
+  const battle = await loadLevel('battle').catch(() => null);
+  const mathLines = (battle?.stages[0].items || []).filter(q => has(q.say));
+
+  const bank = store.state.bank || {};
+  const now = today();
+  const weight = c => {
+    const b = bank[c.key];
+    if (b && b.box === 0 && b.due <= now) return 8;          // got it wrong: 错题怪
+    if (b && b.due <= now) return 3;                          // due for review
+    if (!b) return 0.6 + c.recency;                           // not reviewed yet: newer adventures a bit more
+    return 0.15;                                              // reviewed recently and right
+  };
+  const used = new Set(), types = {};
+  const take = (cands, w = weight) => {
+    const ok = cands.filter(c => !used.has(c.key) && (types[c.it.type] || 0) < (CAPS[c.it.type] ?? 9));
+    let t = Math.random() * ok.reduce((a, c) => a + w(c), 0);
+    const c = ok.find(c => (t -= w(c)) < 0) || ok[0];
+    if (!c) return null;
+    used.add(c.key);
+    types[c.it.type] = (types[c.it.type] || 0) + 1;
+    return c;
+  };
+  const toItem = c => {
+    const it = { ...c.it, _key: c.key, _src: c.src, _angry: bank[c.key]?.box === 0 };
+    // a plain sum gets new numbers (its spoken question is one of the recorded battle lines)
+    const m = SIMPLE.exec(it.eq || '');
+    if (it.type === 'calc' && m && !it.scene && !it.accept && !it.mid && mathLines.length) {
+      const same = mathLines.filter(q => q.eq.includes(m[2]));
+      const q = same[Math.floor(Math.random() * same.length)] || mathLines[0];
+      Object.assign(it, { eq: q.eq, say: q.say, after: undefined });
+    }
+    return it;
+  };
+
+  const regular = [];
+  for (const [subject, n] of Object.entries(PLAN)) {
+    const cands = pool.filter(c => c.subject === subject);
+    for (let k = 0; k < n - (subject === '数学' ? 1 : 0); k++) { const c = take(cands); if (c) regular.push(toItem(c)); }
+  }
+  if (mathLines.length && !only) regular.push(freshSum(mathLines, mathSrc));
+  const boss = [];
+  for (let k = 0; k < BOSS_HP; k++) {
+    const c = take(pool, c => weight(c) * (HARD.has(c.it.type) ? 2.5 : 1));
+    if (c) boss.push(toItem(c));
+  }
+  const items = [...shuffle(regular), ...boss];
+  // monsters: two questions each, then the boss; a monster holding a 错题 question is angry
+  const mobs = [];
+  const nMobs = Math.ceil(regular.length / MOB_HP);
+  const kinds = shuffle([...MOBS]);
+  for (let k = 0; k < nMobs; k++) {
+    const qs = items.slice(k * MOB_HP, Math.min(regular.length, (k + 1) * MOB_HP));
+    mobs.push({ art: kinds[k % kinds.length], hp: qs.length, angry: qs.some(q => q._angry) });
+  }
+  mobs.push({ art: BOSS, hp: boss.length, boss: true });
+  return {
+    level: { id: 'battle', title: '每日副本', audioProfile: PROFILE, rewardPolicy: 'challenge', speech, stages: [{ id: 'daily', title: '每日副本', icon: `art:${BOSS}`, items }] },
+    mobs,
+  };
+}
+
+// ---------- the fight (drawn over the play screen) ----------
+export function battleUI(mobs) {
+  const arena = h('div.arena');
+  const player = h('div.bt-player', picEl('art:kid'), spriteEl('sword', 'bt-sword'));
+  let m = -1, left = 0;               // current monster, its questions left
+  const owner = [];                   // question index -> monster index
+  mobs.forEach((mob, k) => { for (let j = 0; j < mob.hp; j++) owner.push(k); });
+  let mobEl = null, bar = null;
+
+  function spawn(k) {
+    m = k;
+    const mob = mobs[k];
+    left = mob.hp;
+    bar = h('div.bt-hp', Array.from({ length: mob.hp }, () => h('span.seg')));
+    mobEl = h(`div.bt-mob${mob.boss ? '.boss' : ''}${mob.angry ? '.angry' : ''}`, picEl(`art:${mob.art}`));
+    arena.replaceChildren(h('div.bt-name', mob.angry ? `错题${MOB_NAMES[mob.art]}` : MOB_NAMES[mob.art]), mobEl, bar);
+    mobEl.animate([{ transform: 'translateY(-40px) scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.3,1.6,.6,1)' });
+  }
+  function seg(cls) {
+    const s = [...bar.children].find(x => !x.classList.contains('hit') && !x.classList.contains('miss'));
+    s?.classList.add(cls);
+    left--;
+    if (left <= 0) setTimeout(() => leave(cls === 'hit' || [...bar.children].some(x => x.classList.contains('hit'))), 650);
+  }
+  function leave(defeated) {
+    if (!mobEl?.isConnected) return;
+    if (defeated) {
+      const r = mobEl.getBoundingClientRect();
+      burst(mobs[m].boss ? 'amethyst' : 'slime', { x: r.left + r.width / 2, y: r.top + r.height / 2 }, mobs[m].boss ? 30 : 14);
+      mobEl.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(1.6)' }], { duration: 300, fill: 'forwards' });
+    } else mobEl.animate([{ transform: 'none' }, { transform: 'translateX(220px)', opacity: 0 }], { duration: 450, fill: 'forwards' });
+  }
+  function swing(first) {
+    const from = player.getBoundingClientRect(), to = mobEl.getBoundingClientRect();
+    const fly = spriteEl('sword', 'bt-fly');
+    document.body.append(fly);
+    const dx = to.left + to.width / 2 - from.left - from.width / 2, dy = to.top + to.height / 2 - from.top - from.height / 2;
+    fly.style.left = `${from.left + from.width / 2 - 24}px`;
+    fly.style.top = `${from.top + from.height / 2 - 24}px`;
+    fly.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: `translate(${dx}px,${dy}px) rotate(720deg)` }], { duration: 380, easing: 'ease-in' }).onfinish = () => {
+      fly.remove();
+      if (!mobEl?.isConnected) return;
+      mobEl.animate([{ filter: 'brightness(3)', transform: 'translateX(0)' }, { filter: 'none', transform: 'translateX(10px)' }, { transform: 'translateX(-8px)' }, { transform: 'none' }], { duration: 360 });
+      const dmg = h(`div.bt-dmg${first ? '.crit' : ''}`, first ? '暴击！' : '命中！');
+      arena.append(dmg);
+      dmg.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-36px)', opacity: 0 }], { duration: 900 }).onfinish = () => dmg.remove();
+      sfx.place();
+    };
+  }
+  return {
+    arena, player,
+    // returns a line to say before the question when a new monster arrives
+    show(i) {
+      const k = owner[i];
+      if (k === undefined) {               // a missed question coming back at the end: an angry ghost per question
+        mobs.push({ art: 'mob_ghost', hp: 1, angry: true });
+        owner[i] = mobs.length - 1;
+        spawn(owner[i]);
+        return null;
+      }
+      if (k !== m) { spawn(k); return mobs[k].boss ? S.bossCome : mobs[k].angry ? S.mistakeMob : null; }
+      return null;
+    },
+    right(first) { swing(first); setTimeout(() => seg('hit'), 380); },
+    wrong() {
+      if (!mobEl) return;
+      mobEl.animate([{ transform: 'none' }, { transform: 'translateY(40px) scale(1.25)' }, { transform: 'none' }], { duration: 380 });
+      player.animate([{ transform: 'none' }, { transform: 'translateX(-10px)', filter: 'brightness(2) sepia(1) hue-rotate(-50deg)' }, { transform: 'none' }], { duration: 380 });
+    },
+    missed() { seg('miss'); },
+  };
+}
+
+// ---------- the reward: check-in, chest, materials ----------
+export function finishDaily(stars) {
+  const d = { last: null, streak: 0, best: 0, days: {}, ...store.state.daily };
+  const key = dateKey(), first = d.last !== key;
+  const out = { first, stars, blocks: [], fresh: [], streakBlocks: [], pack: {} };
+  if (first) {
+    const gap = d.last ? dayNum(key) - dayNum(d.last) : 1;
+    d.streak = gap === 1 ? d.streak + 1 : Math.max(1, d.streak - 2);
+    d.best = Math.max(d.best, d.streak);
+    d.days = { ...d.days, [key]: stars };
+    d.last = key;
+    const chest = openChest(stars, false);
+    out.chest = chest.kind;
+    out.blocks = chest.blocks;
+    out.fresh = chest.blocks.map(b => store.addBlock(b));
+    for (const [n, id, block] of STREAK_BLOCKS) {
+      if (d.streak >= n && store.achieve(id)) out.streakBlocks.push({ block, n, isNew: store.addBlock(block) });
+    }
+    out.pack = materialPack(stars);
+    store.setDaily(d);
+  } else out.pack = materialPack(1);
+  for (const [b, n] of Object.entries(out.pack)) store.addBlock(b, n);
+  out.streak = d.streak;
+  return out;
+}
+
+// the last seven days as dots (done / not), today last
+export function weekDots() {
+  const days = store.state.daily?.days || {};
+  const t = dayNum();
+  return Array.from({ length: 7 }, (_, k) => {
+    const d = new Date((t - 6 + k) * 864e5);
+    const key = `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
+    return h(`span.day-dot${days[key] ? '.on' : ''}${k === 6 ? '.today' : ''}`, '日一二三四五六'[d.getUTCDay()]);
+  });
+}
+
+export function showBattleReward(app, r, { go, profile = PROFILE }) {
+  app.innerHTML = '';
+  const blocks = h('div.reward-blocks', [...r.blocks.map((b, i) => [b, r.fresh[i]]), ...r.streakBlocks.map(s => [s.block, s.isNew])].map(([b, isNew], k) => {
+    const rar = BLOCKS[b].rarity;
+    return h(`div.rb.r${rar}`, { style: { animationDelay: `${0.4 + k * 0.18}s` } },
+      h(`div.inv-slot.r${rar}`, iconEl(b), isNew ? h('span.new-tag', '新') : null),
+      h('div.rb-name', { style: { color: RARITY[rar].color } }, BLOCKS[b].name));
+  }));
+  const pack = h('div.reward-pack', h('span.pack-tag', '材料包'),
+    Object.entries(r.pack).map(([b, n]) => h('div.pack-item', h('div.inv-slot.r0', iconEl(b)), h('span.pack-n', `×${n}`))));
+  app.append(h('div.dim'), h('div.screen.center',
+    h('div.mc-panel.reward.battle-reward',
+      h('div.reward-title', '胜利！'),
+      h('div.bt-stars', [0, 1, 2].map(k => spriteEl('star', k < r.stars ? 'on' : 'off'))),
+      h('div.bt-win', picEl(`art:${BOSS}`, 'beaten'), spriteEl('sword', 'bt-sword big')),
+      h('div.streak-row', spriteEl('flame'), h('span.streak-n', `连续 ${r.streak} 天`), h('div.week-dots', weekDots())),
+      r.first ? null : h('div.reward-sub', '今天的奖励已经领过了，这次是练习'),
+      blocks, pack,
+      h('div.row-btns.reward-actions',
+        h('button.mc-btn.icon', { 'aria-label': '回首页', onclick: () => go('#/') }, spriteEl('back')),
+        h('button.mc-btn.go', { 'aria-label': '再打一次', onclick: () => go(`#/battle/${Date.now()}`) }, spriteEl('sword'))))));
+  const lines = [S.battleWin];
+  if (r.first) lines.push(r.streak <= 12 ? S.checkin(r.streak) : S.checkinMore);
+  else lines.push(S.battleAgain);
+  speak(lines, { profile });
+  sfx.chest();
+  r.streakBlocks.forEach((s, k) => setTimeout(() => { banner(s.block, `连续打卡 ${s.n} 天：${BLOCKS[s.block].name}`); sfx.chest(); }, 1500 + k * 1500));
+}

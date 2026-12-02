@@ -876,3 +876,45 @@ div.num-tile { display: flex; align-items: center; justify-content: center; }
 .pack-item { display: flex; align-items: center; gap: 5px; }
 .pack-item .inv-slot { width: 40px; height: 40px; }
 .pack-n { font-size: 18px; color: #fff; text-shadow: 1px 1px 0 #222; }
+
+/* ---------- daily dungeon (js/battle.js) ---------- */
+.daily-btn { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 96px; text-align: left; margin-bottom: 10px; width: 100%; }
+.daily-btn .daily-boss { width: 64px; height: 64px; }
+.daily-btn.done { filter: saturate(.75); }
+.daily-text { display: flex; flex-direction: column; gap: 3px; }
+.daily-title { font-size: 26px; }
+.daily-sub { font-size: 16px; display: flex; align-items: center; gap: 4px; color: #ffe9a8; }
+.daily-sub .sprite { width: 18px; height: 18px; }
+.daily-btn .alert-dot { top: 6px; right: 8px; }
+.daily-check { position: absolute; top: 6px; right: 8px; }
+.daily-check .sprite { width: 28px; height: 28px; }
+.week-dots { display: flex; gap: 3px; }
+.day-dot { width: 22px; height: 22px; font-size: 12px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.35); color: #bbb; }
+.day-dot.on { background: #f2a030; color: #3a2008; }
+.day-dot.today { box-shadow: 0 0 0 2px #fff; }
+
+.arena { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 220px; padding: 2px 18px 5px; background: rgba(20,20,30,.45); box-shadow: 0 0 0 3px rgba(0,0,0,.5); }
+.bt-name { font-size: 17px; color: #fff; text-shadow: 1px 1px 0 #000; line-height: 1; }
+.bt-mob .pic-art { width: 84px; height: 84px; image-rendering: pixelated; }
+.bt-mob.boss .pic-art { width: 100px; height: 100px; }
+.bt-mob.angry .pic-art { filter: hue-rotate(-80deg) saturate(1.6) drop-shadow(0 0 6px #ff3030); }
+.bt-hp { display: flex; gap: 3px; margin-top: 2px; }
+.bt-hp .seg { width: 36px; height: 11px; background: #e0303a; box-shadow: 0 0 0 2px #000; }
+.bt-hp .seg.hit { background: #3a3a3a; }
+.bt-hp .seg.miss { background: #7a7a7a; }
+.bt-dmg { position: absolute; top: 18px; right: -18px; font-size: 22px; color: #fff; text-shadow: 2px 2px 0 #000; pointer-events: none; }
+.bt-dmg.crit { color: #ffd23a; font-size: 28px; }
+.bt-hud { display: flex; align-items: center; gap: 10px; }
+.bt-player { position: relative; display: flex; align-items: flex-end; }
+.bt-player .pic-art { width: 60px; height: 60px; }
+.bt-sword { width: 34px; height: 34px; }
+.bt-sword.big { width: 56px; height: 56px; }
+.bt-fly { position: fixed; z-index: 50; width: 48px; height: 48px; pointer-events: none; }
+.battle-reward .bt-win { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.battle-reward .bt-win .beaten { width: 72px; height: 72px; filter: grayscale(.6); transform: rotate(-12deg); }
+.streak-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; }
+.streak-row .sprite { width: 26px; height: 26px; }
+.streak-n { font-size: 22px; color: #ffd23a; text-shadow: 2px 2px 0 #000; }
+.bt-stars { display: flex; justify-content: center; gap: 6px; }
+.bt-stars .sprite { width: 40px; height: 40px; }
+.bt-stars .sprite.off { filter: grayscale(1) brightness(.6); }

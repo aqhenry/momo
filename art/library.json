@@ -434,5 +434,29 @@
   "geese": {
     "zh": "大雁排成人字",
     "prompt": "大雁排成人字 (drawn in tools/art_draw.py)"
+  },
+  "mob_slime": {
+    "zh": "史莱姆",
+    "prompt": "史莱姆 (battle monster, drawn in tools/art_draw.py)"
+  },
+  "mob_mushroom": {
+    "zh": "蘑菇怪",
+    "prompt": "蘑菇怪 (battle monster, drawn in tools/art_draw.py)"
+  },
+  "mob_ghost": {
+    "zh": "小幽灵",
+    "prompt": "小幽灵 (battle monster, drawn in tools/art_draw.py)"
+  },
+  "mob_bat": {
+    "zh": "蝙蝠",
+    "prompt": "蝙蝠 (battle monster, drawn in tools/art_draw.py)"
+  },
+  "mob_golem": {
+    "zh": "石头人",
+    "prompt": "石头人 (battle monster, drawn in tools/art_draw.py)"
+  },
+  "boss_slime_king": {
+    "zh": "史莱姆国王",
+    "prompt": "史莱姆国王 (battle monster, drawn in tools/art_draw.py)"
   }
 }

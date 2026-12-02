@@ -47,6 +47,9 @@ function clip(text, overrides) {
   return buffers.get(id);
 }
 
+// line -> clip id map of a voice profile ({} if none)
+export async function voiceMap(profile) { return (await voiceProfile(profile)) || {}; }
+
 // Clip ids for these lines (to download ahead of time, see warmCache).
 export async function clipIds(texts, profile) {
   await audioReady;

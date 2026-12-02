@@ -706,6 +706,86 @@ def geese():
     return p.finish()
 
 
+# ---------- battle monsters (每日副本 / Boss) ----------
+def face(p, ex1, ex2, ey, mouth_y, angry=False):
+    p.rect((ex1, ey, ex1 + 2, ey + 2), '#ffffff', bevel=False); p.rect((ex2, ey, ex2 + 2, ey + 2), '#ffffff', bevel=False)
+    p.px([(ex1 + 1, ey + 1), (ex2 + 1, ey + 1)], '#1d1a22')
+    if angry:
+        p.line([(ex1 - 1, ey - 2), (ex1 + 2, ey - 1)], '#1d1a22'); p.line([(ex2 + 3, ey - 2), (ex2, ey - 1)], '#1d1a22')
+    p.line([((ex1 + ex2) // 2, mouth_y), ((ex1 + ex2) // 2 + 3, mouth_y)], '#1d1a22')
+
+
+@pic
+def mob_slime():
+    p = Pic()
+    p.layer(lambda d, c: d.rounded_rectangle((4, 9, 27, 29), radius=5, fill=c), '#5fd06a')
+    p.layer(lambda d, c: d.rounded_rectangle((8, 13, 23, 25), radius=3, fill=c), '#8fe89a', bevel=False)
+    p.px([(7, 11), (8, 11), (7, 12)], '#d8ffe0')
+    face(p, 10, 18, 16, 22)
+    return p.finish()
+
+
+@pic
+def mob_mushroom():
+    p = Pic()
+    p.rect((10, 16, 21, 27), '#f4e6c8')
+    p.rect((9, 27, 13, 29), '#8a5a2e'); p.rect((18, 27, 22, 29), '#8a5a2e')
+    p.layer(lambda d, c: d.pieslice((2, 2, 29, 26), 180, 360, fill=c), '#c84a9a')
+    for box in ((6, 6, 9, 9), (14, 4, 17, 7), (21, 7, 24, 10)):
+        p.ellipse(box, '#ffe0f4', bevel=False)
+    face(p, 11, 17, 18, 24)
+    return p.finish()
+
+
+@pic
+def mob_ghost():
+    p = Pic()
+    p.poly([(6, 12), (8, 5), (16, 2), (24, 5), (26, 12), (26, 29), (22, 26), (19, 29), (16, 26), (13, 29), (10, 26), (6, 29)], '#eef2ff')
+    p.poly([(26, 14), (30, 18), (26, 20)], '#eef2ff')
+    p.ellipse((10, 11, 14, 16), '#2a2a44', bevel=False); p.ellipse((18, 11, 22, 16), '#2a2a44', bevel=False)
+    p.px([(11, 12), (19, 12)], '#ffffff')
+    p.ellipse((14, 19, 18, 23), '#2a2a44', bevel=False)
+    return p.finish()
+
+
+@pic
+def mob_bat():
+    p = Pic()
+    p.poly([(15, 12), (2, 6), (5, 12), (1, 15), (7, 17), (6, 22), (15, 18)], '#6a4ab0')
+    p.poly([(17, 12), (30, 6), (27, 12), (31, 15), (25, 17), (26, 22), (17, 18)], '#6a4ab0')
+    p.ellipse((10, 9, 22, 24), '#8a6ad0')
+    p.poly([(11, 10), (12, 4), (15, 9)], '#8a6ad0'); p.poly([(21, 10), (20, 4), (17, 9)], '#8a6ad0')
+    p.px([(13, 14), (14, 14), (18, 14), (19, 14)], '#ffd23a')
+    p.px([(14, 19), (18, 19)], '#ffffff')
+    return p.finish()
+
+
+@pic
+def mob_golem():
+    p = Pic()
+    p.rect((5, 13, 26, 27), '#8a8f98')                                           # body
+    p.rect((3, 15, 7, 25), '#7a7f88'); p.rect((24, 15, 28, 25), '#7a7f88')       # arms
+    p.rect((9, 3, 22, 13), '#9aa0aa')                                            # head
+    p.rect((8, 27, 13, 30), '#6a6f78'); p.rect((18, 27, 23, 30), '#6a6f78')      # feet
+    for x, y in ((11, 17), (19, 21), (14, 23), (8, 20)):
+        p.px([(x, y), (x + 1, y)], '#5fd06a')                                    # moss
+    p.rect((11, 7, 13, 8), '#5ee0ff', bevel=False); p.rect((18, 7, 20, 8), '#5ee0ff', bevel=False)   # glowing eyes
+    p.line([(13, 11), (18, 11)], '#4a4f58')
+    return p.finish()
+
+
+@pic
+def boss_slime_king():
+    p = Pic()
+    p.layer(lambda d, c: d.rounded_rectangle((1, 9, 30, 31), radius=6, fill=c), '#9a5ad8')
+    p.layer(lambda d, c: d.rounded_rectangle((5, 13, 26, 27), radius=4, fill=c), '#b88ae8', bevel=False)
+    p.px([(4, 11), (5, 11), (4, 12)], '#f0e0ff')
+    p.poly([(7, 10), (7, 2), (11, 6), (16, 0), (21, 6), (25, 2), (25, 10)], '#ffcf30')      # crown
+    p.px([(16, 5)], '#e0303a'); p.px([(10, 8), (22, 8)], '#3f8fd8')
+    face(p, 9, 20, 16, 23, angry=True)
+    return p.finish()
+
+
 def main():
     names = sys.argv[1:] or [n for n in DRAW if not (ART / f'{n}.png').exists()]
     for n in names:

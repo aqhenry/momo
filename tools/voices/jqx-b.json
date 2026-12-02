@@ -11,7 +11,8 @@
     "math-week11",
     "yuwen-poems2",
     "english-u5",
-    "yuwen-snow"
+    "yuwen-snow",
+    "battle"
   ],
   "check_models": [
     "qwen/qwen3.8-omni-flash",
