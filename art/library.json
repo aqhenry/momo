@@ -458,5 +458,13 @@
   "boss_slime_king": {
     "zh": "史莱姆国王",
     "prompt": "史莱姆国王 (battle monster, drawn in tools/art_draw.py)"
+  },
+  "boss_golem_king": {
+    "zh": "石头巨人王",
+    "prompt": "石头巨人王 (battle boss, drawn in tools/art_draw.py)"
+  },
+  "boss_ink_squid": {
+    "zh": "墨水乌贼王",
+    "prompt": "墨水乌贼王 (battle boss, drawn in tools/art_draw.py)"
   }
 }

@@ -4,6 +4,9 @@
   "blockSet": "snowpaint",
   "audioProfile": "jqx-b",
   "rewardPolicy": "challenge",
+  "boss": {
+    "block": "trophy_paint"
+  },
   "note": "背诵《雪地里的小画家》（教材 P64），复习《秋天》（P60）；复习 P45 复韵母 ai ei ui，为听写做准备。",
   "intro": "墨然，下雪啦！今天先背《雪地里的小画家》，再复习《秋天》，然后练一练复韵母 ai、ei、ui，为明天的听写做准备。背会课文，能得到专属方块哦！",
   "dictation": {

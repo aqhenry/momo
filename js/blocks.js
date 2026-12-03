@@ -155,6 +155,16 @@ export const BLOCKS = {
   lantern_block:    { name: '灯笼方块', rarity: 3, obtain: 'achieve', glow: true },
   meteor_block:     { name: '流星方块', rarity: 3, obtain: 'achieve', glow: true },
   aurora_block:     { name: '极光方块', rarity: 4, obtain: 'achieve', glow: true },
+  // adventure boss trophies (js/battle.js buildBoss): a banner per adventure, given the first time its boss is beaten
+  trophy_jqx:       { name: '秘境旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_mine:      { name: '矿洞旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_library:   { name: '图书馆旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_ocean:     { name: '神殿旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_ice:       { name: '冰堡旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_jungle:    { name: '丛林旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_bamboo:    { name: '竹林旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_zoo:       { name: '动物园旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_paint:     { name: '画家旗帜', rarity: 3, obtain: 'achieve' },
 };
 
 // blocks of a rarity that can drop in an adventure using `set` (base blocks always can)
@@ -172,6 +182,28 @@ function shade([r, g, b], k) {
 }
 
 const each = fn => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) fn(x, y); };
+
+// a banner: dark frame, cloth hanging from a rod with a notched bottom, an emblem in the middle
+function bannerOf(px, bg, fg, emblem) {
+  const E = {
+    diamond: (x, y) => Math.abs(x - 7.5) + Math.abs(y - 7) < 3.5,
+    cross: (x, y) => (Math.abs(x - 7.5) < 1 && Math.abs(y - 7) < 4) || (Math.abs(y - 7) < 1 && Math.abs(x - 7.5) < 4),
+    stripes: (x, y) => y % 3 === 0 && y > 2 && y < 12,
+    wave: (x, y) => Math.abs(y - 7 - Math.round(Math.sin(x * 0.9) * 1.5)) < 1,
+    star: (x, y) => (Math.abs(x - 7.5) < 1 || Math.abs(y - 7) < 1 || Math.abs(Math.abs(x - 7.5) - Math.abs(y - 7)) < 0.8) && Math.hypot(x - 7.5, y - 7) < 4.5,
+    circle: (x, y) => Math.abs(Math.hypot(x - 7.5, y - 7) - 2.8) < 0.9,
+    bars: (x, y) => (x === 5 || x === 10) && y > 2 && y < 12,
+    crown: (x, y) => (y >= 8 && y <= 9 && x >= 4 && x <= 11) || (y >= 5 && y < 8 && [4, 7, 8, 11].includes(x)) || (y === 4 && (x === 7 || x === 8)),
+    dots: (x, y) => [[5, 5], [10, 6], [6, 10], [10, 10]].some(([cx, cy]) => Math.hypot(x - cx, y - cy) < 1.5),
+  }[emblem];
+  const rgb = [1, 3, 5].map(i => parseInt(bg.slice(i, i + 2), 16));
+  each((x, y) => {
+    const rod = y === 1 && x > 1 && x < 14;
+    const cloth = x >= 2 && x <= 13 && y >= 2 && (y <= 12 || (y <= 14 && Math.abs(x - 7.5) > 2));
+    const frame = x === 0 || y === 0 || x === 15 || y === 15;
+    px(x, y, rod ? '#ffd23a' : cloth ? (x === 2 || x === 13 ? shade(rgb, 0.8) : E(x, y) ? fg : bg) : frame ? '#5a3a1e' : '#8a6038');
+  });
+}
 const edgeK = (x, y) => (x === 0 || y === 0 ? 1.18 : x === 15 || y === 15 ? 0.75 : 1);
 
 function noise(px, rand, base, spread = 0.18) {
@@ -617,6 +649,16 @@ Object.assign(PAINT, {
     const band = Math.sin(x * 0.7) * 2 + y;
     px(x, y, band < 5 ? '#2a1a5a' : band < 8 ? '#5ad8a0' : band < 10 ? '#5ab0e8' : band < 12 ? '#b06ae0' : '#1a1a3a');
   }),
+  // boss trophy banners: a cloth banner on a dark frame with the adventure's colours and emblem
+  trophy_jqx: px => bannerOf(px, '#3a9a4a', '#ffd23a', 'diamond'),
+  trophy_mine: px => bannerOf(px, '#5a5f68', '#ff8a20', 'cross'),
+  trophy_library: px => bannerOf(px, '#8a5a2e', '#f2e6c8', 'stripes'),
+  trophy_ocean: px => bannerOf(px, '#2a8a8a', '#bff4ec', 'wave'),
+  trophy_ice: px => bannerOf(px, '#6ab0e0', '#ffffff', 'star'),
+  trophy_jungle: px => bannerOf(px, '#3a6a2a', '#e8c060', 'circle'),
+  trophy_bamboo: px => bannerOf(px, '#5aa030', '#d8f0a0', 'bars'),
+  trophy_zoo: px => bannerOf(px, '#7a3aa8', '#ffcf30', 'crown'),
+  trophy_paint: px => bannerOf(px, '#f4f0e8', '#e0303a', 'dots'),
   crown_block: px => each((x, y) => {
     const edge = x === 0 || y === 0 || x === 15 || y === 15;
     const band = y >= 9 && y <= 12 && x >= 2 && x <= 13;

@@ -103,6 +103,15 @@ export const ACHIEVEMENTS = [
   { id: 'streak-7', block: 'lantern_block', title: '每日副本连续打卡 7 天' },
   { id: 'streak-14', block: 'meteor_block', title: '每日副本连续打卡 14 天' },
   { id: 'streak-30', block: 'aurora_block', title: '每日副本连续打卡 30 天' },
+  { id: 'boss-yuwen-jqx', block: 'trophy_jqx', title: '打败拼音秘境的大怪物' },
+  { id: 'boss-math-week9', block: 'trophy_mine', title: '打败矿洞研学记的大怪物' },
+  { id: 'boss-review-ch5', block: 'trophy_library', title: '打败村庄图书馆的大怪物' },
+  { id: 'boss-math-week10', block: 'trophy_ocean', title: '打败海底神殿的大怪物' },
+  { id: 'boss-yuwen-u12', block: 'trophy_ice', title: '打败冰雪拼音堡的大怪物' },
+  { id: 'boss-math-week11', block: 'trophy_jungle', title: '打败丛林算术营的大怪物' },
+  { id: 'boss-yuwen-poems2', block: 'trophy_bamboo', title: '打败风吹竹林的大怪物' },
+  { id: 'boss-english-u5', block: 'trophy_zoo', title: '打败国王的动物园的大怪物' },
+  { id: 'boss-yuwen-snow', block: 'trophy_paint', title: '打败雪地小画家的大怪物' },
 ];
 
 const stagesDone = s => Object.values(s.progress).reduce((a, lv) => a + Object.values(lv).filter(x => x.done).length, 0);

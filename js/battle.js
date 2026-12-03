@@ -19,7 +19,7 @@ import { BLOCKS, RARITY, iconEl } from './blocks.js';
 import { openChest, materialPack } from './rewards.js';
 
 export const MOBS = ['mob_slime', 'mob_mushroom', 'mob_ghost', 'mob_bat', 'mob_golem'];
-const MOB_NAMES = { mob_slime: '史莱姆', mob_mushroom: '蘑菇怪', mob_ghost: '小幽灵', mob_bat: '蝙蝠', mob_golem: '石头人', boss_slime_king: '史莱姆国王' };
+const MOB_NAMES = { mob_slime: '史莱姆', mob_mushroom: '蘑菇怪', mob_ghost: '小幽灵', mob_bat: '蝙蝠', mob_golem: '石头人', boss_slime_king: '史莱姆国王', boss_golem_king: '石头巨人王', boss_ink_squid: '墨水乌贼王' };
 export const BOSS = 'boss_slime_king';
 const PROFILE = 'jqx-b';
 const QUIZ = new Set(['choice', 'calc', 'dictation', 'stroke', 'pinyinLab', 'letterHunt', 'order', 'blend', 'spell', 'craft', 'pattern', 'mathExplore', 'tapText']);
@@ -48,28 +48,20 @@ function freshSum(mathLines, src) {
   return { type: 'calc', eq: q.eq, say: q.say, pad: 9, _key: null, _src: src };
 }
 
-// Build today's dungeon as a one-stage level for the play screen (js/main.js screenPlay).
-// `only` (a question type) is a test aid for local previews: a dungeon of just that type.
-export async function buildDaily({ loadIndex, loadLevel, profile, only = null }) {
-  const index = await loadIndex();
+// every question of an adventure that can be fought: a quiz type whose spoken lines have voice clips
+function questionsOf(level, meta, profile, recency = 1) {
   const has = t => !t || !!profile[t];
-  const maxCh = Math.max(...index.map(m => m.chapter || 0));
-  const pool = [];
-  let mathSrc = null, speech = {};
-  for (const meta of index) {
-    if (meta.audioProfile !== PROFILE) continue;
-    const level = await loadLevel(meta.id);
-    const src = { dictation: level.dictation, toneSounds: level.toneSounds, inputMode: level.inputMode, speech: level.speech };
-    if (level.inputMode === 'write' && !mathSrc) mathSrc = src;
-    speech = { ...level.speech, ...speech };              // interaction lines (newest adventure wins)
-    level.stages.forEach(stage => stage.items.forEach((it, i) => {
-      if (!QUIZ.has(it.type) || !has(it.say) || !has(it.after) || (only && it.type !== only)) return;
-      pool.push({ it, key: `${level.id}/${stage.id}/${i}`, subject: subjectOf(meta, stage), recency: (meta.chapter || 1) / maxCh, src });
-    }));
-  }
-  const battle = await loadLevel('battle').catch(() => null);
-  const mathLines = (battle?.stages[0].items || []).filter(q => has(q.say));
+  const src = { dictation: level.dictation, toneSounds: level.toneSounds, inputMode: level.inputMode, speech: level.speech };
+  const out = [];
+  level.stages.forEach(stage => stage.items.forEach((it, i) => {
+    if (!QUIZ.has(it.type) || !has(it.say) || !has(it.after)) return;
+    out.push({ it, key: `${level.id}/${stage.id}/${i}`, stage: stage.id, subject: subjectOf(meta, stage), recency, src });
+  }));
+  return out;
+}
 
+// the spaced-review weighting and the picker shared by the daily dungeon and the adventure bosses
+function scheduler(mathLines) {
   const bank = store.state.bank || {};
   const now = today();
   const weight = c => {
@@ -81,7 +73,9 @@ export async function buildDaily({ loadIndex, loadLevel, profile, only = null })
   };
   const used = new Set(), types = {};
   const take = (cands, w = weight) => {
-    const ok = cands.filter(c => !used.has(c.key) && (types[c.it.type] || 0) < (CAPS[c.it.type] ?? 9));
+    const fresh = cands.filter(c => !used.has(c.key));
+    const capped = fresh.filter(c => (types[c.it.type] || 0) < (CAPS[c.it.type] ?? 9));
+    const ok = capped.length ? capped : fresh;                // a small adventure may need more of one type
     let t = Math.random() * ok.reduce((a, c) => a + w(c), 0);
     const c = ok.find(c => (t -= w(c)) < 0) || ok[0];
     if (!c) return null;
@@ -100,6 +94,44 @@ export async function buildDaily({ loadIndex, loadLevel, profile, only = null })
     }
     return it;
   };
+  return { weight, take, toItem };
+}
+
+async function battleLines(loadLevel, profile) {
+  const battle = await loadLevel('battle').catch(() => null);
+  return (battle?.stages[0].items || []).filter(q => !q.say || profile[q.say]);
+}
+
+// monsters of two questions each for the regular questions, then the boss
+function monsters(regular, boss, bossArt) {
+  const mobs = [];
+  const kinds = shuffle([...MOBS]);
+  for (let k = 0; k < Math.ceil(regular.length / MOB_HP); k++) {
+    const qs = regular.slice(k * MOB_HP, (k + 1) * MOB_HP);
+    mobs.push({ art: kinds[k % kinds.length], hp: qs.length, angry: qs.some(q => q._angry) });
+  }
+  mobs.push({ art: bossArt, hp: boss.length, boss: true });
+  return mobs;
+}
+
+// Build today's dungeon as a one-stage level for the play screen (js/main.js screenPlay).
+// `only` (a question type) is a test aid for local previews: a dungeon of just that type.
+export async function buildDaily({ loadIndex, loadLevel, profile, only = null }) {
+  const index = await loadIndex();
+  const maxCh = Math.max(...index.map(m => m.chapter || 0));
+  let pool = [];
+  let mathSrc = null, speech = {};
+  for (const meta of index) {
+    if (meta.audioProfile !== PROFILE) continue;
+    const level = await loadLevel(meta.id);
+    const qs = questionsOf(level, meta, profile, (meta.chapter || 1) / maxCh);
+    if (level.inputMode === 'write' && !mathSrc) mathSrc = qs[0]?.src;
+    speech = { ...level.speech, ...speech };              // interaction lines (newest adventure wins)
+    pool.push(...qs);
+  }
+  if (only) pool = pool.filter(c => c.it.type === only);
+  const mathLines = await battleLines(loadLevel, profile);
+  const { weight, take, toItem } = scheduler(mathLines);
 
   const regular = [];
   for (const [subject, n] of Object.entries(PLAN)) {
@@ -112,20 +144,50 @@ export async function buildDaily({ loadIndex, loadLevel, profile, only = null })
     const c = take(pool, c => weight(c) * (HARD.has(c.it.type) ? 2.5 : 1));
     if (c) boss.push(toItem(c));
   }
-  const items = [...shuffle(regular), ...boss];
-  // monsters: two questions each, then the boss; a monster holding a 错题 question is angry
-  const mobs = [];
-  const nMobs = Math.ceil(regular.length / MOB_HP);
-  const kinds = shuffle([...MOBS]);
-  for (let k = 0; k < nMobs; k++) {
-    const qs = items.slice(k * MOB_HP, Math.min(regular.length, (k + 1) * MOB_HP));
-    mobs.push({ art: kinds[k % kinds.length], hp: qs.length, angry: qs.some(q => q._angry) });
-  }
-  mobs.push({ art: BOSS, hp: boss.length, boss: true });
+  const reg = shuffle(regular);
   return {
-    level: { id: 'battle', title: '每日副本', audioProfile: PROFILE, rewardPolicy: 'challenge', speech, stages: [{ id: 'daily', title: '每日副本', icon: `art:${BOSS}`, items }] },
-    mobs,
+    level: { id: 'battle', title: '每日副本', audioProfile: PROFILE, rewardPolicy: 'challenge', speech, stages: [{ id: 'daily', title: '每日副本', icon: `art:${BOSS}`, items: [...reg, ...boss] }] },
+    mobs: monsters(reg, boss, BOSS),
   };
+}
+
+// ---------- adventure bosses ----------
+// Every adventure voiced with jqx-b has a boss after its last stage (unlocked when all stages are finished):
+// two monsters of two questions, then the boss with five, all from this adventure, spread over its stages and
+// picked by the same spaced review (questions he got wrong first). The first win gives the adventure's trophy
+// banner (`boss.block` in its level.json); every win gives a chest by stars (one lower on replays) and materials.
+export const ADV_BOSS_HP = 5, ADV_MOBS = 2;
+export const hasBoss = level => level.audioProfile === PROFILE && level.stages.length > 1;
+export const bossArt = (level, meta) => level.boss?.art || { 数学: 'boss_golem_king', 英语: BOSS }[meta?.subject] || 'boss_ink_squid';
+export const bossName = art => MOB_NAMES[art];
+export const bossUnlocked = level => level.stages.every(s => store.stage(level.id, s.id)?.done);
+
+export async function buildBoss({ level, meta, loadLevel, profile }) {
+  const pool = questionsOf(level, meta, profile);
+  const { weight, take, toItem } = scheduler(await battleLines(loadLevel, profile));
+  const seen = {};                                            // spread the questions over the adventure's stages
+  const spread = c => weight(c) / (1 + 3 * (seen[c.stage] || 0));
+  const pick = w => { const c = take(pool, w); if (c) seen[c.stage] = (seen[c.stage] || 0) + 1; return c && toItem(c); };
+  const regular = Array.from({ length: ADV_MOBS * MOB_HP }, () => pick(spread)).filter(Boolean);
+  const boss = Array.from({ length: ADV_BOSS_HP }, () => pick(c => spread(c) * (HARD.has(c.it.type) ? 2.5 : 1))).filter(Boolean);
+  const art = bossArt(level, meta);
+  const reg = shuffle(regular);
+  return {
+    level: { ...level, rewardPolicy: 'challenge', stages: [{ id: 'boss', title: MOB_NAMES[art], icon: `art:${art}`, items: [...reg, ...boss] }] },
+    mobs: monsters(reg, boss, art),
+    art,
+  };
+}
+
+export function finishBoss(level, result) {
+  const replay = !!store.stage(level.id, 'boss')?.done;
+  store.finishStage(level.id, 'boss', result);
+  const chest = openChest(result.stars, replay, level.blockSet);
+  const out = { first: !replay, stars: result.stars, chest: chest.kind, blocks: chest.blocks, fresh: chest.blocks.map(b => store.addBlock(b)), extra: [], pack: materialPack(result.stars) };
+  const block = level.boss?.block;
+  if (block && BLOCKS[block] && store.achieve(`boss-${level.id}`)) out.extra.push({ block, isNew: store.addBlock(block), label: `打败大怪物：${BLOCKS[block].name}` });
+  for (const [b, n] of Object.entries(out.pack)) store.addBlock(b, n);
+  return out;
 }
 
 // ---------- the fight (drawn over the play screen) ----------
@@ -189,6 +251,15 @@ export function battleUI(mobs) {
         return null;
       }
       if (k !== m) { spawn(k); return mobs[k].boss ? S.bossCome : mobs[k].angry ? S.mistakeMob : null; }
+      // the boss down to half its health: it gets angry (red, shaking) — one more push to beat it
+      const mob = mobs[k];
+      if (mob.boss && !mob.raged && mob.hp >= 3 && mob.hp - left >= Math.ceil(mob.hp / 2)) {
+        mob.raged = true;
+        mobEl.classList.add('rage');
+        mobEl.animate([{ transform: 'none' }, { transform: 'scale(1.25) rotate(-6deg)' }, { transform: 'scale(1.25) rotate(6deg)' }, { transform: 'none' }], { duration: 600 });
+        sfx.dig();
+        return S.bossRage;
+      }
       return null;
     },
     right(first) { swing(first); setTimeout(() => seg('hit'), 380); },
@@ -238,9 +309,11 @@ export function weekDots() {
   });
 }
 
-export function showBattleReward(app, r, { go, profile = PROFILE }) {
+// the victory screen: the daily dungeon (check-in streak) or an adventure boss (`boss`: { art, back, again })
+export function showBattleReward(app, r, { go, profile = PROFILE, boss = null }) {
   app.innerHTML = '';
-  const blocks = h('div.reward-blocks', [...r.blocks.map((b, i) => [b, r.fresh[i]]), ...r.streakBlocks.map(s => [s.block, s.isNew])].map(([b, isNew], k) => {
+  const extra = boss ? r.extra : r.streakBlocks.map(s => ({ block: s.block, isNew: s.isNew, label: `连续打卡 ${s.n} 天：${BLOCKS[s.block].name}` }));
+  const blocks = h('div.reward-blocks', [...r.blocks.map((b, i) => [b, r.fresh[i]]), ...extra.map(s => [s.block, s.isNew])].map(([b, isNew], k) => {
     const rar = BLOCKS[b].rarity;
     return h(`div.rb.r${rar}`, { style: { animationDelay: `${0.4 + k * 0.18}s` } },
       h(`div.inv-slot.r${rar}`, iconEl(b), isNew ? h('span.new-tag', '新') : null),
@@ -252,17 +325,16 @@ export function showBattleReward(app, r, { go, profile = PROFILE }) {
     h('div.mc-panel.reward.battle-reward',
       h('div.reward-title', '胜利！'),
       h('div.bt-stars', [0, 1, 2].map(k => spriteEl('star', k < r.stars ? 'on' : 'off'))),
-      h('div.bt-win', picEl(`art:${BOSS}`, 'beaten'), spriteEl('sword', 'bt-sword big')),
-      h('div.streak-row', spriteEl('flame'), h('span.streak-n', `连续 ${r.streak} 天`), h('div.week-dots', weekDots())),
-      r.first ? null : h('div.reward-sub', '今天的奖励已经领过了，这次是练习'),
+      h('div.bt-win', picEl(`art:${boss?.art || BOSS}`, 'beaten'), spriteEl('sword', 'bt-sword big')),
+      boss ? null : h('div.streak-row', spriteEl('flame'), h('span.streak-n', `连续 ${r.streak} 天`), h('div.week-dots', weekDots())),
+      boss || r.first ? null : h('div.reward-sub', '今天的奖励已经领过了，这次是练习'),
       blocks, pack,
       h('div.row-btns.reward-actions',
-        h('button.mc-btn.icon', { 'aria-label': '回首页', onclick: () => go('#/') }, spriteEl('back')),
-        h('button.mc-btn.go', { 'aria-label': '再打一次', onclick: () => go(`#/battle/${Date.now()}`) }, spriteEl('sword'))))));
-  const lines = [S.battleWin];
-  if (r.first) lines.push(r.streak <= 12 ? S.checkin(r.streak) : S.checkinMore);
-  else lines.push(S.battleAgain);
-  speak(lines, { profile });
+        h('button.mc-btn.icon', { 'aria-label': boss ? '回地图' : '回首页', onclick: () => go(boss?.back || '#/') }, spriteEl(boss ? 'map' : 'back')),
+        h('button.mc-btn.go', { 'aria-label': '再打一次', onclick: () => go(boss?.again || `#/battle/${Date.now()}`) }, spriteEl('sword'))))));
+  const lines = boss ? [S.bossWin, extra.length ? S.bossTrophy : null]
+    : [S.battleWin, r.first ? (r.streak <= 12 ? S.checkin(r.streak) : S.checkinMore) : S.battleAgain];
+  speak(lines.filter(Boolean), { profile });
   sfx.chest();
-  r.streakBlocks.forEach((s, k) => setTimeout(() => { banner(s.block, `连续打卡 ${s.n} 天：${BLOCKS[s.block].name}`); sfx.chest(); }, 1500 + k * 1500));
+  extra.forEach((s, k) => setTimeout(() => { banner(s.block, s.label); sfx.chest(); }, 1500 + k * 1500));
 }

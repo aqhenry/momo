@@ -4,6 +4,9 @@
  "blockSet": "zoo",
  "audioProfile": "jqx-b",
  "rewardPolicy": "challenge",
+ "boss": {
+  "block": "trophy_zoo"
+ },
  "note": "英语 Unit 5 词卡：宠物、花园里的动物、国王王后与短语 · 字母 Qq Rr Ss Tt · 拼短单词 · 指读 · 复习 Unit 1–3",
  "intro": "墨然，国王的动物园开门啦！今天认识小动物的英文名字，找字母，拼单词，还要用手指着读句子。闯过全部关卡，国王会送你一个王冠方块哦！",
  "speech": {

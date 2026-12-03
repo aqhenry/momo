@@ -4,6 +4,9 @@
   "blockSet": "bamboo",
   "audioProfile": "jqx-b",
   "rewardPolicy": "challenge",
+  "boss": {
+    "block": "trophy_bamboo"
+  },
   "note": "背诵《风》（唐·李峤）《长歌行》（汉乐府）；诗中字书写；拼音巩固：看拼音认词、标调规则、两拼三拼、听写词语。",
   "intro": "墨然，欢迎来到风吹竹林！今天背两首古诗，《风》和《长歌行》，再写一写诗里的字，最后巩固拼音。背会古诗，能得到专属方块哦！",
   "dictation": {

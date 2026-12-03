@@ -786,6 +786,43 @@ def boss_slime_king():
     return p.finish()
 
 
+@pic
+def boss_golem_king():
+    # 石头巨人王 (math adventures): a mossy stone giant with a crown and glowing number runes
+    p = Pic()
+    p.rect((3, 14, 28, 28), '#7f858f')                                           # body
+    p.rect((0, 15, 5, 27), '#6f747e'); p.rect((26, 15, 31, 27), '#6f747e')       # arms
+    p.rect((8, 6, 23, 15), '#959ba6')                                            # head
+    p.rect((6, 28, 12, 31), '#5f646e'); p.rect((19, 28, 25, 31), '#5f646e')     # feet
+    p.poly([(8, 7), (8, 1), (11, 4), (15, 0), (19, 4), (23, 1), (23, 7)], '#ffcf30')   # crown
+    p.px([(15, 3)], '#e0303a')
+    for x, y in ((6, 17), (24, 22), (10, 25), (20, 16)):
+        p.px([(x, y), (x + 1, y)], '#5fd06a')                                    # moss
+    p.rect((10, 9, 13, 11), '#ff7a30', bevel=False); p.rect((18, 9, 21, 11), '#ff7a30', bevel=False)   # angry eyes
+    p.line([(9, 8), (13, 9)], '#2a2a30'); p.line([(22, 8), (18, 9)], '#2a2a30')
+    p.line([(12, 13), (19, 13)], '#3a3f48')
+    p.line([(12, 19), (15, 19)], '#5ee0ff'); p.line([(13, 18), (13, 20)], '#5ee0ff')      # + rune
+    p.line([(17, 22), (20, 22)], '#5ee0ff')                                               # - rune
+    return p.finish()
+
+
+@pic
+def boss_ink_squid():
+    # 墨水乌贼王 (Chinese adventures): an ink squid with a crown, holding a brush
+    p = Pic()
+    for x in (4, 9, 14, 19, 24):
+        p.poly([(x, 20), (x + 4, 20), (x + 3, 30), (x + 1, 30)], '#3a3f6a')     # tentacles
+    p.layer(lambda d, c: d.ellipse((3, 6, 28, 24), fill=c), '#4a5090')          # head
+    p.layer(lambda d, c: d.ellipse((7, 10, 24, 21), fill=c), '#5e66b0', bevel=False)
+    p.poly([(9, 8), (9, 2), (12, 5), (16, 1), (20, 5), (23, 2), (23, 8)], '#ffcf30')   # crown
+    p.px([(16, 4)], '#e0303a')
+    face(p, 10, 18, 13, 18, angry=True)
+    p.line([(27, 12), (31, 4)], '#a0662a', width=2)                              # brush handle
+    p.ellipse((25, 11, 29, 16), '#1d1a22', bevel=False)                          # brush tip of ink
+    p.px([(6, 26), (26, 29), (2, 22)], '#1d1a22')                                 # ink drops
+    return p.finish()
+
+
 def main():
     names = sys.argv[1:] or [n for n in DRAW if not (ART / f'{n}.png').exists()]
     for n in names:

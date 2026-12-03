@@ -4,6 +4,9 @@
   "blockSet": "ocean",
   "audioProfile": "jqx-b",
   "rewardPolicy": "practice",
+  "boss": {
+    "block": "trophy_ocean"
+  },
   "note": "第10周数学：10以内口算、求未知数、等式与不等式、7的分与合、数的顺序（前后、相邻、之间）、看图列式（求部分/求总数）、上下左右。",
   "intro": "墨然，欢迎来到海底神殿！我们要算口算、找数字邻居、看图列算式，还要帮小动物找位置。闯过全部关卡，能得到神殿的潮涌核心哦！",
   "inputMode": "write",

@@ -4,6 +4,9 @@
   "blockSet": "ch5",
   "audioProfile": "jqx-b",
   "rewardPolicy": "practice",
+  "boss": {
+    "block": "trophy_library"
+  },
   "note": "语文 P45–46（ai ei ui、蔬菜水果、洗手歌）· 背诵《敕勒歌》《咏柳》· 英语 Unit 1–3 Ready Go 指读",
   "intro": "墨然，欢迎来到村庄图书馆！今天复习韵母 āi、ēi、uī，读《洗手歌》，背两首古诗，还要用手指着读英语。背会古诗，能得到专属方块哦！",
   "speech": {

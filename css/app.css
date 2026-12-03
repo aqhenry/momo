@@ -918,3 +918,10 @@ div.num-tile { display: flex; align-items: center; justify-content: center; }
 .bt-stars { display: flex; justify-content: center; gap: 6px; }
 .bt-stars .sprite { width: 40px; height: 40px; }
 .bt-stars .sprite.off { filter: grayscale(1) brightness(.6); }
+/* adventure boss node on the map, boss anger at half health */
+.boss-node .node-block img.pic-art { width: 72px; height: 72px; }
+.boss-node.locked .node-block img.pic-art { filter: grayscale(1) brightness(.55); }
+.node-lock { position: absolute; right: 2px; bottom: 2px; }
+.node-lock .sprite { width: 32px; height: 32px; }
+.bt-mob.boss.rage .pic-art { filter: hue-rotate(-60deg) saturate(1.8) drop-shadow(0 0 8px #ff3030); animation: rage-shake .5s ease-in-out infinite; }
+@keyframes rage-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }

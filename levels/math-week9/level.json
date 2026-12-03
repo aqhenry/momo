@@ -4,6 +4,9 @@
   "blockSet": "math",
   "audioProfile": "jqx-b",
   "rewardPolicy": "practice",
+  "boss": {
+    "block": "trophy_mine"
+  },
   "note": "第9周数学：比较、对应、5以内加减、图形分类与位置；拓展补缺数和组合线索。",
   "intro": "墨然，欢迎来到矿洞研学营！我们来比数量、拼算式、整理图形，再帮村民找座位。慢慢想，改对了也能拿到三颗星。",
   "speech": {

@@ -4,6 +4,9 @@
   "blockSet": "snow",
   "audioProfile": "jqx-b",
   "rewardPolicy": "challenge",
+  "boss": {
+    "block": "trophy_ice"
+  },
   "note": "语文第一、二单元知识清单：单韵母和声母（认读+听写）、音节词（认读+听写，注意轻声）、会认字、会写字（听写）",
   "intro": "墨然，欢迎来到冰雪拼音堡！今天复习第一、二单元：认韵母和声母，读写音节词，还要认字、写字。会听写的字，能换来城堡里的宝贝方块哦！",
   "dictation": {

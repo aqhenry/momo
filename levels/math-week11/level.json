@@ -4,6 +4,9 @@
   "blockSet": "jungle",
   "audioProfile": "jqx-b",
   "rewardPolicy": "challenge",
+  "boss": {
+    "block": "trophy_jungle"
+  },
   "inputMode": "write",
   "note": "第11周数学：连加连减（先算中间数）、一图四式、看图列式（连加、连减、加减混合）、解决问题；10以内加减法巩固。",
   "intro": "墨然，欢迎来到丛林算术营！今天要算连加连减，一幅图写四个算式，还要帮小猴子分香蕉。答案都要自己写哦，想清楚再写！",

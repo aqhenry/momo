@@ -1,7 +1,7 @@
 import { h, wait, stageItems } from './ui.js';
 import { store } from './store.js';
 import { speak, stopSpeaking, preload, warmCache, clipIds, voiceMap, sfx, praise, retry } from './audio.js';
-import { buildDaily, battleUI, finishDaily, showBattleReward, doneToday, weekDots, today, BOSS } from './battle.js';
+import { buildDaily, battleUI, finishDaily, showBattleReward, doneToday, weekDots, today, BOSS, buildBoss, finishBoss, hasBoss, bossArt, bossName, bossUnlocked } from './battle.js';
 import { S, PRAISE, stageDone } from './phrases.js';
 import { BLOCKS, RARITY, blockURL, iconEl } from './blocks.js';
 import { answerXP, COMBO_XP, isCombo, levelOf, levelUpDrop, openChest, CHESTS, materialPack } from './rewards.js';
@@ -74,7 +74,18 @@ async function screenBattle() {
   const { level, mobs } = await buildDaily({ loadIndex, loadLevel, profile: await voiceMap('jqx-b'), only });
   if (local) window.__battle = level;
   if (!level.stages[0].items.length) { go('#/'); return; }
-  await screenPlay('battle', 'daily', { level, mobs, onFinish: ({ stars }) => showBattleReward(app, finishDaily(stars), { go }) });
+  await screenPlay('battle', 'daily', { level, mobs, exit: '#/', onFinish: ({ stars }) => showBattleReward(app, finishDaily(stars), { go }) });
+}
+
+// an adventure's boss (js/battle.js buildBoss), after its last stage
+async function screenBoss(id) {
+  const level = await loadLevel(id);
+  const meta = (await loadIndex()).find(m => m.id === id);
+  if (!hasBoss(level) || !bossUnlocked(level)) { go(`#/level/${id}`); return; }
+  const fight = await buildBoss({ level, meta, loadLevel, profile: await voiceMap(level.audioProfile) });
+  const back = `#/level/${id}`;
+  await screenPlay(id, 'boss', { level: fight.level, mobs: fight.mobs, exit: back,
+    onFinish: result => showBattleReward(app, finishBoss(level, result), { go, boss: { art: fight.art, back, again: `#/boss/${id}/${Date.now()}` } }) });
 }
 
 const starsText = n => '★'.repeat(n) + '☆'.repeat(3 - n);   // parent page
@@ -94,6 +105,7 @@ async function route() {
   try {
     if (name === 'level') await screenLevel(a);
     else if (name === 'battle') await screenBattle();
+    else if (name === 'boss') await screenBoss(a);
     else if (name === 'play') await screenPlay(a, b);
     else if (name === 'build') await screenBuild();
     else if (name === 'book') screenBook();
@@ -197,6 +209,16 @@ async function screenLevel(id) {
       { onclick: () => { sfx.tap(); go(`#/play/${id}/${s.id}`); } },
       block, h('div.node-sign', s.title), p?.done ? starRow(p.stars, '.node-stars') : h('div.node-stars'));
   });
+  // the adventure's boss after the last stage: locked until every stage is finished
+  if (hasBoss(level)) {
+    const art = bossArt(level, (await loadIndex()).find(m => m.id === id));
+    const p = store.stage(id, 'boss'), open = nextIdx === -1;
+    const block = h('div.node-block', { style: { backgroundImage: `url(${blockURL(p?.done ? 'gold' : open ? 'nether_bricks' : 'stone')})` } },
+      picEl(`art:${art}`), open ? null : h('span.node-lock', spriteEl('lock')));
+    nodes.push(h(`button.node.boss-node${p?.done ? '.done' : ''}${open && !p?.done ? '.next' : ''}${open ? '' : '.locked'}`,
+      { onclick: () => { sfx.tap(); if (open) go(`#/boss/${id}/${Date.now()}`); else speak(S.bossLocked, { profile: level.audioProfile }); } },
+      block, h('div.node-sign', bossName(art)), p?.done ? starRow(p.stars, '.node-stars') : h('div.node-stars')));
+  }
   board.append(...nodes);
 
   app.append(h('div.screen',
@@ -229,7 +251,7 @@ async function screenLevel(id) {
   layout();
   const onResize = () => { if (board.isConnected) layout(); else removeEventListener('resize', onResize); };
   addEventListener('resize', onResize);
-  nodes[nextIdx]?.scrollIntoView({ block: 'center' });
+  nodes[nextIdx === -1 ? nodes.length - 1 : nextIdx]?.scrollIntoView({ block: 'center' });
   if (nextIdx === 0 && level.intro) setTimeout(() => { if (board.isConnected) speak(level.intro, { profile: level.audioProfile }); }, 300);
 }
 
@@ -303,7 +325,7 @@ async function screenPlay(levelId, stageId, opts = {}) {
           if (pendingNext) { const resume = pendingNext; pendingNext = null; resume(); }
           else say(current?.say);
         } }, spriteEl('forward'), '继续玩'),
-        h('button.mc-btn', { onclick: () => go(ui ? '#/' : `#/level/${levelId}`) }, spriteEl('map'), ui ? '回首页' : '回地图'))));
+        h('button.mc-btn', { onclick: () => go(opts.exit || `#/level/${levelId}`) }, spriteEl('map'), opts.exit === '#/' ? '回首页' : '回地图'))));
     app.append(overlay);
     say(level.speech?.pause);
   }
@@ -460,7 +482,7 @@ async function screenPlay(levelId, stageId, opts = {}) {
       h('div.challenge-title', '生命值用完了'),
       h('div.pause-actions',
         h('button.mc-btn.go', { onclick: () => { overlay.remove(); route(); } }, spriteEl('forward'), '再挑战'),
-        h('button.mc-btn', { onclick: () => go(ui ? "#/" : `#/level/${levelId}`) }, spriteEl("map"), ui ? "回首页" : "回地图"))));
+        h('button.mc-btn', { onclick: () => go(opts.exit || `#/level/${levelId}`) }, spriteEl("map"), opts.exit === '#/' ? '回首页' : '回地图'))));
     setTimeout(() => { if (body.isConnected) { app.append(overlay); say(S.outOfHearts); } }, 900);
   }
 
@@ -622,6 +644,11 @@ async function screenParent() {
           h('span.p-stat', p?.done ? `${starsText(p.stars)}  一次答对 ${p.firstTry}/${p.total}  玩了${p.plays}次  ${new Date(p.at).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}` : '未完成')),
         miss.length ? h('ul.p-miss', miss.map(m => h('li', `${m.q}  →  选了：${m.got}`))) : null);
     });
+    if (hasBoss(lv)) {
+      const p = store.stage(lv.id, 'boss');
+      rows.push(h('div.p-stage', h('div.p-head', `Boss：${bossName(bossArt(lv, meta))}（从本大关抽 9 题）`,
+        h('span.p-stat', p?.done ? `${starsText(p.stars)}  一次答对 ${p.firstTry}/${p.total}  打了${p.plays}次` : bossUnlocked(lv) ? '未挑战' : '闯完全部关卡后解锁'))));
+    }
     box.append(h('div.mc-panel.p-level',
       h('h2', `${meta.subject} · ${lv.title}`),
       h('div.p-note', lv.note || ''),

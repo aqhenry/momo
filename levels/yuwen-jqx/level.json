@@ -999,6 +999,9 @@
   "audioProfile": "jqx-b",
   "revision": 3,
   "rewardPolicy": "practice",
+  "boss": {
+    "block": "trophy_jqx"
+  },
   "speech": {
     "letters": "先选声母，再选韵母。拼好了，点绿色箭头。",
     "chooseTone": "现在选一个声调，再点绿色勾勾。",
