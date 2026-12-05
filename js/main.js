@@ -11,7 +11,7 @@ const HEARTS = 5;
 import { picEl } from './pics.js';
 import { furnaceStatus, fishStatus, workbenchAlert } from './craft.js';
 import { burst, orbs, banner } from './fx.js';
-import { initScene } from './scene.js';
+import { initScene, appHeight } from './scene.js';
 import { measureFont } from './pinyin.js';
 import * as choice from './items/choice.js';
 import * as blend from './items/blend.js';
@@ -661,6 +661,7 @@ async function screenParent() {
     h('h2', '方块'),
     h('div', `背包 ${invCount()} 个，累计获得 ${store.state.totalBlocks} 个；经验等级 ${levelOf(store.state.xp || 0).level}（共 ${store.state.xp || 0} 点经验）`),
     h('div.p-note', '每题只得经验，经验条满一次得到 1 个方块；每关结束开宝箱（木 1 / 铁 2 / 金 3 个）。合成和背诵成就可得到专属方块。'),
+    h('div.p-note', `屏幕：窗口 ${innerWidth}×${innerHeight}，可视 ${Math.round(visualViewport?.height || 0)}，屏幕 ${screen.width}×${screen.height}，使用高度 ${appHeight()}，${navigator.standalone ? '主屏幕应用' : '浏览器'}`),
     h('div.row-btns',
       h('button.mc-btn.small', { onclick: () => { ['diamond', 'gold', 'toy_red', 'toy_blue', 'toy_yellow'].forEach(b => store.addBlock(b, 2)); route(); } }, '奖励 10 个方块'),
       h('button.mc-btn.small', { onclick: () => { Object.keys(BLOCKS).forEach(b => store.addBlock(b, 5)); route(); } }, '试玩：每种方块送 5 个'),

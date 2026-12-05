@@ -32,7 +32,7 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
-  margin: 0; height: 100%; overflow: hidden;
+  margin: 0; height: var(--app-h, 100%); overflow: hidden;
   font-family: var(--cn); color: var(--ink);
   background: #6094f0;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
@@ -44,7 +44,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; cursor: poin
 
 /* ---------- scene ---------- */
 .scene-bg, .scene-clouds { position: fixed; left: 0; top: 0; image-rendering: pixelated; image-rendering: crisp-edges; pointer-events: none; }
-.scene-bg { width: 100vw; height: 100vh; z-index: 0; }
+.scene-bg { width: 100vw; height: var(--app-h, 100vh); z-index: 0; }
 .scene-clouds { width: 200vw; height: 240px; z-index: 0; animation: drift 240s linear infinite; opacity: .95; }
 @keyframes drift { to { transform: translateX(-100vw); } }
 

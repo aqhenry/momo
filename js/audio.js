@@ -116,6 +116,10 @@ async function playBuffer(buf, limit = Infinity) {
     src.onended = done;
     current = { stop: () => { try { src.stop(); } catch (e) {} done(); } };
     src.start();
+    // iOS can leave a context 'running' after the app was in the background while its clock stands still and
+    // nothing is heard: notice it, end this clip, and have the next tap build a fresh context
+    const t0 = c.currentTime;
+    setTimeout(() => { if (c === ctx && c.currentTime === t0) { needFresh = true; done(); } }, 500);
   });
 }
 
@@ -164,6 +168,7 @@ export function stopSpeaking() {
 }
 
 let ctx = null;
+let needFresh = false;   // the app was in the background (or the clock stalled): replace the context on the next tap
 let ranBefore = false;   // the context has played at least once, so a non-running state means an interruption
 function ac() {
   if (!ctx || ctx.state === 'closed') {
@@ -185,9 +190,26 @@ function ac() {
 // resume the context, and if iOS refuses to bring it back, replace it with a fresh one
 // (decoded clips are plain AudioBuffers and work in the new context too).
 let primedSpeech = false;
-export function unlockAudio() {
+export function unlockAudio(e) {
   // play through the silent switch, like a game would
   if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback';
+  // only touchend / click may start audio on iOS: build the fresh context there and unlock it with a silent sound
+  if (needFresh && ctx && (!e || e.type === 'touchend' || e.type === 'click')) {
+    needFresh = false;
+    const old = ctx;
+    ctx = null;
+    current?.stop();
+    old.close().catch(() => {});
+    const c = ac();
+    if (c) {
+      try {
+        const s = c.createBufferSource();
+        s.buffer = c.createBuffer(1, 1, 22050);
+        s.connect(c.destination);
+        s.start();
+      } catch (err) {}
+    }
+  }
   const c = ac();
   if (c && c.state !== 'running' && ranBefore) {
     const stale = c;
@@ -214,7 +236,11 @@ for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click']) {
   document.addEventListener(ev, unlockAudio, { capture: true, passive: true });
 }
 // coming back from a call or another app: try straight away (works on some iOS versions; otherwise the next tap does it)
-document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx) ac(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { if (ctx) needFresh = true; }
+  else if (ctx) ac();
+});
+addEventListener('pagehide', () => { if (ctx) needFresh = true; });
 addEventListener('pageshow', () => { if (ctx) ac(); });
 
 function tone(freq, start, dur, type = 'square', gain = 0.08) {

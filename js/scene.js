@@ -7,6 +7,24 @@ const BLOCK = 16;        // scene pixels per block
 
 let bg, clouds;
 
+// The real height of the app. A home-screen web app on iPad (status bar overlaid, viewport-fit=cover) can report
+// a layout viewport shorter than the screen, which left a plain blue band under the game. When the app fills the
+// screen's width (full screen, not Split View / Stage Manager), its height is the screen's other side.
+export function appHeight() {
+  let hgt = Math.max(innerHeight, document.documentElement.clientHeight, visualViewport?.height || 0);
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+  if (standalone && screen.width && screen.height) {
+    const landscape = innerWidth > innerHeight;
+    const long = Math.max(screen.width, screen.height), short = Math.min(screen.width, screen.height);
+    const [sw, sh] = landscape ? [long, short] : [short, long];
+    if (Math.abs(innerWidth - sw) <= 2 && sh > hgt) hgt = sh;
+  }
+  return hgt;
+}
+function fitHeight() {
+  document.documentElement.style.setProperty('--app-h', `${appHeight()}px`);
+}
+
 function rng(seed) {
   let s = seed >>> 0;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
@@ -17,7 +35,7 @@ function loadImg(src) {
 }
 
 async function draw() {
-  const W = Math.ceil(innerWidth / PX), H = Math.ceil(innerHeight / PX);
+  const W = Math.ceil(innerWidth / PX), H = Math.ceil(appHeight() / PX);
   bg.width = W; bg.height = H;
   const g = bg.getContext('2d');
   g.imageSmoothingEnabled = false;
@@ -98,9 +116,13 @@ export function initScene() {
   clouds.className = 'scene-clouds';
   document.body.prepend(clouds);
   document.body.prepend(bg);
-  const redraw = () => { draw(); drawClouds(); };
+  const redraw = () => { fitHeight(); draw(); drawClouds(); };
   redraw();
   let t;
-  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(redraw, 150); });
+  const later = () => { clearTimeout(t); t = setTimeout(redraw, 150); };
+  addEventListener('resize', later);
+  addEventListener('orientationchange', later);
+  visualViewport?.addEventListener('resize', later);
+  addEventListener('pageshow', later);
 }
 
