@@ -925,3 +925,19 @@ div.num-tile { display: flex; align-items: center; justify-content: center; }
 .node-lock .sprite { width: 32px; height: 32px; }
 .bt-mob.boss.rage .pic-art { filter: hue-rotate(-60deg) saturate(1.8) drop-shadow(0 0 8px #ff3030); animation: rage-shake .5s ease-in-out infinite; }
 @keyframes rage-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+
+/* explore mode (js/explore3d.js) */
+.b3-top .tb-right { gap: 10px; }
+.ex-stick { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: rgba(0,0,0,.18); box-shadow: inset 0 0 0 4px rgba(255,255,255,.55); pointer-events: none; opacity: .55; transition: opacity .15s; }
+.ex-stick.active { opacity: 1; }
+.ex-knob { position: absolute; left: 45px; top: 45px; width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,.8); box-shadow: 0 0 0 4px rgba(0,0,0,.35); }
+.ex-right { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+.ex-ud { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.ex-jump, .ex-down { width: 104px; height: 104px; padding: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ex-down { display: none; width: 84px; height: 84px; }
+.ex-down.show { display: inline-flex; }
+.ex-arrow { font-size: 40px; color: #fff; text-shadow: 3px 3px 0 #3f3f3f; }
+.ex-jump.pressed, .ex-down.pressed, .ex-fly.pressed { background-color: #4fb33a; }
+.ex-fly .sprite { width: 28px; height: 28px; }
+.ex-cross { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; pointer-events: none;
+  background: linear-gradient(#fff, #fff) center / 18px 3px no-repeat, linear-gradient(#fff, #fff) center / 3px 18px no-repeat; opacity: .7; filter: drop-shadow(0 0 1px #000); }

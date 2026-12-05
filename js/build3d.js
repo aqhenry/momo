@@ -1,4 +1,4 @@
-// 3D build mode: a 32x32 grass island. One finger turns the camera, two fingers zoom/move.
+// 3D build mode: a 64x64 grass island (the middle of the explore world, js/explore3d.js). One finger turns the camera, two fingers zoom/move.
 // Tap a block face (or the grass) to put the selected block there; in dig mode a tap digs it back out.
 import * as THREE from '../vendor/three/three.module.min.js';
 import { OrbitControls } from '../vendor/three/OrbitControls.js';
@@ -9,12 +9,12 @@ import { spriteEl } from './sprites.js';
 import { sfx } from './audio.js';
 import { burst } from './fx.js';
 
-const HALF = 16;          // build area is x, z in [-16, 15]
-const MAX_Y = 24;
-const key = (x, y, z) => `${x},${y},${z}`;
+export const HALF = 32;   // build area is x, z in [-32, 31] (was 16 before 2026-12; old builds stay in the middle)
+export const MAX_Y = 24;
+export const key = (x, y, z) => `${x},${y},${z}`;
 const inside = (x, y, z) => x >= -HALF && x < HALF && z >= -HALF && z < HALF && y >= 1 && y <= MAX_Y;
 
-function tex(type, face, repeat) {
+export function tex(type, face, repeat) {
   const t = new THREE.CanvasTexture(faceCanvas(type, face));
   t.magFilter = THREE.NearestFilter;
   t.minFilter = THREE.NearestFilter;
@@ -25,7 +25,7 @@ function tex(type, face, repeat) {
 }
 
 const matCache = {};
-function materials(type) {
+export function materials(type) {
   if (matCache[type]) return matCache[type];
   const b = BLOCKS[type] || {};
   const mk = face => {
@@ -62,7 +62,7 @@ function migrate2d(world2d) {
   return out;
 }
 
-export function mountBuild(root, { onBack, onBook }) {
+export function mountBuild(root, { onBack, onBook, onExplore }) {
   let world = store.state.world3d;
   if (!world) {
     world = migrate2d(store.state.world);
@@ -76,12 +76,13 @@ export function mountBuild(root, { onBack, onBook }) {
   const digBtn = h('button.mc-btn.b3-mode', { onclick: () => setMode('dig') }, spriteEl('pickaxe'), '挖掘');
   const undoBtn = h('button.mc-btn.small', { onclick: undo }, spriteEl('back'), '撤销');
   const homeBtn = h('button.mc-btn.small', { onclick: resetView }, spriteEl('compass'), '回到中间');
+  const exploreBtn = onExplore ? h('button.mc-btn.small', { onclick: onExplore }, spriteEl('map'), '去探索') : null;
   root.append(h('div.screen.b3',
     stage,
     h('div.topbar.b3-top',
       h('div.tb-left', h('button.mc-btn.icon', { onclick: onBack }, spriteEl('back'))),
       h('div.tb-title', h('div.plate', spriteEl('bricks'), '我的世界')),
-      h('div.tb-right', h('button.mc-btn.small', { onclick: onBook }, spriteEl('book'), '图鉴'))),
+      h('div.tb-right', exploreBtn, h('button.mc-btn.small', { onclick: onBook }, spriteEl('book'), '图鉴'))),
     h('div.b3-bottom',
       h('div.b3-tools', placeBtn, digBtn, h('div.b3-gap'), undoBtn, homeBtn),
       inv)));
@@ -95,22 +96,22 @@ export function mountBuild(root, { onBack, onBook }) {
   const scene = new THREE.Scene();
   const sky = new THREE.Color(0x8fc3ff);
   scene.background = sky;
-  scene.fog = new THREE.Fog(sky, 70, 140);
+  scene.fog = new THREE.Fog(sky, 100, 220);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x6a5a48, 1.15));
   const sun = new THREE.DirectionalLight(0xffffff, 1.5);
   sun.position.set(12, 30, 18);
   scene.add(sun);
 
-  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 400);
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 500);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.12;
   controls.minDistance = 6;
-  controls.maxDistance = 70;
+  controls.maxDistance = 110;
   controls.maxPolarAngle = Math.PI * 0.48;
   controls.screenSpacePanning = false;
   function resetView() {
-    camera.position.set(17, 11, 25);
+    camera.position.set(22, 14, 32);
     controls.target.set(0, 3, 0);
     controls.update();
   }
@@ -127,8 +128,8 @@ export function mountBuild(root, { onBack, onBook }) {
   ]);
   ground.position.set(0, 0.5, 0);
   scene.add(ground);
-  const meadow = new THREE.Mesh(new THREE.PlaneGeometry(240, 240),
-    new THREE.MeshLambertMaterial({ map: tex('grass', 'top', [240, 240]), color: 0x9ab38a }));
+  const meadow = new THREE.Mesh(new THREE.PlaneGeometry(400, 400),
+    new THREE.MeshLambertMaterial({ map: tex('grass', 'top', [400, 400]), color: 0x9ab38a }));
   meadow.rotation.x = -Math.PI / 2;
   meadow.position.y = -0.02;
   scene.add(meadow);

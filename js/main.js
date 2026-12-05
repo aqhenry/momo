@@ -108,6 +108,7 @@ async function route() {
     else if (name === 'boss') await screenBoss(a);
     else if (name === 'play') await screenPlay(a, b);
     else if (name === 'build') await screenBuild();
+    else if (name === 'explore') await screenExplore();
     else if (name === 'book') screenBook();
     else if (name === 'craft') await screenCraft();
     else if (name === 'parent') await screenParent();
@@ -187,6 +188,7 @@ async function screenHome() {
             playerXP(),
             h('div.row-btns',
               h('button.mc-btn', { onclick: () => { sfx.tap(); go('#/build'); } }, '我的建造'),
+              h('button.mc-btn', { onclick: () => { sfx.tap(); go('#/explore'); } }, '探索世界'),
               h('button.mc-btn.has-alert', { onclick: () => { sfx.tap(); go('#/craft'); } }, '工作台', workbenchAlert() ? h('span.alert-dot', '!') : null),
               h('button.mc-btn', { onclick: () => { sfx.tap(); go('#/book'); } }, '图鉴')))))));
 }
@@ -595,7 +597,13 @@ async function screenCraft() {
 // ---------- build ----------
 async function screenBuild() {
   const { mountBuild } = await import('./build3d.js');
-  mountBuild(app, { onBack: () => go('#/'), onBook: () => go('#/book') });
+  mountBuild(app, { onBack: () => go('#/'), onBook: () => go('#/book'), onExplore: () => go('#/explore') });
+}
+
+// ---------- explore (first person, his build in a bigger generated island) ----------
+async function screenExplore() {
+  const { mountExplore } = await import('./explore3d.js');
+  mountExplore(app, { world: store.state.world3d, onBack: () => go('#/'), onBuild: () => go('#/build') });
 }
 
 // Paper practice has no automatic grading or block rewards: the child and parent check the writing.
