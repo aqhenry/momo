@@ -7,6 +7,7 @@ import { HALF, key, tex, materials, cubeGeometry } from './build3d.js';
 import { h } from './ui.js';
 import { spriteEl } from './sprites.js';
 import { sfx } from './audio.js';
+import { store } from './store.js';
 
 const R = 112;              // world columns are x, z in [-R, R)
 const BOTTOM = -6;          // lowest drawn block
@@ -14,6 +15,13 @@ const SEA = 0.82;           // water surface (the build plot's grass top is y = 
 const EYE = 1.55, BODY = 1.7, HW = 0.3;
 const GRAVITY = 28, JUMP_V = 8.6, WALK = 4.6, SWIM = 2.6, FLY = 10;
 const SEED = 20261205;
+
+// Day and night: one whole day takes DAY_SECONDS of playing (not the clock on the wall). 0 = sunrise;
+// the sun is up for DAYLIGHT of the cycle, then the moon and stars. Nights are dim, never black.
+const DAY_SECONDS = 600, DAYLIGHT = 0.65;
+const SKY = { day: new THREE.Color(0x8fc3ff), dusk: new THREE.Color(0xf29a62), night: new THREE.Color(0x0d1636) };
+// sun height -1..1 for a time of day
+const sunAngle = t => (t < DAYLIGHT ? (t / DAYLIGHT) * Math.PI : Math.PI + ((t - DAYLIGHT) / (1 - DAYLIGHT)) * Math.PI);
 
 // ---------- deterministic noise ----------
 function hash(x, z, s = SEED) {
@@ -199,6 +207,7 @@ export function mountExplore(root, { world, onBack, onBuild }) {
   const jumpBtn = h('button.mc-btn.ex-jump', { 'aria-label': '跳' }, h('span.ex-arrow', '▲'));
   const downBtn = h('button.mc-btn.ex-down', { 'aria-label': '下' }, h('span.ex-arrow', '▼'));
   const flyBtn = h('button.mc-btn.small.ex-fly', { onclick: () => setFly(!flying) }, spriteEl('orb'), '飞行');
+  const sleepBtn = h('button.mc-btn.small.ex-sleep', { onclick: () => { sfx.tap(); sleeping = true; sleepBtn.classList.remove('show'); } }, '睡觉到天亮');
   root.append(h('div.screen.b3.ex',
     stage, stick,
     h('div.topbar.b3-top',
@@ -207,7 +216,7 @@ export function mountExplore(root, { world, onBack, onBuild }) {
       h('div.tb-right',
         h('button.mc-btn.small', { onclick: () => { sfx.tap(); spawn(); } }, spriteEl('compass'), '回家'),
         onBuild ? h('button.mc-btn.small', { onclick: onBuild }, spriteEl('bricks'), '去建造') : null)),
-    h('div.ex-right', flyBtn, h('div.ex-ud', jumpBtn, downBtn)),
+    h('div.ex-right', sleepBtn, flyBtn, h('div.ex-ud', jumpBtn, downBtn)),
     h('div.ex-cross')));
 
   // ---------- scene ----------
@@ -217,13 +226,40 @@ export function mountExplore(root, { world, onBack, onBuild }) {
   stage.append(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const skyColor = new THREE.Color(0x8fc3ff), deepColor = new THREE.Color(0x2c5aa8);
+  const skyColor = SKY.day.clone(), deepColor = new THREE.Color(0x2c5aa8);
   scene.background = skyColor.clone();
   scene.fog = new THREE.Fog(skyColor.clone(), 55, 125);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x6a5a48, 1.15));
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x6a5a48, 1.15);
+  scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 1.5);
   sun.position.set(12, 30, 18);
   scene.add(sun);
+
+  // sky things that travel with the camera: square sun and moon, stars
+  const sky = new THREE.Group();
+  const disc = (size, color, craters) => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 8;
+    const g = c.getContext('2d');
+    g.fillStyle = color; g.fillRect(0, 0, 8, 8);
+    if (craters) { g.fillStyle = '#b8bfd8'; for (const [x, y] of [[1, 2], [5, 1], [4, 5], [2, 5], [6, 4]]) g.fillRect(x, y, 1, 1); }
+    const t = new THREE.CanvasTexture(c);
+    t.magFilter = t.minFilter = THREE.NearestFilter;
+    t.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: t, fog: false, transparent: true }));
+  };
+  const sunDisc = disc(16, '#fff3a6'), moonDisc = disc(11, '#e9ecf8', true);
+  const starPos = [];
+  for (let i = 0; i < 260; i++) {
+    const a = hash(i, 1, 77) * Math.PI * 2, e = Math.asin(0.08 + hash(i, 2, 77) * 0.92);
+    starPos.push(Math.cos(a) * Math.cos(e) * 120, Math.sin(e) * 120, Math.sin(a) * Math.cos(e) * 120);
+  }
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+  const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 2, sizeAttenuation: false, fog: false, transparent: true, opacity: 0 });
+  const stars = new THREE.Points(starGeo, starMat);
+  sky.add(sunDisc, moonDisc, stars);
+  scene.add(sky);
 
   for (const m of terrainMeshes(height, top)) scene.add(m);
   for (const m of voxelMeshes(deco)) scene.add(m);
@@ -394,7 +430,7 @@ export function mountExplore(root, { world, onBack, onBuild }) {
   el.addEventListener('pointerup', end);
   el.addEventListener('pointercancel', end);
 
-  if (location.hostname === 'localhost') window.__explore = { P, look: (y, p) => { yaw = y; pitch = p; }, height, solidAt, step, keys, held };
+  if (location.hostname === 'localhost') window.__explore = { P, look: (y, p) => { yaw = y; pitch = p; }, height, solidAt, step, keys, held, setTime: t => { time = t; } };
 
   // ---------- loop ----------
   let drawn = '';
@@ -412,9 +448,29 @@ export function mountExplore(root, { world, onBack, onBuild }) {
 
   // 60 frames a second at most (the iPad Pro screen asks for 120; 30 felt less smooth when turning), and the picture is only redrawn when the view changed
   const FRAME = 1000 / (Number(new URLSearchParams(location.search).get('fps')) || 60);   // ?fps=30 to compare on the iPad
-  let last = performance.now();
+  let last = performance.now(), time = store.state.exploreTime ?? 0.1, sleeping = false, savedAt = 0;
+  const skyNow = new THREE.Color(), tmp = new THREE.Color();
+  function daylight() {
+    const a = sunAngle(time), hgt = Math.sin(a);
+    const day = smooth(-0.12, 0.25, hgt);                         // 0 night .. 1 day
+    const dusk = Math.max(0, 1 - Math.abs(hgt) / 0.28) * 0.75;    // orange near the horizon
+    skyNow.copy(SKY.night).lerp(SKY.day, day).lerp(SKY.dusk, dusk);
+    hemi.intensity = 0.42 + 0.75 * day;
+    sun.intensity = 0.25 + 1.25 * day;
+    sun.color.copy(tmp.setRGB(1, 1, 1)).lerp(SKY.dusk, dusk * 0.6);
+    if (day < 0.5) sun.color.lerp(tmp.setRGB(0.55, 0.65, 1), 1 - day * 2);
+    const dir = [Math.cos(a), Math.sin(a), 0.35];
+    sun.position.set(dir[0] * 30, Math.abs(dir[1]) * 30 + 8, dir[2] * 30);
+    sunDisc.position.set(dir[0] * 110, dir[1] * 110, dir[2] * 110);
+    moonDisc.position.set(-dir[0] * 110, -dir[1] * 110, -dir[2] * 110);
+    sunDisc.lookAt(sky.position); moonDisc.lookAt(sky.position);
+    starMat.opacity = 1 - smooth(-0.25, 0.05, hgt);
+    cloudMat.color.setRGB(0.35, 0.38, 0.5).lerp(tmp.setRGB(1, 1, 1), day).lerp(tmp.setRGB(1, 0.8, 0.7), dusk * 0.5);
+    return day;
+  }
   function frame(now) {
     if (!stage.isConnected) {
+      store.setExploreTime(time);
       ro.disconnect();
       removeEventListener('keydown', kd);
       removeEventListener('keyup', ku);
@@ -425,6 +481,12 @@ export function mountExplore(root, { world, onBack, onBuild }) {
     if (now - last < FRAME - 4) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    // sleeping fast-forwards the night to sunrise in about two seconds
+    if (sleeping) {
+      time += dt * 0.25;
+      if (time >= 1) { time = 0.02; sleeping = false; }
+    } else time = (time + dt / DAY_SECONDS) % 1;
+    if (now - savedAt > 15000) { savedAt = now; store.setExploreTime(time); }
     // joystick (dead zone, then full speed sooner so small thumbs still walk) + keys
     let fx = -move.y, sx = move.x;
     const mag = Math.hypot(fx, sx);
@@ -441,12 +503,16 @@ export function mountExplore(root, { world, onBack, onBuild }) {
 
     camera.position.set(P.x, P.y + EYE, P.z);
     camera.rotation.set(pitch, yaw, 0);
+    sky.position.copy(camera.position);
+    const day = daylight();
+    sleepBtn.classList.toggle('show', day < 0.3 && !sleeping);
     const under = camera.position.y < SEA;
-    scene.fog.color.copy(under ? deepColor : skyColor);
-    scene.background.copy(under ? deepColor : skyColor);
+    if (under) tmp.copy(deepColor).lerp(SKY.night, (1 - day) * 0.7);
+    scene.fog.color.copy(under ? tmp : skyNow);
+    scene.background.copy(under ? tmp : skyNow);
     scene.fog.near = under ? 1 : 55;
     scene.fog.far = under ? 22 : 125;
-    const view = `${P.x.toFixed(3)},${P.y.toFixed(3)},${P.z.toFixed(3)},${yaw.toFixed(4)},${pitch.toFixed(4)},${stage.clientWidth}x${stage.clientHeight}`;
+    const view = `${Math.floor(time * DAY_SECONDS * 2)},${P.x.toFixed(3)},${P.y.toFixed(3)},${P.z.toFixed(3)},${yaw.toFixed(4)},${pitch.toFixed(4)},${stage.clientWidth}x${stage.clientHeight}`;
     if (view === drawn) return;
     drawn = view;
     renderer.render(scene, camera);

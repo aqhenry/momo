@@ -19,7 +19,8 @@ const fresh = () => ({
   pets: {},       // pet id -> date tamed (workbench 宠物 tab)
   fishing: null,  // { start: xp when the line was cast }
   bank: {},       // item key -> { box 0..5, due: day number, seen } (spaced review for the daily dungeon, js/battle.js)
-  daily: { last: null, streak: 0, best: 0, days: {} },   // daily dungeon check-ins (days: date -> stars)
+  daily: { last: null, streak: 0, best: 0, days: {} },
+  exploreTime: 0.1,   // explore mode's day/night clock, 0..1 (0 = sunrise), js/explore3d.js   // daily dungeon check-ins (days: date -> stars)
 });
 
 let state = load();
@@ -140,6 +141,8 @@ export const store = {
   setDaily(d) { state.daily = d; save(); },
   bump(stat, n = 1) { state.stats[stat] = (state.stats[stat] || 0) + n; save(); },
   claimTrophy(id) { state.trophies[id] = (state.trophies[id] || 0) + 1; save(); },
+
+  setExploreTime(t) { state.exploreTime = t; save(); },
 
   setWorld3d(world) {
     state.world3d = world;

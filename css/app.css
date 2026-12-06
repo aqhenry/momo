@@ -941,3 +941,5 @@ div.num-tile { display: flex; align-items: center; justify-content: center; }
 .ex-fly .sprite { width: 28px; height: 28px; }
 .ex-cross { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; pointer-events: none;
   background: linear-gradient(#fff, #fff) center / 18px 3px no-repeat, linear-gradient(#fff, #fff) center / 3px 18px no-repeat; opacity: .7; filter: drop-shadow(0 0 1px #000); }
+.ex-sleep { display: none; background-color: #3b4a8a; }
+.ex-sleep.show { display: inline-flex; }
