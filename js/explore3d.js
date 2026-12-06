@@ -410,8 +410,8 @@ export function mountExplore(root, { world, onBack, onBuild }) {
   ro.observe(stage);
   resize();
 
-  // 30 frames a second at most (the iPad Pro screen asks for 120), and the picture is only redrawn when the view changed
-  const FRAME = 1000 / 30;
+  // 60 frames a second at most (the iPad Pro screen asks for 120; 30 felt less smooth when turning), and the picture is only redrawn when the view changed
+  const FRAME = 1000 / (Number(new URLSearchParams(location.search).get('fps')) || 60);   // ?fps=30 to compare on the iPad
   let last = performance.now();
   function frame(now) {
     if (!stage.isConnected) {
