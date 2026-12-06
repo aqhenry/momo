@@ -3,7 +3,7 @@
 // beaches, a snowy mountain, trees. Left thumb = joystick, right thumb = look around, jump button
 // (walking into a one-block step jumps by itself), fly button. Nothing can be built or dug here.
 import * as THREE from '../vendor/three/three.module.min.js';
-import { HALF, key, tex, materials } from './build3d.js';
+import { HALF, key, tex, materials, cubeGeometry } from './build3d.js';
 import { h } from './ui.js';
 import { spriteEl } from './sprites.js';
 import { sfx } from './audio.js';
@@ -104,11 +104,14 @@ function generate() {
   return { height, top, deco };
 }
 
-// one mesh per (block, face) holding every visible terrain face
+// one mesh per 56x56 chunk and (block, face): chunks behind him or past the fog are skipped by frustum culling
+const CHUNK = 56;
+const chunkOf = (x, z) => `${Math.floor(x / CHUNK)},${Math.floor(z / CHUNK)}`;
 function terrainMeshes(height, top) {
   const groups = {};
+  let cx = 0, cz = 0;
   const quad = (type, face, pts, n) => {
-    const g = groups[`${type}:${face}`] ||= { type, face, pos: [], nor: [], uv: [], idx: [] };
+    const g = groups[`${chunkOf(cx, cz)}:${type}:${face}`] ||= { type, face, pos: [], nor: [], uv: [], idx: [] };
     const base = g.pos.length / 3;
     for (const p of pts) g.pos.push(...p);
     for (let i = 0; i < 4; i++) g.nor.push(...n);
@@ -119,6 +122,7 @@ function terrainMeshes(height, top) {
   const sideType = (t, y, Y) => (y === Y ? t : y > Y - 3 ? below(t) : 'stone');
   for (let x = -R; x < R; x++) for (let z = -R; z < R; z++) {
     const Y = height(x, z), t = top(x, z), y1 = Y + 1;
+    cx = x; cz = z;
     quad(t, 'top', [[x, y1, z + 1], [x + 1, y1, z + 1], [x + 1, y1, z], [x, y1, z]], [0, 1, 0]);
     for (const [ax, az] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const n = height(x + ax, z + az);
@@ -137,21 +141,27 @@ function terrainMeshes(height, top) {
     geo.setAttribute('normal', new THREE.Float32BufferAttribute(g.nor, 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute(g.uv, 2));
     geo.setIndex(g.idx);
-    return new THREE.Mesh(geo, materials(g.type)[g.face === 'top' ? 2 : 0]);
+    geo.computeBoundingSphere();
+    return new THREE.Mesh(geo, materials(g.type)[g.face === 'top' ? 1 : 0]);
   });
 }
 
 function voxelMeshes(blocks) {
   const byType = {};
-  for (const [k, t] of blocks) (byType[t] ||= []).push(k);
-  const cube = new THREE.BoxGeometry(1, 1, 1);
+  for (const [k, t] of blocks) {
+    const [x, , z] = k.split(',').map(Number);
+    (byType[`${chunkOf(x, z)}:${t}`] ||= []).push(k);
+  }
+  const cube = cubeGeometry();
   const mtx = new THREE.Matrix4();
-  return Object.entries(byType).map(([type, keys]) => {
+  return Object.entries(byType).map(([ct, keys]) => {
+    const type = ct.split(':')[1];
     const mesh = new THREE.InstancedMesh(cube, materials(type), keys.length);
     keys.forEach((k, i) => {
       const [x, y, z] = k.split(',').map(Number);
       mesh.setMatrixAt(i, mtx.makeTranslation(x + 0.5, y + 0.5, z + 0.5));
     });
+    mesh.computeBoundingSphere();
     return mesh;
   });
 }
@@ -202,7 +212,7 @@ export function mountExplore(root, { world, onBack, onBuild }) {
 
   // ---------- scene ----------
   const renderer = new THREE.WebGLRenderer({ antialias: false });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.setPixelRatio(1);   // pixel-art blocks look the same at 1x and the GPU fills a quarter of the pixels
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   stage.append(renderer.domElement);
 
@@ -219,13 +229,13 @@ export function mountExplore(root, { world, onBack, onBuild }) {
   for (const m of voxelMeshes(deco)) scene.add(m);
   for (const m of voxelMeshes(Object.entries(world))) scene.add(m);
 
-  const seabed = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshLambertMaterial({ map: tex('sand', 'top', [900, 900]) }));
+  const seabed = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshLambertMaterial({ map: tex('sand', 'top', [500, 500]) }));
   seabed.rotation.x = -Math.PI / 2;
   seabed.position.y = BOTTOM + 1;
   scene.add(seabed);
   const wt = waterTexture();
-  wt.repeat.set(900, 900);
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(900, 900),
+  wt.repeat.set(500, 500);
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(500, 500),
     new THREE.MeshLambertMaterial({ map: wt, transparent: true, opacity: 0.72, depthWrite: false, side: THREE.DoubleSide }));
   water.rotation.x = -Math.PI / 2;
   water.position.y = SEA;
@@ -233,15 +243,18 @@ export function mountExplore(root, { world, onBack, onBuild }) {
   scene.add(water);
 
   const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, fog: false });
-  const clouds = new THREE.Group();
+  // all clouds are one instanced mesh (one draw call)
+  const clouds = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1.5, 1), cloudMat, 40);
+  const cm = new THREE.Matrix4();
   for (let i = 0; i < 40; i++) {
-    const c = new THREE.Mesh(new THREE.BoxGeometry(8 + hash(i, 1, 50) * 14, 1.5, 6 + hash(i, 2, 50) * 8), cloudMat);
-    c.position.set((hash(i, 3, 50) - 0.5) * 320, 44 + hash(i, 4, 50) * 8, (hash(i, 5, 50) - 0.5) * 320);
-    clouds.add(c);
+    cm.makeScale(8 + hash(i, 1, 50) * 14, 1, 6 + hash(i, 2, 50) * 8)
+      .setPosition((hash(i, 3, 50) - 0.5) * 320, 44 + hash(i, 4, 50) * 8, (hash(i, 5, 50) - 0.5) * 320);
+    clouds.setMatrixAt(i, cm);
   }
+  clouds.computeBoundingSphere();
   scene.add(clouds);
 
-  const camera = new THREE.PerspectiveCamera(70, 1, 0.08, 260);
+  const camera = new THREE.PerspectiveCamera(70, 1, 0.08, 135);
   camera.rotation.order = 'YXZ';
 
   // ---------- player ----------
@@ -384,17 +397,21 @@ export function mountExplore(root, { world, onBack, onBuild }) {
   if (location.hostname === 'localhost') window.__explore = { P, look: (y, p) => { yaw = y; pitch = p; }, height, solidAt, step, keys, held };
 
   // ---------- loop ----------
+  let drawn = '';
   function resize() {
     const w = stage.clientWidth, hgt = stage.clientHeight;
     renderer.setSize(w, hgt, false);
     camera.aspect = w / hgt;
     camera.updateProjectionMatrix();
     restStick();
+    drawn = '';     // resizing clears the canvas
   }
   const ro = new ResizeObserver(resize);
   ro.observe(stage);
   resize();
 
+  // 30 frames a second at most (the iPad Pro screen asks for 120), and the picture is only redrawn when the view changed
+  const FRAME = 1000 / 30;
   let last = performance.now();
   function frame(now) {
     if (!stage.isConnected) {
@@ -404,6 +421,8 @@ export function mountExplore(root, { world, onBack, onBuild }) {
       renderer.dispose();
       return;
     }
+    requestAnimationFrame(frame);
+    if (now - last < FRAME - 4) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     // joystick (dead zone, then full speed sooner so small thumbs still walk) + keys
@@ -427,9 +446,10 @@ export function mountExplore(root, { world, onBack, onBuild }) {
     scene.background.copy(under ? deepColor : skyColor);
     scene.fog.near = under ? 1 : 55;
     scene.fog.far = under ? 22 : 125;
-    clouds.position.x = (now / 1000) * 0.6 % 160;
+    const view = `${P.x.toFixed(3)},${P.y.toFixed(3)},${P.z.toFixed(3)},${yaw.toFixed(4)},${pitch.toFixed(4)},${stage.clientWidth}x${stage.clientHeight}`;
+    if (view === drawn) return;
+    drawn = view;
     renderer.render(scene, camera);
-    requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 }

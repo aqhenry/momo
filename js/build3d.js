@@ -24,6 +24,18 @@ export function tex(type, face, repeat) {
   return t;
 }
 
+// a unit cube whose four sides are one draw group: [sides, top, bottom] (BoxGeometry has six groups = six draw calls)
+let cubeGeo;
+export function cubeGeometry() {
+  if (cubeGeo) return cubeGeo;
+  const g = new THREE.BoxGeometry(1, 1, 1);
+  const idx = g.index.array, face = i => Array.from(idx.slice(i * 6, i * 6 + 6));
+  g.setIndex([0, 1, 4, 5].flatMap(face).concat(face(2), face(3)));    // box faces: +x -x +y -y +z -z
+  g.clearGroups();
+  g.addGroup(0, 24, 0); g.addGroup(24, 6, 1); g.addGroup(30, 6, 2);
+  return (cubeGeo = g);
+}
+
 const matCache = {};
 export function materials(type) {
   if (matCache[type]) return matCache[type];
@@ -37,7 +49,7 @@ export function materials(type) {
     });
   };
   const side = mk('side');
-  return (matCache[type] = [side, side, mk('top'), mk('bottom'), side, side]);
+  return (matCache[type] = [side, mk('top'), mk('bottom')]);   // groups of cubeGeometry()
 }
 
 // Old 2D build (20x12 grid, bottom two rows ground) becomes a wall in the middle of the island.
@@ -89,7 +101,7 @@ export function mountBuild(root, { onBack, onBook, onExplore }) {
 
   // ---------- three.js ----------
   const renderer = new THREE.WebGLRenderer({ antialias: false });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   stage.append(renderer.domElement);
 
@@ -142,6 +154,8 @@ export function mountBuild(root, { onBack, onBook, onExplore }) {
     scene.add(c);
   }
 
+  let dirty = true, last = 0;   // render loop state (see frame)
+
   // outline that flashes where a block was placed / dug
   const outline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.03, 1.03, 1.03)),
     new THREE.LineBasicMaterial({ color: 0x111111 }));
@@ -151,14 +165,16 @@ export function mountBuild(root, { onBack, onBook, onExplore }) {
   function flash(x, y, z) {
     outline.position.set(x + 0.5, y + 0.5, z + 0.5);
     outline.visible = true;
+    dirty = true;
     clearTimeout(outlineTimer);
-    outlineTimer = setTimeout(() => { outline.visible = false; }, 500);
+    outlineTimer = setTimeout(() => { outline.visible = false; dirty = true; }, 500);
   }
 
   // one InstancedMesh per block type, rebuilt after each change
-  const cube = new THREE.BoxGeometry(1, 1, 1);
+  const cube = cubeGeometry();
   let meshes = [];
   function rebuild() {
+    dirty = true;
     meshes.forEach(m => { scene.remove(m); m.dispose(); });
     const byType = {};
     for (const [k, t] of Object.entries(world)) (byType[t] ||= []).push(k);
@@ -284,21 +300,24 @@ export function mountBuild(root, { onBack, onBook, onExplore }) {
     renderer.setSize(w, hgt, false);
     camera.aspect = w / hgt;
     camera.updateProjectionMatrix();
+    dirty = true;
   }
   const ro = new ResizeObserver(resize);
   ro.observe(stage);
   resize();
 
-  function frame() {
+  function frame(now) {
     if (!stage.isConnected) {
       ro.disconnect();
       controls.dispose();
       renderer.dispose();
       return;
     }
-    controls.update();
-    renderer.render(scene, camera);
     requestAnimationFrame(frame);
+    // redraw only while the camera moves (or eases out) and after edits, at most 60 times a second
+    if (now - last < 1000 / 60 - 4) return;
+    last = now;
+    if (controls.update() || dirty) { dirty = false; renderer.render(scene, camera); }
   }
   requestAnimationFrame(frame);
 }
