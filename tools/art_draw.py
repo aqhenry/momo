@@ -823,6 +823,162 @@ def boss_ink_squid():
     return p.finish()
 
 
+# ---------- The Hungry Giant / P41 letters / 3A "When did you start ...?" ----------
+@pic
+def giant():
+    p = Pic()
+    p.rect((9, 22, 14, 29), '#2f4f9a'); p.rect((17, 22, 22, 29), '#2f4f9a')      # striped trousers
+    for y in (23, 25, 27):
+        p.rect((9, y, 14, y), '#f4f4f4', bevel=False); p.rect((17, y, 22, y), '#f4f4f4', bevel=False)
+    p.layer(lambda d, c: d.rounded_rectangle((4, 29, 14, 31), radius=1, fill=c), '#d6343a')   # big red shoes
+    p.layer(lambda d, c: d.rounded_rectangle((17, 29, 27, 31), radius=1, fill=c), '#d6343a')
+    p.layer(lambda d, c: d.rounded_rectangle((6, 12, 25, 24), radius=4, fill=c), '#2f62b0')   # blue coat
+    p.rect((6, 21, 25, 22), '#e8b020', bevel=False)                               # belt
+    p.ellipse((9, 2, 22, 14), '#e8a07a')                                          # head
+    p.layer(lambda d, c: d.pieslice((8, 0, 23, 9), 180, 360, fill=c), '#e8e8ee')  # white hair
+    p.poly([(9, 8), (22, 8), (21, 18), (16, 21), (10, 18)], '#f4f4f8')           # big white beard
+    p.ellipse((14, 6, 18, 10), '#d8706a')                                         # nose
+    p.line([(10, 4), (13, 5)], '#2a1d18'); p.line([(18, 5), (21, 4)], '#2a1d18')  # cross eyebrows
+    p.px([(12, 6), (19, 6)], '#2a1d18')
+    p.rect((13, 12, 18, 13), '#7a2020', bevel=False)                              # roaring mouth
+    p.ellipse((1, 13, 7, 19), '#e8a07a'); p.ellipse((24, 13, 30, 19), '#e8a07a')  # fists
+    return p.finish()
+
+
+@pic
+def club():
+    p = Pic()
+    p.line([(5, 29), (17, 15)], '#8a5a2e', width=4)                                # handle
+    for a, b in (((20, 3), (20, 26)), ((8, 12), (31, 12)), ((11, 5), (29, 23)), ((11, 21), (29, 3))):
+        p.line([a, b], '#c4c4cc', width=1)                                         # spikes
+    p.ellipse((13, 5, 27, 19), '#7a3a20')                                         # knob
+    p.px([(17, 8), (22, 9), (16, 14), (23, 15), (20, 12)], '#e8e8ee')
+    return p.finish()
+
+
+@pic
+def butter():
+    p = Pic()
+    p.ellipse((2, 20, 29, 29), '#e8f0f8')                                         # plate
+    p.poly([(7, 14), (21, 10), (27, 14), (27, 21), (13, 25), (7, 21)], '#ffd84a')
+    p.poly([(7, 14), (21, 10), (27, 14), (13, 18)], '#fff09a')                    # top face
+    p.line([(13, 18), (13, 25)], '#e0b420')
+    return p.finish()
+
+
+@pic
+def honey():
+    p = Pic()
+    p.layer(lambda d, c: d.rounded_rectangle((6, 9, 25, 30), radius=4, fill=c), '#f0a018')   # jar of honey
+    p.rect((8, 5, 23, 9), '#d6343a')                                              # lid
+    p.rect((10, 15, 21, 23), '#fff6d8')                                           # label
+    p.ellipse((13, 17, 18, 21), '#ffd23a')
+    p.px([(15, 17), (16, 17), (14, 19), (17, 19)], '#2a1d18')
+    p.poly([(8, 9), (12, 9), (11, 14), (9, 12)], '#ffc030')                       # drip
+    return p.finish()
+
+
+@pic
+def beehive():
+    p = Pic()
+    p.rect((3, 28, 28, 31), '#8a8a92')                                            # stone
+    for k, (y, w) in enumerate(((22, 12), (16, 11), (10, 9), (5, 6))):
+        p.layer(lambda d, c, y=y, w=w: d.rounded_rectangle((16 - w, y, 15 + w, y + 6), radius=3, fill=c), '#f0b030' if k % 2 == 0 else '#e09a20')
+    p.ellipse((13, 22, 18, 27), '#3a2a1a', bevel=False)                           # door
+    for x, y in ((27, 6), (4, 9)):
+        p.ellipse((x - 2, y - 1, x + 1, y + 2), '#ffd23a')
+        p.px([(x - 1, y - 2), (x + 1, y - 2)], '#e8f4ff')
+    return p.finish()
+
+
+@pic
+def people():
+    img = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
+    for name, (x, y) in (('girl', (0, 6)), ('kid', (15, 6)), ('dad', (7, 1))):
+        small = library(name).resize((19, 19), Image.NEAREST)
+        img.alpha_composite(small, (x, y + 7))
+    return img
+
+
+@pic
+def crawl():
+    p = Pic()
+    p.ellipse((9, 13, 24, 22), '#7fc0f0')                                         # body on all fours
+    p.rect((10, 20, 12, 27), '#f6c9a0'); p.rect((21, 20, 23, 27), '#f6c9a0')     # arms / knees
+    p.rect((8, 25, 13, 27), '#f6c9a0'); p.rect((20, 25, 25, 27), '#f6c9a0')
+    p.ellipse((21, 8, 31, 18), '#f8d2ae')                                         # head
+    p.poly([(25, 8), (27, 5), (28, 9)], '#8a5a2e')
+    p.px([(28, 12)], '#2a1d18'); p.px([(29, 15)], '#ff9a9a')
+    p.rect((0, 28, 31, 31), '#c8a070')                                            # floor
+    return p.finish()
+
+
+@pic
+def walk():
+    p = Pic()
+    p.rect((0, 29, 31, 31), '#5aaa3a')
+    p.line([(13, 21), (9, 28)], '#3f6fd0', width=3); p.line([(17, 21), (21, 28)], '#3f6fd0', width=3)   # legs mid-step
+    p.rect((7, 27, 11, 29), '#e0303a'); p.rect((20, 27, 24, 29), '#e0303a')
+    p.layer(lambda d, c: d.rounded_rectangle((10, 12, 20, 22), radius=3, fill=c), '#ffd23a')   # body
+    p.line([(10, 14), (5, 10)], '#f6c9a0', width=2); p.line([(20, 14), (25, 10)], '#f6c9a0', width=2)   # arms up for balance
+    p.ellipse((8, 1, 22, 14), '#f8d2ae')                                          # big head
+    p.poly([(13, 2), (15, 0), (17, 2)], '#8a5a2e')
+    p.px([(12, 7), (18, 7)], '#2a1d18')
+    p.line([(13, 10), (15, 11), (17, 10)], '#c04050')
+    return p.finish()
+
+
+@pic
+def tricycle():
+    p = Pic()
+    p.ellipse((14, 9, 31, 26), '#2a2a2a')                                         # big front wheel (ring)
+    p.ellipse((17, 12, 28, 23), '#e8f0f8', bevel=False)
+    p.line([(22, 12), (22, 23)], '#8a8a92'); p.line([(17, 17), (28, 17)], '#8a8a92')
+    p.ellipse((1, 18, 11, 28), '#2a2a2a')                                         # small back wheel
+    p.ellipse((3, 20, 9, 26), '#e8f0f8', bevel=False)
+    p.line([(6, 23), (21, 13)], '#d6343a', width=3)                               # frame
+    p.line([(22, 17), (19, 4)], '#d6343a', width=2)                               # fork up to the handlebar
+    p.line([(15, 4), (22, 3)], '#2a2a2a', width=2)
+    p.rect((4, 14, 11, 16), '#3f6fd0')                                            # seat
+    p.line([(8, 16), (9, 21)], '#8a8a92', width=2)
+    p.ellipse((20, 16, 24, 20), '#ffd23a')                                        # pedal hub
+    return p.finish()
+
+
+@pic
+def school():
+    p = Pic()
+    p.rect((0, 29, 31, 31), '#5aaa3a')
+    p.rect((3, 13, 28, 29), '#f2e6c8')                                            # building
+    p.poly([(1, 14), (16, 5), (30, 14)], '#d6343a')                               # roof
+    p.ellipse((13, 8, 18, 13), '#ffffff')                                         # clock
+    p.px([(15, 9), (15, 10), (16, 10)], '#2a1d18')
+    for x in (5, 21):
+        p.rect((x, 17, x + 5, 21), '#7fc8f0')                                     # windows
+    p.rect((13, 20, 18, 29), '#8a5a2e')                                           # door
+    p.line([(26, 5), (26, 1)], '#5a5a5a'); p.rect((27, 1, 30, 3), '#e0303a')      # flag
+    return p.finish()
+
+
+@pic
+def home():
+    p = Pic()
+    p.rect((0, 29, 31, 31), '#5aaa3a')
+    p.rect((5, 15, 26, 29), '#e8d0a0')
+    p.poly([(2, 16), (16, 4), (29, 16)], '#8a4a2a')
+    p.rect((21, 5, 24, 11), '#8a8a92')                                            # chimney
+    p.rect((13, 20, 18, 29), '#5a8ad0')
+    p.rect((7, 18, 11, 22), '#ffe680'); p.rect((20, 18, 24, 22), '#ffe680')
+    return p.finish()
+
+
+@pic
+def queen_bee():
+    p = Pic(strip_outline(library('bee').copy()))
+    crown(p, 10, 0, 11)
+    return p.finish()
+
+
 def main():
     names = sys.argv[1:] or [n for n in DRAW if not (ART / f'{n}.png').exists()]
     for n in names:

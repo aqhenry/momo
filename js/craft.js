@@ -99,6 +99,8 @@ export const ACHIEVEMENTS = [
   { id: 'zoo-all', block: 'crown_block', title: '闯过国王的动物园' },
   { id: 'xuedi', block: 'easel_block', title: '会背《雪地里的小画家》' },
   { id: 'qiutian', block: 'autumn_block', title: '会背《秋天》' },
+  { id: 'giant-story', block: 'honey_jar_block', title: '读懂 The Hungry Giant' },
+  { id: 'grow-up', block: 'growth_chart', title: '会说 When did you start ...?' },
   { id: 'streak-3', block: 'campfire_block', title: '每日副本连续打卡 3 天' },
   { id: 'streak-7', block: 'lantern_block', title: '每日副本连续打卡 7 天' },
   { id: 'streak-14', block: 'meteor_block', title: '每日副本连续打卡 14 天' },
@@ -112,6 +114,7 @@ export const ACHIEVEMENTS = [
   { id: 'boss-yuwen-poems2', block: 'trophy_bamboo', title: '打败风吹竹林的大怪物' },
   { id: 'boss-english-u5', block: 'trophy_zoo', title: '打败国王的动物园的大怪物' },
   { id: 'boss-yuwen-snow', block: 'trophy_paint', title: '打败雪地小画家的大怪物' },
+  { id: 'boss-english-giant', block: 'trophy_giant', title: '打败饥饿的巨人' },
 ];
 
 const stagesDone = s => Object.values(s.progress).reduce((a, lv) => a + Object.values(lv).filter(x => x.done).length, 0);

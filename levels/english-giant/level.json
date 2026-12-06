@@ -1,0 +1,1321 @@
+{
+ "id": "english-giant",
+ "title": "饥饿的巨人",
+ "blockSet": "giant",
+ "audioProfile": "jqx-b",
+ "rewardPolicy": "challenge",
+ "boss": {
+  "block": "trophy_giant",
+  "art": "giant"
+ },
+ "note": "英语 P41 字母儿歌 Qq Rr Ss Tt（预习跟读）· 绘本 The Hungry Giant 精读（单词、故事理解、指读）· 3A 口语 When did you start ...?",
+ "intro": "墨然，一个饿肚子的大巨人来到了村子里！先跟着读字母儿歌，再读懂巨人的故事，最后学会用英语说你小时候的事。闯过全部关卡，就能和巨人大战一场！",
+ "speech": {
+  "pause": "休息一下吗？点绿色箭头继续玩，点地图回去。",
+  "combo": "你又连对了三题，经验加倍！"
+ },
+ "achievements": [
+  {
+   "id": "giant-story",
+   "block": "honey_jar_block",
+   "title": "读懂 The Hungry Giant",
+   "stages": [
+    "words",
+    "story",
+    "read"
+   ]
+  },
+  {
+   "id": "grow-up",
+   "block": "growth_chart",
+   "title": "会说 When did you start ...?",
+   "stages": [
+    "when",
+    "say"
+   ]
+  }
+ ],
+ "stages": [
+  {
+   "id": "letters",
+   "title": "字母儿歌",
+   "icon": "art:queen_bee",
+   "note": "P41 Qq Rr Ss Tt 跟读",
+   "items": [
+    {
+     "type": "pointRead",
+     "q": "Q for queen bee. R for rabbit.",
+     "source": "英语 P41 字母",
+     "lines": [
+      "Q for queen bee.",
+      "R for rabbit."
+     ],
+     "pic": "art:queen_bee",
+     "say": "听字母儿歌：Q for queen bee. R for rabbit. 跟着读，用手指着点。",
+     "after": "Q for queen bee. R for rabbit."
+    },
+    {
+     "type": "pointRead",
+     "q": "The queen bee flies around.",
+     "source": "英语 P41 字母",
+     "lines": [
+      "The queen bee flies around."
+     ],
+     "pic": "art:queen_bee",
+     "say": "听一听：The queen bee flies around. 指着读一读。",
+     "after": "The queen bee flies around."
+    },
+    {
+     "type": "pointRead",
+     "q": "The rabbit runs around.",
+     "source": "英语 P41 字母",
+     "lines": [
+      "The rabbit runs around."
+     ],
+     "pic": "art:rabbit",
+     "say": "听一听：The rabbit runs around. 指着读一读。",
+     "after": "The rabbit runs around."
+    },
+    {
+     "type": "pointRead",
+     "q": "S for snake. T for tiger.",
+     "source": "英语 P41 字母",
+     "lines": [
+      "S for snake.",
+      "T for tiger."
+     ],
+     "pic": "art:tiger",
+     "say": "听字母儿歌：S for snake. T for tiger. 跟着读，用手指着点。",
+     "after": "S for snake. T for tiger."
+    },
+    {
+     "type": "pointRead",
+     "q": "Who is the king, the snake or the tiger?",
+     "source": "英语 P41 字母",
+     "lines": [
+      "Who is the king,",
+      "the snake or the tiger?"
+     ],
+     "pic": "art:tiger",
+     "say": "听一听：Who is the king, the snake or the tiger? 谁是大王？跟着读。",
+     "after": "Who is the king, the snake or the tiger?"
+    },
+    {
+     "type": "choice",
+     "q": "Qq for queen bee",
+     "source": "英语 P41 字母",
+     "prompt": {
+      "text": "Qq",
+      "en": true
+     },
+     "say": "儿歌里说：Q for 什么？找出 Q 开头的那个。",
+     "options": [
+      {
+       "pic": "art:queen_bee"
+      },
+      {
+       "pic": "art:snake"
+      },
+      {
+       "pic": "art:rabbit"
+      },
+      {
+       "pic": "art:tiger"
+      }
+     ],
+     "answer": 0,
+     "after": "Q for queen bee.",
+     "hint": "再想一想儿歌：Q for queen bee."
+    },
+    {
+     "type": "choice",
+     "q": "Rr for rabbit",
+     "source": "英语 P41 字母",
+     "prompt": {
+      "text": "Rr",
+      "en": true
+     },
+     "say": "儿歌里说：R for 什么？找出 R 开头的那个。",
+     "options": [
+      {
+       "pic": "art:snake"
+      },
+      {
+       "pic": "art:queen_bee"
+      },
+      {
+       "pic": "art:tiger"
+      },
+      {
+       "pic": "art:rabbit"
+      }
+     ],
+     "answer": 3,
+     "after": "R for rabbit.",
+     "hint": "再想一想儿歌：R for rabbit."
+    },
+    {
+     "type": "choice",
+     "q": "Ss for snake",
+     "source": "英语 P41 字母",
+     "prompt": {
+      "text": "Ss",
+      "en": true
+     },
+     "say": "儿歌里说：S for 什么？找出 S 开头的那个。",
+     "options": [
+      {
+       "pic": "art:queen_bee"
+      },
+      {
+       "pic": "art:tiger"
+      },
+      {
+       "pic": "art:rabbit"
+      },
+      {
+       "pic": "art:snake"
+      }
+     ],
+     "answer": 3,
+     "after": "S for snake.",
+     "hint": "再想一想儿歌：S for snake."
+    },
+    {
+     "type": "choice",
+     "q": "Tt for tiger",
+     "source": "英语 P41 字母",
+     "prompt": {
+      "text": "Tt",
+      "en": true
+     },
+     "say": "儿歌里说：T for 什么？找出 T 开头的那个。",
+     "options": [
+      {
+       "pic": "art:rabbit"
+      },
+      {
+       "pic": "art:queen_bee"
+      },
+      {
+       "pic": "art:snake"
+      },
+      {
+       "pic": "art:tiger"
+      }
+     ],
+     "answer": 3,
+     "after": "T for tiger.",
+     "hint": "再想一想儿歌：T for tiger."
+    }
+   ]
+  },
+  {
+   "id": "words",
+   "title": "巨人的单词",
+   "icon": "art:bread",
+   "note": "giant bread butter honey beehive bees people home",
+   "items": [
+    {
+     "type": "choice",
+     "q": "听音选图 giant",
+     "source": "绘本 The Hungry Giant",
+     "say": "听一听：giant。giant 在哪里？",
+     "options": [
+      {
+       "pic": "art:giant"
+      },
+      {
+       "pic": "art:bread"
+      },
+      {
+       "pic": "art:home"
+      },
+      {
+       "pic": "art:bee"
+      }
+     ],
+     "answer": 0,
+     "after": "giant，巨人。",
+     "hint": "再听一遍：giant，giant。"
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 bread",
+     "source": "绘本 The Hungry Giant",
+     "say": "听一听：bread。bread 在哪里？",
+     "options": [
+      {
+       "pic": "art:butter"
+      },
+      {
+       "pic": "art:home"
+      },
+      {
+       "pic": "art:honey"
+      },
+      {
+       "pic": "art:bread"
+      }
+     ],
+     "answer": 3,
+     "after": "bread，面包。",
+     "hint": "再听一遍：bread，bread。"
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 butter",
+     "source": "绘本 The Hungry Giant",
+     "say": "听一听：butter。butter 在哪里？",
+     "options": [
+      {
+       "pic": "art:giant"
+      },
+      {
+       "pic": "art:bee"
+      },
+      {
+       "pic": "art:butter"
+      },
+      {
+       "pic": "art:honey"
+      }
+     ],
+     "answer": 2,
+     "after": "butter，黄油。",
+     "hint": "再听一遍：butter，butter。"
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 honey",
+     "source": "绘本 The Hungry Giant",
+     "say": "听一听：honey。honey 在哪里？",
+     "options": [
+      {
+       "pic": "art:people"
+      },
+      {
+       "pic": "art:bee"
+      },
+      {
+       "pic": "art:honey"
+      },
+      {
+       "pic": "art:giant"
+      }
+     ],
+     "answer": 2,
+     "after": "honey，蜂蜜。",
+     "hint": "再听一遍：honey，honey。"
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 beehive",
+     "source": "绘本 The Hungry Giant",
+     "say": "听一听：beehive。beehive 在哪里？",
+     "options": [
+      {
+       "pic": "art:beehive"
+      },
+      {
+       "pic": "art:home"
+      },
+      {
+       "pic": "art:giant"
+      },
+      {
+       "pic": "art:honey"
+      }
+     ],
+     "answer": 0,
+     "after": "beehive，蜂窝。",
+     "hint": "再听一遍：beehive，beehive。"
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 bees",
+     "source": "绘本 The Hungry Giant",
+     "say": "听一听：bees。bees 在哪里？",
+     "options": [
+      {
+       "pic": "art:beehive"
+      },
+      {
+       "pic": "art:bread"
+      },
+      {
+       "pic": "art:home"
+      },
+      {
+       "pic": "art:bee"
+      }
+     ],
+     "answer": 3,
+     "after": "bees，蜜蜂。",
+     "hint": "再听一遍：bees，bees。"
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 people",
+     "source": "绘本 The Hungry Giant",
+     "say": "听一听：people。people 在哪里？",
+     "options": [
+      {
+       "pic": "art:people"
+      },
+      {
+       "pic": "art:beehive"
+      },
+      {
+       "pic": "art:giant"
+      },
+      {
+       "pic": "art:honey"
+      }
+     ],
+     "answer": 0,
+     "after": "people，人们。",
+     "hint": "再听一遍：people，people。"
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 home",
+     "source": "绘本 The Hungry Giant",
+     "say": "听一听：home。home 在哪里？",
+     "options": [
+      {
+       "pic": "art:honey"
+      },
+      {
+       "pic": "art:people"
+      },
+      {
+       "pic": "art:beehive"
+      },
+      {
+       "pic": "art:home"
+      }
+     ],
+     "answer": 3,
+     "after": "home，家。",
+     "hint": "再听一遍：home，home。"
+    },
+    {
+     "type": "choice",
+     "q": "看图选词 bread",
+     "source": "绘本 The Hungry Giant",
+     "prompt": {
+      "pic": "art:bread"
+     },
+     "say": "看图片，哪个是它的英文单词？先看第一个字母。",
+     "options": [
+      {
+       "text": "bees",
+       "en": true
+      },
+      {
+       "text": "butter",
+       "en": true
+      },
+      {
+       "text": "bread",
+       "en": true
+      }
+     ],
+     "answer": 2,
+     "after": "bread，面包。",
+     "hint": "它是 bread。找一找哪个单词是 bread。"
+    },
+    {
+     "type": "choice",
+     "q": "看图选词 honey",
+     "source": "绘本 The Hungry Giant",
+     "prompt": {
+      "pic": "art:honey"
+     },
+     "say": "看图片，哪个是它的英文单词？先看第一个字母。",
+     "options": [
+      {
+       "text": "honey",
+       "en": true
+      },
+      {
+       "text": "giant",
+       "en": true
+      },
+      {
+       "text": "home",
+       "en": true
+      }
+     ],
+     "answer": 0,
+     "after": "honey，蜂蜜。",
+     "hint": "它是 honey。找一找哪个单词是 honey。"
+    }
+   ]
+  },
+  {
+   "id": "story",
+   "title": "故事里发生了什么",
+   "icon": "art:giant",
+   "note": "读懂故事 · 排顺序",
+   "items": [
+    {
+     "type": "choice",
+     "q": "巨人先要什么",
+     "source": "绘本 The Hungry Giant",
+     "say": "故事里，巨人饿了。他第一个想要什么？",
+     "options": [
+      {
+       "pic": "art:honey"
+      },
+      {
+       "pic": "art:bread"
+      },
+      {
+       "pic": "art:butter"
+      }
+     ],
+     "answer": 1,
+     "after": "I want some bread! 巨人先要面包。",
+     "hint": "想一想：I want some bread!"
+    },
+    {
+     "type": "choice",
+     "q": "巨人第二个要什么",
+     "source": "绘本 The Hungry Giant",
+     "say": "人们给巨人拿来了面包。接着他又要什么？",
+     "options": [
+      {
+       "pic": "art:butter"
+      },
+      {
+       "pic": "art:honey"
+      },
+      {
+       "pic": "art:bread"
+      }
+     ],
+     "answer": 0,
+     "after": "I want some butter! 接着要黄油。",
+     "hint": "面包之后，巨人说：I want some butter!"
+    },
+    {
+     "type": "choice",
+     "q": "巨人最后要什么",
+     "source": "绘本 The Hungry Giant",
+     "say": "有了面包和黄油，巨人最后还想要什么？",
+     "options": [
+      {
+       "pic": "art:bread"
+      },
+      {
+       "pic": "art:butter"
+      },
+      {
+       "pic": "art:honey"
+      }
+     ],
+     "answer": 2,
+     "after": "I want some honey! 最后要蜂蜜。",
+     "hint": "面包抹上黄油，还差甜甜的 honey。"
+    },
+    {
+     "type": "choice",
+     "q": "bommy-knocker 是哪个",
+     "source": "绘本 The Hungry Giant",
+     "say": "巨人总说要用他的 bommy-knocker 打人。bommy-knocker 是哪个？",
+     "options": [
+      {
+       "pic": "art:bread"
+      },
+      {
+       "pic": "art:club"
+      },
+      {
+       "pic": "art:beehive"
+      }
+     ],
+     "answer": 1,
+     "after": "bommy-knocker 就是巨人手里带刺的大棒子。",
+     "hint": "巨人手里一直拿着它，上面有很多刺。"
+    },
+    {
+     "type": "choice",
+     "q": "人们找到了什么",
+     "source": "绘本 The Hungry Giant",
+     "say": "人们到处找蜂蜜，最后找到了什么？The people found a ...",
+     "options": [
+      {
+       "pic": "art:home"
+      },
+      {
+       "pic": "art:butter"
+      },
+      {
+       "pic": "art:beehive"
+      }
+     ],
+     "answer": 2,
+     "after": "The people found a beehive. 他们找到了一个蜂窝。",
+     "hint": "蜂蜜是从哪里来的？"
+    },
+    {
+     "type": "choice",
+     "q": "谁飞出来了",
+     "source": "绘本 The Hungry Giant",
+     "say": "巨人说：That's not honey! 他用大棒子打了蜂窝。谁飞出来了？",
+     "options": [
+      {
+       "pic": "art:bird"
+      },
+      {
+       "pic": "art:bee"
+      },
+      {
+       "pic": "art:rabbit"
+      }
+     ],
+     "answer": 1,
+     "after": "The bees zoomed out. 蜜蜂嗡嗡地飞出来了。",
+     "hint": "蜂窝里住着谁？"
+    },
+    {
+     "type": "choice",
+     "q": "巨人跑去哪里",
+     "source": "绘本 The Hungry Giant",
+     "say": "蜜蜂追着巨人，巨人一路跑回了哪里？",
+     "options": [
+      {
+       "pic": "art:school"
+      },
+      {
+       "pic": "art:garden"
+      },
+      {
+       "pic": "art:home"
+      }
+     ],
+     "answer": 2,
+     "after": "all the way home. 巨人一路跑回了家。",
+     "hint": "巨人被蜜蜂蜇疼了，一路跑回了 home。"
+    },
+    {
+     "type": "choice",
+     "q": "人们的心情",
+     "source": "绘本 The Hungry Giant",
+     "say": "巨人大吼大叫，还要打人。人们心里觉得怎么样？",
+     "options": [
+      {
+       "pic": "art:monkey_happy"
+      },
+      {
+       "pic": "art:monkey_scared"
+      },
+      {
+       "pic": "art:monkey_angry"
+      }
+     ],
+     "answer": 1,
+     "after": "人们很害怕，所以 ran and ran，跑呀跑。",
+     "hint": "巨人凶巴巴的，人们是开心还是害怕？"
+    },
+    {
+     "type": "order",
+     "q": "巨人要东西的顺序",
+     "source": "绘本 The Hungry Giant",
+     "en": true,
+     "pieces": [
+      "bread",
+      "butter",
+      "honey"
+     ],
+     "prompt": {
+      "pic": "art:giant"
+     },
+     "say": "巨人一共要了三样东西。按故事的顺序点：先要的点在最前面。",
+     "after": "bread, butter, honey. 面包、黄油、蜂蜜。",
+     "hint": "巨人先要面包 bread。"
+    },
+    {
+     "type": "order",
+     "q": "故事排顺序",
+     "source": "绘本 The Hungry Giant",
+     "pieces": [
+      "巨人要面包",
+      "巨人要黄油",
+      "人们找到蜂窝",
+      "蜜蜂追巨人"
+     ],
+     "say": "把故事按发生的顺序排一排。",
+     "after": "故事讲完啦！巨人被蜜蜂追回了家。",
+     "hint": "故事一开始，巨人要的是面包。"
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "title": "指着读故事",
+   "icon": "art:beehive",
+   "note": "绘本里的关键句子",
+   "items": [
+    {
+     "type": "pointRead",
+     "q": "I want some bread!",
+     "source": "绘本 The Hungry Giant",
+     "lines": [
+      "I want some bread!"
+     ],
+     "pic": "art:bread",
+     "say": "巨人大吼：I want some bread! 用手指着读一读。",
+     "after": "I want some bread!"
+    },
+    {
+     "type": "pointRead",
+     "q": "Get me some butter.",
+     "source": "绘本 The Hungry Giant",
+     "lines": [
+      "Get me some butter."
+     ],
+     "pic": "art:butter",
+     "say": "巨人又说：Get me some butter. 指着读一读。",
+     "after": "Get me some butter."
+    },
+    {
+     "type": "pointRead",
+     "q": "So the people ran and ran.",
+     "source": "绘本 The Hungry Giant",
+     "lines": [
+      "So the people ran and ran."
+     ],
+     "pic": "art:people",
+     "say": "人们怎么做？So the people ran and ran. 指着读一读。",
+     "after": "So the people ran and ran."
+    },
+    {
+     "type": "pointRead",
+     "q": "Here is some honey.",
+     "source": "绘本 The Hungry Giant",
+     "lines": [
+      "Here is some honey."
+     ],
+     "pic": "art:beehive",
+     "say": "人们抬来蜂窝说：Here is some honey. 指着读一读。",
+     "after": "Here is some honey."
+    },
+    {
+     "type": "pointRead",
+     "q": "That's not honey!",
+     "source": "绘本 The Hungry Giant",
+     "lines": [
+      "That's not honey!"
+     ],
+     "pic": "art:giant",
+     "say": "巨人说：That's not honey! 指着读一读。",
+     "after": "That's not honey!"
+    },
+    {
+     "type": "pointRead",
+     "q": "The bees zoomed out.",
+     "source": "绘本 The Hungry Giant",
+     "lines": [
+      "The bees zoomed out."
+     ],
+     "pic": "art:bee",
+     "say": "The bees zoomed out. 蜜蜂飞出来啦！指着读一读。",
+     "after": "The bees zoomed out.",
+     "n": 3
+    },
+    {
+     "type": "pointRead",
+     "q": "Ow! Ow! Ow!",
+     "source": "绘本 The Hungry Giant",
+     "lines": [
+      "Ow! Ow! Ow!"
+     ],
+     "pic": "art:giant",
+     "say": "巨人被蜇了，他大叫：Ow! Ow! Ow! 指着读一读。",
+     "after": "Ow! Ow! Ow!"
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "title": "小时候的我",
+   "icon": "art:crawl",
+   "note": "When did you start ...? 听问题",
+   "items": [
+    {
+     "type": "choice",
+     "q": "When did you start crawling?",
+     "source": "3A 口语",
+     "say": "听问题：When did you start crawling? 问的是哪件事？",
+     "options": [
+      {
+       "pic": "art:crawl"
+      },
+      {
+       "pic": "art:walk"
+      },
+      {
+       "pic": "art:tricycle"
+      },
+      {
+       "pic": "art:school"
+      }
+     ],
+     "answer": 0,
+     "after": "crawling，爬。",
+     "hint": "再听一遍：When did you start crawling?"
+    },
+    {
+     "type": "choice",
+     "q": "When did you start walking?",
+     "source": "3A 口语",
+     "say": "听问题：When did you start walking? 问的是哪件事？",
+     "options": [
+      {
+       "pic": "art:tricycle"
+      },
+      {
+       "pic": "art:school"
+      },
+      {
+       "pic": "art:walk"
+      },
+      {
+       "pic": "art:crawl"
+      }
+     ],
+     "answer": 2,
+     "after": "walking，走路。",
+     "hint": "再听一遍：When did you start walking?"
+    },
+    {
+     "type": "choice",
+     "q": "When did you start riding a tricycle?",
+     "source": "3A 口语",
+     "say": "听问题：When did you start riding a tricycle? 问的是哪件事？",
+     "options": [
+      {
+       "pic": "art:crawl"
+      },
+      {
+       "pic": "art:school"
+      },
+      {
+       "pic": "art:walk"
+      },
+      {
+       "pic": "art:tricycle"
+      }
+     ],
+     "answer": 3,
+     "after": "riding a tricycle，骑三轮车。",
+     "hint": "再听一遍：When did you start riding a tricycle?"
+    },
+    {
+     "type": "choice",
+     "q": "When did you start going to school?",
+     "source": "3A 口语",
+     "say": "听问题：When did you start going to school? 问的是哪件事？",
+     "options": [
+      {
+       "pic": "art:tricycle"
+      },
+      {
+       "pic": "art:school"
+      },
+      {
+       "pic": "art:crawl"
+      },
+      {
+       "pic": "art:walk"
+      }
+     ],
+     "answer": 1,
+     "after": "going to school，上学。",
+     "hint": "再听一遍：When did you start going to school?"
+    },
+    {
+     "type": "choice",
+     "q": "crawling 几岁",
+     "source": "3A 口语",
+     "listen": true,
+     "fixed": true,
+     "prompt": {
+      "pic": "art:crawl"
+     },
+     "say": "When did you start crawling? 点一点听一听，选出练习里的答案。",
+     "options": [
+      "eight months old",
+      "one year old",
+      "four years old",
+      "five years old"
+     ],
+     "answer": 0,
+     "after": "I started crawling when I was eight months old.",
+     "hint": "爬是在 eight months old 的时候。"
+    },
+    {
+     "type": "choice",
+     "q": "walking 几岁",
+     "source": "3A 口语",
+     "listen": true,
+     "fixed": true,
+     "prompt": {
+      "pic": "art:walk"
+     },
+     "say": "When did you start walking? 点一点听一听，选出练习里的答案。",
+     "options": [
+      "eight months old",
+      "one year old",
+      "four years old",
+      "five years old"
+     ],
+     "answer": 1,
+     "after": "I started walking when I was one year old.",
+     "hint": "走路是在 one year old 的时候。"
+    },
+    {
+     "type": "choice",
+     "q": "riding a tricycle 几岁",
+     "source": "3A 口语",
+     "listen": true,
+     "fixed": true,
+     "prompt": {
+      "pic": "art:tricycle"
+     },
+     "say": "When did you start riding a tricycle? 点一点听一听，选出练习里的答案。",
+     "options": [
+      "eight months old",
+      "one year old",
+      "four years old",
+      "five years old"
+     ],
+     "answer": 2,
+     "after": "I started riding a tricycle when I was four years old.",
+     "hint": "骑三轮车是在 four years old 的时候。"
+    },
+    {
+     "type": "choice",
+     "q": "going to school 几岁",
+     "source": "3A 口语",
+     "listen": true,
+     "fixed": true,
+     "prompt": {
+      "pic": "art:school"
+     },
+     "say": "When did you start going to school? 点一点听一听，选出练习里的答案。",
+     "options": [
+      "eight months old",
+      "one year old",
+      "four years old",
+      "five years old"
+     ],
+     "answer": 3,
+     "after": "I started going to school when I was five years old.",
+     "hint": "上学是在 five years old 的时候。"
+    },
+    {
+     "type": "choice",
+     "q": "What could you do when you were one year old?",
+     "source": "3A 口语",
+     "say": "听问题：What could you do when you were one year old? 那时候会做什么？",
+     "options": [
+      {
+       "pic": "art:walk"
+      },
+      {
+       "pic": "art:tricycle"
+      },
+      {
+       "pic": "art:crawl"
+      },
+      {
+       "pic": "art:school"
+      }
+     ],
+     "answer": 0,
+     "after": "I started walking when I was one year old.",
+     "hint": "再听一遍：when you were one year old."
+    },
+    {
+     "type": "choice",
+     "q": "What could you do when you were four years old?",
+     "source": "3A 口语",
+     "say": "听问题：What could you do when you were four years old? 那时候会做什么？",
+     "options": [
+      {
+       "pic": "art:crawl"
+      },
+      {
+       "pic": "art:school"
+      },
+      {
+       "pic": "art:tricycle"
+      },
+      {
+       "pic": "art:walk"
+      }
+     ],
+     "answer": 2,
+     "after": "I started riding a tricycle when I was four years old.",
+     "hint": "再听一遍：when you were four years old."
+    }
+   ]
+  },
+  {
+   "id": "say",
+   "title": "我会回答",
+   "icon": "art:tricycle",
+   "note": "I started ... when I was ...",
+   "items": [
+    {
+     "type": "order",
+     "q": "排句子 crawling",
+     "source": "3A 口语",
+     "en": true,
+     "pieces": [
+      "I started",
+      "crawling",
+      "when I was",
+      "eight months old."
+     ],
+     "prompt": {
+      "pic": "art:crawl"
+     },
+     "say": "When did you start crawling? 把回答排好：先点 I started。",
+     "after": "I started crawling when I was eight months old.",
+     "hint": "回答要从 I started 开始。"
+    },
+    {
+     "type": "pointRead",
+     "q": "I started crawling when I was eight months old.",
+     "source": "3A 口语",
+     "lines": [
+      "I started crawling",
+      "when I was eight months old."
+     ],
+     "pic": "art:crawl",
+     "say": "When did you start crawling? 指着读回答。",
+     "after": "I started crawling when I was eight months old."
+    },
+    {
+     "type": "order",
+     "q": "排句子 walking",
+     "source": "3A 口语",
+     "en": true,
+     "pieces": [
+      "I started",
+      "walking",
+      "when I was",
+      "one year old."
+     ],
+     "prompt": {
+      "pic": "art:walk"
+     },
+     "say": "When did you start walking? 把回答排好：先点 I started。",
+     "after": "I started walking when I was one year old.",
+     "hint": "回答要从 I started 开始。"
+    },
+    {
+     "type": "pointRead",
+     "q": "I started walking when I was one year old.",
+     "source": "3A 口语",
+     "lines": [
+      "I started walking",
+      "when I was one year old."
+     ],
+     "pic": "art:walk",
+     "say": "When did you start walking? 指着读回答。",
+     "after": "I started walking when I was one year old."
+    },
+    {
+     "type": "order",
+     "q": "排句子 riding a tricycle",
+     "source": "3A 口语",
+     "en": true,
+     "pieces": [
+      "I started",
+      "riding a tricycle",
+      "when I was",
+      "four years old."
+     ],
+     "prompt": {
+      "pic": "art:tricycle"
+     },
+     "say": "When did you start riding a tricycle? 把回答排好：先点 I started。",
+     "after": "I started riding a tricycle when I was four years old.",
+     "hint": "回答要从 I started 开始。"
+    },
+    {
+     "type": "pointRead",
+     "q": "I started riding a tricycle when I was four years old.",
+     "source": "3A 口语",
+     "lines": [
+      "I started riding a tricycle",
+      "when I was four years old."
+     ],
+     "pic": "art:tricycle",
+     "say": "When did you start riding a tricycle? 指着读回答。",
+     "after": "I started riding a tricycle when I was four years old."
+    },
+    {
+     "type": "order",
+     "q": "排句子 going to school",
+     "source": "3A 口语",
+     "en": true,
+     "pieces": [
+      "I started",
+      "going to school",
+      "when I was",
+      "five years old."
+     ],
+     "prompt": {
+      "pic": "art:school"
+     },
+     "say": "When did you start going to school? 把回答排好：先点 I started。",
+     "after": "I started going to school when I was five years old.",
+     "hint": "回答要从 I started 开始。"
+    },
+    {
+     "type": "pointRead",
+     "q": "I started going to school when I was five years old.",
+     "source": "3A 口语",
+     "lines": [
+      "I started going to school",
+      "when I was five years old."
+     ],
+     "pic": "art:school",
+     "say": "When did you start going to school? 指着读回答。",
+     "after": "I started going to school when I was five years old."
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "title": "巨人大复习",
+   "icon": "art:honey",
+   "note": "字母 + 绘本 + 口语",
+   "shuffle": true,
+   "items": [
+    {
+     "type": "choice",
+     "q": "听音选图 honey",
+     "source": "绘本 The Hungry Giant",
+     "say": "听一听：honey。honey 在哪里？",
+     "options": [
+      {
+       "pic": "art:giant"
+      },
+      {
+       "pic": "art:bread"
+      },
+      {
+       "pic": "art:beehive"
+      },
+      {
+       "pic": "art:honey"
+      }
+     ],
+     "answer": 3,
+     "after": "honey，蜂蜜。",
+     "hint": "再听一遍：honey，honey。"
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 beehive",
+     "source": "绘本 The Hungry Giant",
+     "say": "听一听：beehive。beehive 在哪里？",
+     "options": [
+      {
+       "pic": "art:butter"
+      },
+      {
+       "pic": "art:giant"
+      },
+      {
+       "pic": "art:bread"
+      },
+      {
+       "pic": "art:beehive"
+      }
+     ],
+     "answer": 3,
+     "after": "beehive，蜂窝。",
+     "hint": "再听一遍：beehive，beehive。"
+    },
+    {
+     "type": "choice",
+     "q": "看图选词 butter",
+     "source": "绘本 The Hungry Giant",
+     "prompt": {
+      "pic": "art:butter"
+     },
+     "say": "看图片，哪个是它的英文单词？先看第一个字母。",
+     "options": [
+      {
+       "text": "butter",
+       "en": true
+      },
+      {
+       "text": "beehive",
+       "en": true
+      },
+      {
+       "text": "bread",
+       "en": true
+      }
+     ],
+     "answer": 0,
+     "after": "butter，黄油。",
+     "hint": "它是 butter。找一找哪个单词是 butter。"
+    },
+    {
+     "type": "choice",
+     "q": "bommy-knocker 是哪个",
+     "source": "绘本 The Hungry Giant",
+     "say": "巨人总说要用他的 bommy-knocker 打人。bommy-knocker 是哪个？",
+     "options": [
+      {
+       "pic": "art:bread"
+      },
+      {
+       "pic": "art:club"
+      },
+      {
+       "pic": "art:beehive"
+      }
+     ],
+     "answer": 1,
+     "after": "bommy-knocker 就是巨人手里带刺的大棒子。",
+     "hint": "巨人手里一直拿着它，上面有很多刺。"
+    },
+    {
+     "type": "choice",
+     "q": "巨人跑去哪里",
+     "source": "绘本 The Hungry Giant",
+     "say": "蜜蜂追着巨人，巨人一路跑回了哪里？",
+     "options": [
+      {
+       "pic": "art:school"
+      },
+      {
+       "pic": "art:garden"
+      },
+      {
+       "pic": "art:home"
+      }
+     ],
+     "answer": 2,
+     "after": "all the way home. 巨人一路跑回了家。",
+     "hint": "巨人被蜜蜂蜇疼了，一路跑回了 home。"
+    },
+    {
+     "type": "choice",
+     "q": "tiger 的第一个字母",
+     "source": "英语 P41 字母",
+     "prompt": {
+      "pic": "art:tiger"
+     },
+     "fixed": true,
+     "say": "T for tiger. tiger 的第一个字母是哪个？",
+     "options": [
+      {
+       "text": "q",
+       "en": true,
+       "big": true
+      },
+      {
+       "text": "r",
+       "en": true,
+       "big": true
+      },
+      {
+       "text": "s",
+       "en": true,
+       "big": true
+      },
+      {
+       "text": "t",
+       "en": true,
+       "big": true
+      }
+     ],
+     "answer": 3,
+     "after": "T for tiger.",
+     "hint": "再听一遍：T for tiger."
+    },
+    {
+     "type": "order",
+     "q": "拼 bread",
+     "source": "绘本 The Hungry Giant",
+     "en": true,
+     "pieces": [
+      "b",
+      "r",
+      "e",
+      "a",
+      "d"
+     ],
+     "prompt": {
+      "pic": "art:bread"
+     },
+     "say": "这是 bread。按顺序点字母，拼出 bread。",
+     "after": "bread！拼对啦。",
+     "hint": "再听一遍：bread。从 b 开始。"
+    },
+    {
+     "type": "pointRead",
+     "q": "Get me some honey!",
+     "source": "绘本 The Hungry Giant",
+     "lines": [
+      "Get me some honey!"
+     ],
+     "pic": "art:honey",
+     "say": "巨人大吼：Get me some honey! 指着读一读。",
+     "after": "Get me some honey!"
+    },
+    {
+     "type": "order",
+     "q": "排句子 walking",
+     "source": "3A 口语",
+     "en": true,
+     "pieces": [
+      "I started",
+      "walking",
+      "when I was",
+      "one year old."
+     ],
+     "prompt": {
+      "pic": "art:walk"
+     },
+     "say": "When did you start walking? 把回答排好：先点 I started。",
+     "after": "I started walking when I was one year old.",
+     "hint": "回答要从 I started 开始。"
+    },
+    {
+     "type": "choice",
+     "q": "riding a tricycle 几岁",
+     "source": "3A 口语",
+     "listen": true,
+     "fixed": true,
+     "prompt": {
+      "pic": "art:tricycle"
+     },
+     "say": "When did you start riding a tricycle? 点一点听一听，选出练习里的答案。",
+     "options": [
+      "eight months old",
+      "one year old",
+      "four years old",
+      "five years old"
+     ],
+     "answer": 2,
+     "after": "I started riding a tricycle when I was four years old.",
+     "hint": "骑三轮车是在 four years old 的时候。"
+    }
+   ]
+  }
+ ]
+}

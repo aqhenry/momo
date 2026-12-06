@@ -1,5 +1,16 @@
 [
   {
+    "id": "english-giant",
+    "chapter": 12,
+    "subject": "英语",
+    "title": "饥饿的巨人",
+    "subtitle": "P41 字母儿歌 · 绘本 The Hungry Giant · 3A 口语 When did you start ...?",
+    "date": "2026-12-06",
+    "block": "honey_jar_block",
+    "path": "levels/english-giant/level.json",
+    "audioProfile": "jqx-b"
+  },
+  {
     "id": "yuwen-snow",
     "chapter": 11,
     "subject": "语文",

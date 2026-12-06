@@ -466,5 +466,53 @@
   "boss_ink_squid": {
     "zh": "墨水乌贼王",
     "prompt": "墨水乌贼王 (battle boss, drawn in tools/art_draw.py)"
+  },
+  "giant": {
+    "zh": "巨人",
+    "prompt": "巨人 (drawn in tools/art_draw.py)"
+  },
+  "club": {
+    "zh": "带刺的大棒子",
+    "prompt": "带刺的大棒子 (drawn in tools/art_draw.py)"
+  },
+  "butter": {
+    "zh": "黄油",
+    "prompt": "黄油 (drawn in tools/art_draw.py)"
+  },
+  "honey": {
+    "zh": "蜂蜜",
+    "prompt": "蜂蜜 (drawn in tools/art_draw.py)"
+  },
+  "beehive": {
+    "zh": "蜂窝",
+    "prompt": "蜂窝 (drawn in tools/art_draw.py)"
+  },
+  "people": {
+    "zh": "人们",
+    "prompt": "人们 (drawn in tools/art_draw.py)"
+  },
+  "crawl": {
+    "zh": "宝宝在爬",
+    "prompt": "宝宝在爬 (drawn in tools/art_draw.py)"
+  },
+  "walk": {
+    "zh": "宝宝学走路",
+    "prompt": "宝宝学走路 (drawn in tools/art_draw.py)"
+  },
+  "tricycle": {
+    "zh": "三轮车",
+    "prompt": "三轮车 (drawn in tools/art_draw.py)"
+  },
+  "school": {
+    "zh": "学校",
+    "prompt": "学校 (drawn in tools/art_draw.py)"
+  },
+  "home": {
+    "zh": "家",
+    "prompt": "家 (drawn in tools/art_draw.py)"
+  },
+  "queen_bee": {
+    "zh": "蜂王",
+    "prompt": "蜂王 (drawn in tools/art_draw.py)"
   }
 }

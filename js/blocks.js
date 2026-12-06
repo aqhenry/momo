@@ -150,6 +150,13 @@ export const BLOCKS = {
   paint_block:      { name: '颜料方块', rarity: 2, set: 'snowpaint' },
   easel_block:      { name: '画架方块', rarity: 3, obtain: 'achieve' },
   autumn_block:     { name: '金秋方块', rarity: 3, obtain: 'achieve', glow: true },
+  // 巨人来了 (英语: P41 letters, The Hungry Giant, 3A "When did you start ...?")
+  bread_block:      { name: '面包块', rarity: 1, set: 'giant' },
+  butter_block:     { name: '黄油块', rarity: 1, set: 'giant' },
+  polka_wool:       { name: '红点布块', rarity: 2, set: 'giant' },
+  birthday_cake:    { name: '生日蛋糕块', rarity: 2, set: 'giant' },
+  honey_jar_block:  { name: '蜂蜜罐方块', rarity: 3, obtain: 'achieve', glow: true },
+  growth_chart:     { name: '身高尺方块', rarity: 3, obtain: 'achieve' },
   // daily dungeon check-in streaks (js/battle.js)
   campfire_block:   { name: '篝火方块', rarity: 2, obtain: 'achieve', glow: true },
   lantern_block:    { name: '灯笼方块', rarity: 3, obtain: 'achieve', glow: true },
@@ -165,6 +172,7 @@ export const BLOCKS = {
   trophy_bamboo:    { name: '竹林旗帜', rarity: 3, obtain: 'achieve' },
   trophy_zoo:       { name: '动物园旗帜', rarity: 3, obtain: 'achieve' },
   trophy_paint:     { name: '画家旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_giant:     { name: '巨人旗帜', rarity: 3, obtain: 'achieve' },
 };
 
 // blocks of a rarity that can drop in an adventure using `set` (base blocks always can)
@@ -195,6 +203,7 @@ function bannerOf(px, bg, fg, emblem) {
     bars: (x, y) => (x === 5 || x === 10) && y > 2 && y < 12,
     crown: (x, y) => (y >= 8 && y <= 9 && x >= 4 && x <= 11) || (y >= 5 && y < 8 && [4, 7, 8, 11].includes(x)) || (y === 4 && (x === 7 || x === 8)),
     dots: (x, y) => [[5, 5], [10, 6], [6, 10], [10, 10]].some(([cx, cy]) => Math.hypot(x - cx, y - cy) < 1.5),
+    hive: (x, y) => y >= 3 && y <= 11 && Math.abs(x - 7.5) < 4.5 - Math.abs(y - 8) * 0.45 && y % 2 === 1,
   }[emblem];
   const rgb = [1, 3, 5].map(i => parseInt(bg.slice(i, i + 2), 16));
   each((x, y) => {
@@ -632,6 +641,33 @@ Object.assign(PAINT, {
     const edge = x === 0 || y === 0 || x === 15 || y === 15;
     px(x, y, edge ? '#a05a18' : r() < 0.25 ? '#ffd23a' : r() < 0.3 ? '#e8502a' : '#f2a030');
   }),
+  bread_block: (px, r) => each((x, y) => {
+    const crust = x === 0 || y === 0 || x === 15 || y === 15 || ((x + 2 * y) % 9 === 0 && y > 2 && y < 13);
+    px(x, y, crust ? shade([176, 108, 40], 0.85 + r() * 0.2) : shade([240, 206, 140], 0.92 + r() * 0.12));
+  }),
+  butter_block: (px, r) => each((x, y) => {
+    const top = y < 5;
+    px(x, y, shade(top ? [255, 240, 150] : [250, 214, 70], edgeK(x, y) * (0.96 + r() * 0.06)));
+  }),
+  polka_wool: (px, r) => each((x, y) => {
+    const dot = Math.hypot((x + (y >> 3) * 4) % 8 - 3.5, y % 8 - 3.5) < 2;
+    px(x, y, dot ? '#d6343a' : shade([248, 244, 236], (x + y * 3) % 5 === 0 ? 0.9 : 0.97 + r() * 0.04));
+  }),
+  birthday_cake: (px, r) => each((x, y) => {
+    const candle = y < 5 && (x === 4 || x === 8 || x === 12);
+    const flame = y < 2 && (x === 4 || x === 8 || x === 12);
+    const icing = y >= 5 && y <= 7, drip = y === 8 && x % 3 === 0;
+    px(x, y, flame ? '#ffd23a' : candle ? '#5ab0e8' : y < 5 ? '#fde4ee' : icing || drip ? '#fbf7ee' : y === 11 ? '#ff6f9a' : shade([200, 140, 90], 0.92 + r() * 0.12));
+  }),
+  honey_jar_block: (px, r) => each((x, y) => {
+    const lid = y < 3 && x > 2 && x < 13, glass = x === 0 || x === 15 || y === 15;
+    const label = y >= 7 && y <= 11 && x >= 4 && x <= 11;
+    px(x, y, lid ? '#d6343a' : y < 3 ? '#fbf3d0' : glass ? '#c98a18' : label ? (Math.hypot(x - 7.5, y - 9) < 1.6 ? '#ffd23a' : '#fff6d8') : shade([240, 160, 24], 0.9 + r() * 0.15));
+  }),
+  growth_chart: (px, r) => each((x, y) => {
+    const tick = x < (y % 4 === 0 ? 9 : 5) && y % 2 === 0;
+    px(x, y, x === 15 || x === 0 ? '#8a5a2e' : tick ? '#2a1d18' : shade(y < 5 ? [120, 200, 120] : y < 10 ? [255, 210, 80] : [255, 150, 120], 0.95 + r() * 0.08));
+  }),
   campfire_block: (px, r) => each((x, y) => {
     const log = y > 11 && (Math.abs(x - y + 5) < 2 || Math.abs(x + y - 26) < 2);
     const fl = y <= 11 && Math.abs(x - 7.5) < (12 - y) * 0.45 + 1;
@@ -659,6 +695,7 @@ Object.assign(PAINT, {
   trophy_bamboo: px => bannerOf(px, '#5aa030', '#d8f0a0', 'bars'),
   trophy_zoo: px => bannerOf(px, '#7a3aa8', '#ffcf30', 'crown'),
   trophy_paint: px => bannerOf(px, '#f4f0e8', '#e0303a', 'dots'),
+  trophy_giant: px => bannerOf(px, '#2f62b0', '#ffc030', 'hive'),
   crown_block: px => each((x, y) => {
     const edge = x === 0 || y === 0 || x === 15 || y === 15;
     const band = y >= 9 && y <= 12 && x >= 2 && x <= 13;

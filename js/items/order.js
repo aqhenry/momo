@@ -5,9 +5,11 @@ import { S } from '../phrases.js';
 
 export function render(root, item, ctx) {
   const pieces = item.pieces.map((text, i) => ({ text, i }));
-  const long = item.pieces.some(p => p.length > 8);
-  // en: spelling an English word from its letters (Andika, no letter names spoken; `after` says the word)
-  const en = item.en ? '.en' : '';
+  // en: spelling an English word from its letters (Andika, no letter names spoken; `after` says the word),
+  // or, with pieces longer than a letter, building an English sentence from word groups (.words)
+  const words = item.en && item.pieces.some(p => p.length > 1);
+  const long = !words && item.pieces.some(p => p.length > 8);
+  const en = item.en ? (words ? '.en.words' : '.en') : '';
   const built = h(`div.order-built${long ? '.long' : ''}${en}`);
   const pool = h(`div.order-pool${long ? '.long' : ''}${en}`);
   let next = 0;
