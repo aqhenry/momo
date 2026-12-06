@@ -12,6 +12,7 @@ taps use it too. For each syllable this tool
     .venv/bin/pip install pyworld soundfile numpy
     .venv/bin/python tools/tone_build.py           # syllables used by toneSounds levels
 """
+import base64
 import hashlib
 import json
 import pathlib
@@ -32,12 +33,15 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 AUDIO = ROOT / 'audio'
 OUT = AUDIO / 'tones.json'
 SHAPE = 'v1'   # bump to re-make every clip after changing the contours below
+# per-tone versions on top of SHAPE: v2 (2026-12-06) — the 3rd tone dipped too briefly and was heard as a 1st/2nd tone
+TONE_SHAPE = {3: 'v2'}
 
 TONED = {c: (b, i + 1) for b, g in (('a', 'āáǎà'), ('o', 'ōóǒò'), ('e', 'ēéěè'), ('i', 'īíǐì'), ('u', 'ūúǔù'), ('ü', 'ǖǘǚǜ')) for i, c in enumerate(g)}
 
 # Chao tone letters as (position 0..1, level 1..5); one level = 3 semitones, so 5→1 is a 12-semitone fall
-CONTOUR = {1: [(0, 5), (1, 5)], 2: [(0, 3), (0.2, 3), (1, 5)], 3: [(0, 2), (0.45, 1), (0.6, 1), (1, 4)], 4: [(0, 5), (0.15, 5), (1, 1)]}
-LENGTH = {1: 0.55, 2: 0.6, 3: 0.75, 4: 0.45}   # seconds of voiced sound
+# the 3rd tone stays low for most of its length (a child hears 214 by the long low part, not the rise)
+CONTOUR = {1: [(0, 5), (1, 5)], 2: [(0, 3), (0.2, 3), (1, 5)], 3: [(0, 2.5), (0.3, 1), (0.7, 1), (1, 4)], 4: [(0, 5), (0.15, 5), (1, 1)]}
+LENGTH = {1: 0.55, 2: 0.6, 3: 0.85, 4: 0.45}   # seconds of voiced sound
 STEP = 3.0
 
 
@@ -51,6 +55,52 @@ def numeric(syl):
         else:
             out += c
     return out.replace('ü', 'v') + str(tone), tone
+
+
+# a lone i / u / ü is recorded as yi / wu / yu (the same sound): asked for "v3" the voice once said ǔ instead of ǚ
+LONE = {'i': 'yi', 'u': 'wu', 'v': 'yu'}
+
+
+def spoken(syl):
+    base, tone = numeric(syl)
+    return LONE.get(base[:-1], base[:-1]) + str(tone)
+
+
+def clip_id(cfg, syl):
+    tone = numeric(syl)[1]
+    parts = [cfg['model'], cfg['voice'], SHAPE, syl]
+    if tone in TONE_SHAPE:
+        parts.append(TONE_SHAPE[tone])
+    if spoken(syl) != numeric(syl)[0]:
+        parts.append(spoken(syl))
+    return hashlib.sha1(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+BLIND = """这是一段普通话录音，只读了一个拼音音节（可能只有韵母，例如 a o e i u ü，也可能有声母），带声调。
+不要猜上下文，只根据听到的声音判断。只输出 JSON：{"syllable": "带声调符号的拼音", "tone": 1-4}"""
+
+
+def identify(key, path, model):
+    """What a listener who does not know the answer hears: the clip must name the same tone (and, for a lone final, the same final)."""
+    body = {'model': model, 'temperature': 0, 'messages': [{'role': 'user', 'content': [
+        {'type': 'text', 'text': BLIND},
+        {'type': 'input_audio', 'input_audio': {'data': base64.b64encode(pathlib.Path(path).read_bytes()).decode(), 'format': 'wav'}}]}]}
+    p = subprocess.run(['curl', '-sS', '--max-time', '120', 'https://openrouter.ai/api/v1/chat/completions',
+                        '-H', f'Authorization: Bearer {key}', '-H', 'Content-Type: application/json', '--data-binary', '@-'],
+                       input=json.dumps(body).encode(), capture_output=True)
+    text = json.loads(p.stdout)['choices'][0]['message']['content'] or ''
+    m = re.search(r'\{.*?\}', text, re.S)
+    return json.loads(m.group(0)) if m else {}
+
+
+def blind_ok(heard, syl):
+    tone = numeric(syl)[1]
+    got = str(heard.get('syllable', '')).strip().lower()
+    if int(heard.get('tone') or numeric(got)[1] or 0) != tone:
+        return False
+    if numeric(syl)[0][:-1] in LONE or len(numeric(syl)[0]) == 2:      # a lone final: the final must match too
+        return LONE.get(numeric(syl)[0][:-1], numeric(syl)[0][:-1]) == LONE.get(numeric(got)[0][:-1], numeric(got)[0][:-1])
+    return True
 
 
 def collect():
@@ -70,7 +120,7 @@ def collect():
 
 def synth(key, cfg, syl, path):
     body = {k: cfg[k] for k in ('model', 'voice', 'instructions')}
-    body.update(input=f'<|phoneme_start|>{numeric(syl)[0]}<|phoneme_end|>', response_format='mp3')
+    body.update(input=f'<|phoneme_start|>{spoken(syl)}<|phoneme_end|>', response_format='mp3')
     p = subprocess.run(['curl', '-sS', '--max-time', '120', '-o', str(path), '-w', '%{http_code}', 'https://openrouter.ai/api/v1/audio/speech',
                         '-H', f'Authorization: Bearer {key}', '-H', 'Content-Type: application/json', '--data-binary', '@-'],
                        input=json.dumps(body).encode(), capture_output=True)
@@ -146,14 +196,14 @@ def main():
     print(f'{len(sounds)} syllables')
     failed = []
     for syl in sounds:
-        cid = hashlib.sha1(json.dumps([cfg['model'], cfg['voice'], SHAPE, syl], ensure_ascii=False).encode()).hexdigest()[:16]
+        cid = clip_id(cfg, syl)
         if tones.get('♪' + syl) == cid and (AUDIO / f'{cid}.m4a').exists():
             continue
         tone = numeric(syl)[1]
         done = False
         with tempfile.TemporaryDirectory() as tmp:
             tmp = pathlib.Path(tmp)
-            for attempt in range(1, 4):
+            for attempt in range(1, 6):
                 try:
                     synth(key, cfg, syl, tmp / 'raw.mp3')
                     subprocess.run(['afconvert', str(tmp / 'raw.mp3'), str(tmp / 'raw.wav'), '-f', 'WAVE', '-d', 'LEI16@24000', '-c', '1'], check=True, capture_output=True)
@@ -176,6 +226,18 @@ def main():
                         break
                 if not any(v.get('ok') for v in verdicts):
                     print(f'  {syl} attempt {attempt}: {[v.get("problems") for v in verdicts]}')
+                    continue
+                # and someone who is not told the answer must hear the same thing
+                heard = []
+                for model in cfg['check_models']:
+                    try:
+                        heard.append(identify(key, tmp / 'out.wav', model))
+                    except Exception as e:
+                        heard.append({'error': str(e)})
+                    if blind_ok(heard[-1], syl):
+                        break
+                if not blind_ok(heard[-1], syl):
+                    print(f'  {syl} attempt {attempt}: heard as {heard}')
                     continue
                 subprocess.run(['afconvert', str(tmp / 'out.wav'), str(AUDIO / f'{cid}.m4a'), '-f', 'm4af', '-d', 'aac', '-b', '48000', '-c', '1'], check=True)
                 tones['♪' + syl] = cid
