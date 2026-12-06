@@ -87,13 +87,26 @@ export function openChest(stars, replay, set) {
 // Material pack: every finished stage (replays too) also gives basic workbench materials, 2 + stars of them.
 // Chests and level-ups hardly ever hold 普通 blocks (gold chests never do), so without this the first recipes
 // (木棍, 木镐, 熔炉) were out of reach. Weighted towards what the recipes use most (planks, logs, cobble).
-const PACK = { planks: 4, log: 3, cobble: 4, sand: 2, dirt: 2, grass: 2, clay: 1, wool_white: 1, hay: 1 };
-export function materialPack(stars) {
+// snow (→ ice in the furnace → packed ice) and moss (mossy cobble) were otherwise only in one adventure's drops.
+const PACK = { planks: 4, log: 3, cobble: 4, sand: 2, dirt: 2, grass: 2, clay: 1, wool_white: 1, hay: 1, snow: 1, moss_block: 1 };
+// Ores follow the pickaxes (2026-12-06): iron ore was a 1-in-20 优秀 roll (~one per 30 stages, 3 needed for the
+// iron pickaxe), diamonds/obsidian a few percent of gold chests. With a 木镐 a pack may hold iron ore (about one
+// every 2–3 stages); with a 铁镐 also a diamond, gold or obsidian (about one every 7 stages).
+export const ORE_CHANCE = { iron: 0.4, rare: 0.15 };
+const RARE_ORES = [['diamond', 2], ['gold', 1], ['obsidian', 1]];
+export function materialPack(stars, { ores = true } = {}) {
   const entries = Object.entries(PACK), total = entries.reduce((a, [, w]) => a + w, 0);
   const out = {};
   for (let k = 0; k < 2 + Math.max(1, stars); k++) {
     let t = Math.random() * total;
     const [b] = entries.find(([, w]) => (t -= w) < 0) || entries[0];
+    out[b] = (out[b] || 0) + 1;
+  }
+  const tools = store.state.tools || {};
+  if (ores && tools.wood_pickaxe && Math.random() < ORE_CHANCE.iron) out.iron_ore = (out.iron_ore || 0) + 1;
+  if (ores && tools.iron_pickaxe && Math.random() < ORE_CHANCE.rare) {
+    let t = Math.random() * RARE_ORES.reduce((a, [, w]) => a + w, 0);
+    const [b] = RARE_ORES.find(([, w]) => (t -= w) < 0) || RARE_ORES[0];
     out[b] = (out[b] || 0) + 1;
   }
   return out;   // { blockType: count }

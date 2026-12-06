@@ -551,7 +551,7 @@ function showReward(level, stageIdx, stars, chest, fresh, earned, replay, achiev
       h('div.chest-name', CHESTS[chest.kind].name + (replay ? '（重玩）' : '')),
       blocks,
       Object.keys(pack).length ? h('div.reward-pack', h('span.pack-tag', '材料包'),
-        Object.entries(pack).map(([b, n]) => h('div.pack-item', h('div.inv-slot.r0', iconEl(b)), h('span.pack-n', `×${n}`)))) : null,
+        Object.entries(pack).map(([b, n]) => h('div.pack-item', h(`div.inv-slot.r${BLOCKS[b]?.rarity || 0}`, iconEl(b)), h('span.pack-n', `×${n}`)))) : null,
       achieved.length ? h('div.reward-ach', achieved.map(a => h('div.ach-card.got',
         h(`div.inv-slot.r${BLOCKS[a.block].rarity}`, iconEl(a.block)),
         h('div.ach-text', h('div.craft-name', { style: { color: RARITY[BLOCKS[a.block].rarity].color } }, BLOCKS[a.block].name), h('div.ach-title', `成就：${a.title}`))))) : null,

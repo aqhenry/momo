@@ -292,7 +292,7 @@ export function finishDaily(stars) {
     }
     out.pack = materialPack(stars);
     store.setDaily(d);
-  } else out.pack = materialPack(1);
+  } else out.pack = materialPack(1, { ores: false });   // same-day replays: no ores, so the dungeon can't be farmed
   for (const [b, n] of Object.entries(out.pack)) store.addBlock(b, n);
   out.streak = d.streak;
   return out;
@@ -320,7 +320,7 @@ export function showBattleReward(app, r, { go, profile = PROFILE, boss = null })
       h('div.rb-name', { style: { color: RARITY[rar].color } }, BLOCKS[b].name));
   }));
   const pack = h('div.reward-pack', h('span.pack-tag', '材料包'),
-    Object.entries(r.pack).map(([b, n]) => h('div.pack-item', h('div.inv-slot.r0', iconEl(b)), h('span.pack-n', `×${n}`))));
+    Object.entries(r.pack).map(([b, n]) => h('div.pack-item', h(`div.inv-slot.r${BLOCKS[b]?.rarity || 0}`, iconEl(b)), h('span.pack-n', `×${n}`))));
   app.append(h('div.dim'), h('div.screen.center',
     h('div.mc-panel.reward.battle-reward',
       h('div.reward-title', '胜利！'),
