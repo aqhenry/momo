@@ -947,3 +947,6 @@ div.num-tile { display: flex; align-items: center; justify-content: center; }
   background: linear-gradient(#fff, #fff) center / 18px 3px no-repeat, linear-gradient(#fff, #fff) center / 3px 18px no-repeat; opacity: .7; filter: drop-shadow(0 0 1px #000); }
 .ex-sleep { display: none; background-color: #3b4a8a; }
 .ex-sleep.show { display: inline-flex; }
+/* number pattern (mathExplore seq): few, big tiles */
+.seq-track { gap: 14px; }
+.seq-track .num-tile { width: 86px; height: 86px; font-size: 46px; display: flex; align-items: center; justify-content: center; }

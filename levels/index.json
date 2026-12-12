@@ -1,5 +1,16 @@
 [
   {
+    "id": "math-u4",
+    "chapter": 13,
+    "subject": "数学",
+    "title": "森林运动会",
+    "subtitle": "第4单元 10以内数加与减 · 分合、规律、比大小、看图列式、拔河",
+    "date": "2026-12-12",
+    "block": "gold_medal",
+    "path": "levels/math-u4/level.json",
+    "audioProfile": "jqx-b"
+  },
+  {
     "id": "english-giant",
     "chapter": 12,
     "subject": "英语",

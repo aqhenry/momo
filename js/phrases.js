@@ -36,6 +36,7 @@ export const S = {
   writeConfirm: '是这个数吗？对就点它，不对就擦掉重写。',
   pointNext: '从左往右，一个词一个词地点。',
   fourSame: '这个算式已经写过了，换一个不一样的。',
+  fourReuse: '这个数已经用过了，每个数只能用一次，换一个没用过的数。',
   battleStart: '怪物来了！答对题目就能打败它们。',
   bossCome: '大怪物来了！连续答对，打败它！',
   bossRage: '大怪物生气了！再加把劲！',

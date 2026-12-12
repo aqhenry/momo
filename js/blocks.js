@@ -157,6 +157,12 @@ export const BLOCKS = {
   birthday_cake:    { name: '生日蛋糕块', rarity: 2, set: 'giant' },
   honey_jar_block:  { name: '蜂蜜罐方块', rarity: 3, obtain: 'achieve', glow: true },
   growth_chart:     { name: '身高尺方块', rarity: 3, obtain: 'achieve' },
+  // 森林运动会 (数学: 第4单元 10以内数加与减)
+  track_block:      { name: '跑道块', rarity: 1, set: 'sports' },
+  rope_block:       { name: '拔河绳块', rarity: 1, set: 'sports' },
+  bunting_block:    { name: '彩旗方块', rarity: 2, set: 'sports' },
+  scoreboard_block: { name: '记分牌方块', rarity: 2, set: 'sports' },
+  gold_medal:       { name: '金牌方块', rarity: 4, obtain: 'achieve', glow: true },
   // daily dungeon check-in streaks (js/battle.js)
   campfire_block:   { name: '篝火方块', rarity: 2, obtain: 'achieve', glow: true },
   lantern_block:    { name: '灯笼方块', rarity: 3, obtain: 'achieve', glow: true },
@@ -173,6 +179,7 @@ export const BLOCKS = {
   trophy_zoo:       { name: '动物园旗帜', rarity: 3, obtain: 'achieve' },
   trophy_paint:     { name: '画家旗帜', rarity: 3, obtain: 'achieve' },
   trophy_giant:     { name: '巨人旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_sports:    { name: '运动会旗帜', rarity: 3, obtain: 'achieve' },
 };
 
 // blocks of a rarity that can drop in an adventure using `set` (base blocks always can)
@@ -668,6 +675,28 @@ Object.assign(PAINT, {
     const tick = x < (y % 4 === 0 ? 9 : 5) && y % 2 === 0;
     px(x, y, x === 15 || x === 0 ? '#8a5a2e' : tick ? '#2a1d18' : shade(y < 5 ? [120, 200, 120] : y < 10 ? [255, 210, 80] : [255, 150, 120], 0.95 + r() * 0.08));
   }),
+  track_block: (px, r) => each((x, y) => {
+    const lane = y === 4 || y === 11;
+    px(x, y, lane ? '#f4f4f4' : shade([196, 84, 60], 0.88 + r() * 0.18));
+  }),
+  rope_block: (px, r) => each((x, y) => {
+    const twist = (x + y) % 4 < 2;
+    px(x, y, shade(twist ? [214, 180, 120] : [176, 140, 84], 0.9 + r() * 0.15));
+  }),
+  bunting_block: px => each((x, y) => {
+    const cols = ['#e0303a', '#ffd23a', '#3f8fd8', '#5aaa3a'];
+    const k = Math.floor(x / 4), flag = y >= 3 && y < 3 + (4 - Math.abs((x % 4) - 1.5) * 2) * 1.6;
+    px(x, y, y === 2 ? '#5a3a1e' : flag ? cols[k] : '#bfe6ff');
+  }),
+  scoreboard_block: px => each((x, y) => {
+    const edge = x === 0 || y === 0 || x === 15 || y === 15;
+    const digit = (y >= 4 && y <= 11) && ((x >= 3 && x <= 6 && (y === 4 || y === 11 || x === 3 || x === 6)) || (x >= 9 && x <= 12 && x === 11));
+    px(x, y, edge ? '#5a5a62' : digit ? '#ffd23a' : '#1f2a24');
+  }),
+  gold_medal: (px, r) => each((x, y) => {
+    const d = Math.hypot(x - 7.5, y - 9.5), ribbon = y < 6 && (Math.abs(x - 5 - y * 0.3) < 1.5 || Math.abs(x - 10 + y * 0.3) < 1.5);
+    px(x, y, ribbon ? (x < 8 ? '#e0303a' : '#3f8fd8') : d < 5.5 ? (d < 3.5 && r() < 0.4 ? '#fff4a0' : d > 4.6 ? '#c98a18' : '#ffcf30') : '#2a3a4a');
+  }),
   campfire_block: (px, r) => each((x, y) => {
     const log = y > 11 && (Math.abs(x - y + 5) < 2 || Math.abs(x + y - 26) < 2);
     const fl = y <= 11 && Math.abs(x - 7.5) < (12 - y) * 0.45 + 1;
@@ -696,6 +725,7 @@ Object.assign(PAINT, {
   trophy_zoo: px => bannerOf(px, '#7a3aa8', '#ffcf30', 'crown'),
   trophy_paint: px => bannerOf(px, '#f4f0e8', '#e0303a', 'dots'),
   trophy_giant: px => bannerOf(px, '#2f62b0', '#ffc030', 'hive'),
+  trophy_sports: px => bannerOf(px, '#d6343a', '#ffffff', 'star'),
   crown_block: px => each((x, y) => {
     const edge = x === 0 || y === 0 || x === 15 || y === 15;
     const band = y >= 9 && y <= 12 && x >= 2 && x <= 13;

@@ -5,6 +5,7 @@ import { spriteEl } from '../sprites.js';
 import { sfx } from '../audio.js';
 import { writePad } from '../writepad.js';
 import { S } from '../phrases.js';
+import { numpad } from './math.js';
 
 export function mathArt(name) {
   const drawings = {
@@ -38,6 +39,7 @@ export function render(root, item, ctx) {
       if (item.answer.includes(n)) t.classList.add('right');
       if (t.classList.contains('hole')) { t.textContent = t.dataset.n; t.classList.add('right'); }
     });
+    if (item.mode === 'seq') root.querySelectorAll('.num-tile.hole').forEach(t => { t.textContent = t.dataset.n; t.classList.remove('now', 'wrong'); t.classList.add('right'); });
     if (item.mode === 'grid') root.querySelectorAll('.pos-btn').forEach(b => { if (b.textContent.includes(item.answer)) b.classList.add('reveal'); });
     if (['compare', 'extreme'].includes(item.mode)) root.querySelectorAll('.relation, .extreme-group')[item.answer]?.classList.add('reveal');
   };
@@ -122,6 +124,33 @@ export function render(root, item, ctx) {
       track.append(b);
     }
     root.append(track, h('div.seat-direction', '小 → 大'));
+  } else if (item.mode === 'seq') {
+    // number pattern: `seq` with nulls for the numbers to write, filled left to right; `answer` lists them in order
+    const holes = [];
+    const row = h('div.num-track.seq-track');
+    item.seq.forEach(n => {
+      const t = h(`div.num-tile${n === null ? '.hole' : ''}`, n === null ? '?' : String(n));
+      if (n === null) { t.dataset.n = item.answer[holes.length]; holes.push(t); }
+      row.append(t);
+    });
+    holes[0].classList.add('now');
+    let k = 0, busy = false;
+    const key = v => {
+      if (locked || busy || v === 'back') return;
+      const t = holes[k];
+      if (String(v) !== t.dataset.n) {
+        busy = true; t.textContent = v; t.classList.add('wrong'); shakeEl(t); wrong(v);
+        setTimeout(() => { busy = false; if (locked) return; t.textContent = '?'; t.classList.remove('wrong'); }, 900);
+        return;
+      }
+      t.textContent = v; t.classList.remove('now'); t.classList.add('right'); sfx.place();
+      if (++k === holes.length) right(); else holes[k].classList.add('now');
+    };
+    if (ctx.write) {
+      const pad = writePad(key, { expect: () => [holes[k]?.dataset.n], say: () => ctx.say(S.writeConfirm) });
+      root.classList.add('write-body');
+      root.append(h('div.m-write', h('div.m-write-left', row), pad));
+    } else root.append(row, numpad(item.pad ?? 9, key));
   } else if (item.mode === 'grid') {
     // animal flats: which way is A (yellow) from B (blue)?
     const grid = h('div.pos-grid');

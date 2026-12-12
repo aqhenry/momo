@@ -57,7 +57,7 @@ export function sceneEl(sc) {
 }
 
 // ---------- number pad ----------
-function numpad(max, onKey) {
+export function numpad(max, onKey) {
   const pad = h('div.m-pad');
   for (let d = 0; d <= max; d++) pad.append(h('button.mc-btn.m-key', { onclick: () => onKey(String(d)) }, String(d)));
   pad.append(h('button.mc-btn.m-key.back', { onclick: () => onKey('back') }, '⌫'));
@@ -381,9 +381,12 @@ export function renderFour(root, item, ctx) {
     b.val = k; sfx.tap(); paint();
     if (!nextBlank()) await checkRow();
   }
+  // noReuse: each number may be used in one row only (e.g. fill 0–7 into four equal sums)
+  const usedNums = () => new Set(rows.filter(x => x.done).flatMap(x => x.blanks.map(b => b.val)));
+  const reuses = r => item.noReuse && r.blanks.some(b => usedNums().has(b.val));
   async function checkRow() {
     const r = cur(), str = rowStr(r);
-    if (candidates(r).includes(str)) {
+    if (candidates(r).includes(str) && !reuses(r)) {
       used.add(str); r.done = true;
       r.blanks.forEach(x => x.el.classList.add('right'));
       sfx.place();
@@ -395,6 +398,7 @@ export function renderFour(root, item, ctx) {
     shake(r.el);
     // a right equation he has already written in another row is a reminder, not a mistake
     if (used.has(str)) ctx.nudge(S.fourSame);
+    else if (candidates(r).includes(str)) ctx.nudge(S.fourReuse);
     else ctx.wrong(str, item.hint);
     await wait(1000);
     if (revealed) return;
@@ -407,7 +411,8 @@ export function renderFour(root, item, ctx) {
     busy = revealed = true;
     rows.forEach(r => {
       if (r.done) return;
-      const a = candidates(r)[0];
+      const taken = usedNums();
+      const a = candidates(r).find(c => !item.noReuse || !r.blanks.some(x => taken.has(c.match(TOKEN)[x.i])));
       if (!a) return;
       used.add(a);
       const at = a.match(TOKEN);

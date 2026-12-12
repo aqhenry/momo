@@ -101,6 +101,7 @@ export const ACHIEVEMENTS = [
   { id: 'qiutian', block: 'autumn_block', title: '会背《秋天》' },
   { id: 'giant-story', block: 'honey_jar_block', title: '读懂 The Hungry Giant' },
   { id: 'grow-up', block: 'growth_chart', title: '会说 When did you start ...?' },
+  { id: 'u4-all', block: 'gold_medal', title: '闯过森林运动会' },
   { id: 'streak-3', block: 'campfire_block', title: '每日副本连续打卡 3 天' },
   { id: 'streak-7', block: 'lantern_block', title: '每日副本连续打卡 7 天' },
   { id: 'streak-14', block: 'meteor_block', title: '每日副本连续打卡 14 天' },
@@ -115,6 +116,7 @@ export const ACHIEVEMENTS = [
   { id: 'boss-english-u5', block: 'trophy_zoo', title: '打败国王的动物园的大怪物' },
   { id: 'boss-yuwen-snow', block: 'trophy_paint', title: '打败雪地小画家的大怪物' },
   { id: 'boss-english-giant', block: 'trophy_giant', title: '打败饥饿的巨人' },
+  { id: 'boss-math-u4', block: 'trophy_sports', title: '打败森林运动会的大怪物' },
 ];
 
 const stagesDone = s => Object.values(s.progress).reduce((a, lv) => a + Object.values(lv).filter(x => x.done).length, 0);
