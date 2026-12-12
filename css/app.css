@@ -38,13 +38,15 @@ html, body {
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
   touch-action: manipulation; overscroll-behavior: none;
 }
+/* if iPad reports a viewport shorter than the screen, whatever shows below the app is ground, not a blue band */
+html { background: #866043; }
 button { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; border: 0; background: none; padding: 0; }
 [hidden] { display: none !important; }
 .py { font-family: var(--py); }
 
 /* ---------- scene ---------- */
 .scene-bg, .scene-clouds { position: fixed; left: 0; top: 0; image-rendering: pixelated; image-rendering: crisp-edges; pointer-events: none; }
-.scene-bg { width: 100vw; height: var(--app-h, 100vh); z-index: 0; }
+.scene-bg { width: 100vw; height: max(var(--app-h, 100vh), 100vh, 100lvh); z-index: 0; }
 .scene-clouds { width: 200vw; height: 240px; z-index: 0; animation: drift 240s linear infinite; opacity: .95; }
 @keyframes drift { to { transform: translateX(-100vw); } }
 
@@ -950,3 +952,13 @@ div.num-tile { display: flex; align-items: center; justify-content: center; }
 /* number pattern (mathExplore seq): few, big tiles */
 .seq-track { gap: 14px; }
 .seq-track .num-tile { width: 86px; height: 86px; font-size: 46px; display: flex; align-items: center; justify-content: center; }
+
+/* crafting table next to the writing pad: smaller slots so the table fits its column (it was cut off on the left) */
+.write-body .m-table { padding: 12px 14px; }
+.write-body .m-craft { gap: 10px; }
+.write-body .m-craft-in { gap: 6px; }
+.write-body .m-plus, .write-body .m-arrow { font-size: 36px; }
+.write-body .m-slot { width: 124px; min-height: 124px; padding: 8px; }
+.write-body .m-slot.out { width: 140px; min-height: 140px; }
+.write-body .m-slot .m-group.tiny .m-art { width: 28px; height: 28px; }
+.write-body .m-slot-num { font-size: 46px; }

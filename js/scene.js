@@ -35,7 +35,8 @@ function loadImg(src) {
 }
 
 async function draw() {
-  const W = Math.ceil(innerWidth / PX), H = Math.ceil(appHeight() / PX);
+  // the canvas may be taller than appHeight() (CSS max with 100lvh): draw for its real height so the ground reaches the bottom
+  const W = Math.ceil(innerWidth / PX), H = Math.ceil(Math.max(appHeight(), bg.getBoundingClientRect().height) / PX);
   bg.width = W; bg.height = H;
   const g = bg.getContext('2d');
   g.imageSmoothingEnabled = false;
