@@ -234,6 +234,8 @@ svg.grid4 .gl-base { stroke: #e07a7a; }
 .options.cols-2 { grid-template-columns: repeat(2, minmax(0, 300px)); }
 .options.cols-3 { grid-template-columns: repeat(3, minmax(0, 280px)); }
 .options.cols-4 { grid-template-columns: repeat(4, minmax(0, 220px)); }
+.options.cols-5 { grid-template-columns: repeat(5, minmax(0, 180px)); }
+.options.cols-6 { grid-template-columns: repeat(6, minmax(0, 150px)); }
 .option {
   position: relative; padding: 14px 10px; min-height: 100px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
@@ -962,3 +964,20 @@ div.num-tile { display: flex; align-items: center; justify-content: center; }
 .write-body .m-slot.out { width: 140px; min-height: 140px; }
 .write-body .m-slot .m-group.tiny .m-art { width: 28px; height: 28px; }
 .write-body .m-slot-num { font-size: 46px; }
+
+/* a big prompt (an equation to compare with the options) */
+.ptext.big { font-size: clamp(64px, 11vh, 96px); line-height: 1.1; }
+
+/* tug of war: left team, a flag in the middle of the rope, right team (facing each other) */
+.m-tug { position: relative; display: flex; align-items: center; gap: 6px; background: var(--paper); padding: 14px 16px; }
+.m-tug::before { content: ''; position: absolute; left: 10px; right: 10px; top: 58%; height: 6px; background: #9b6b43; box-shadow: 0 2px 0 #5b3a1e; }
+.m-team { position: relative; display: flex; gap: 2px; }
+.m-tug .m-team .m-art { width: 50px; height: 50px; }
+.m-tug .m-team.right .m-art { transform: scaleX(-1); }
+.m-flag { position: relative; width: 14px; height: 60px; margin: 0 14px; background: linear-gradient(#d6343a 0 40%, transparent 40%); box-shadow: inset 3px 0 0 #3b2a14; }
+
+/* four with noReuse: the numbers to share out; used ones go grey and get a tick */
+.four-tray { display: flex; gap: 8px; justify-content: center; }
+.four-chip { position: relative; width: 52px; height: 52px; display: grid; place-items: center; font-family: var(--ui); font-size: 32px; color: var(--ink); background: var(--paper); box-shadow: inset 0 0 0 3px #8b6a3e; }
+.four-chip.used { color: #b0a690; background: #d9d2c0; box-shadow: inset 0 0 0 3px #b0a690; }
+.four-chip.used::after { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 4px; background: #8a8070; transform: rotate(-35deg); }

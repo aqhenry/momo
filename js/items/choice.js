@@ -10,7 +10,7 @@ export function render(root, item, ctx) {
   let selected = null;
   let locked = false;
 
-  const grid = h(`div.options.cols-${item.cols || Math.min(order.length, 4)}`);
+  const grid = h(`div.options.cols-${Math.min(item.cols || Math.min(order.length, 4), 6)}`);
   const confirm = item.listen ? h('button.mc-btn.go.confirm', { disabled: true, onclick: submit }, '就选它！') : null;
 
   for (const o of order) {

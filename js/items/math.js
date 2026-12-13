@@ -31,6 +31,7 @@ function groupEl(art, n, { cross = 0, gone = 0, goneArt, tap = false, size } = {
 }
 
 // scene: {groups:[{art,n},...], op} | {art, n, cross, gone, goneArt, tap} | {pairs:[{art,n},{art,n}]}
+//        | {tug:[{art,n},{art,n}]} (two teams pulling a rope: left team, flag, right team)
 export function sceneEl(sc) {
   if (!sc) return null;
   if (sc.groups) {
@@ -42,6 +43,10 @@ export function sceneEl(sc) {
     });
     if (sc.total === undefined) return row;
     return h('div.m-whole', row, h('div.m-brace'), h('div.m-total', String(sc.total)));
+  }
+  if (sc.tug) {
+    const team = (p, side) => h(`div.m-team.${side}`, Array.from({ length: p.n }, () => h('span.m-cell', icon(p.art))));
+    return h('div.m-tug', team(sc.tug[0], 'left'), h('div.m-flag'), team(sc.tug[1], 'right'));
   }
   if (sc.pairs) {
     const max = Math.max(...sc.pairs.map(p => p.n));
@@ -112,7 +117,10 @@ export function renderCalc(root, item, ctx) {
   if (ctx.write && numPad) {
     // writing layout: picture + equation on the left, the big writing box on the right
     root.classList.add('write-body');
-    root.append(h('div.m-write', h('div.m-write-left', promptEl(item.prompt, ctx), scene ? h('div.frame.m-frame', scene) : null, eqEl, midRow, sgnPad), numPad));
+    // a long one-line picture (tug of war) gets the panel's whole width above the equation and the pad
+    const wide = scene && item.scene.tug;
+    if (wide) root.append(h('div.frame.m-frame', scene));
+    root.append(h('div.m-write', h('div.m-write-left', promptEl(item.prompt, ctx), scene && !wide ? h('div.frame.m-frame', scene) : null, eqEl, midRow, sgnPad), numPad));
   } else {
     root.append(promptEl(item.prompt, ctx));
     if (scene) root.append(h('div.frame.m-frame', scene));
@@ -340,6 +348,9 @@ export function renderFour(root, item, ctx) {
     return { tokens, el, blanks, done: false };
   });
   const used = new Set();
+  // noReuse: each number may be used in one row only (e.g. fill 0–7 into four equal sums)
+  const usedNums = () => new Set(rows.filter(x => x.done).flatMap(x => x.blanks.map(b => b.val)));
+  const reuses = r => item.noReuse && r.blanks.some(b => usedNums().has(b.val));
   let busy = false, revealed = false;
   const cur = () => rows.find(r => !r.done);
   const nextBlank = () => cur()?.blanks.find(b => b.val === '');
@@ -354,11 +365,17 @@ export function renderFour(root, item, ctx) {
   const pad = ctx.write ? writePad(key, { expect: expectHere, say: () => ctx.say(S.writeConfirm) }) : numpad(item.pad ?? 9, key);
   const scene = sceneEl(item.scene);
   const eqs = h('div.four-rows', rows.map(r => r.el));
+  // noReuse: the numbers to share out, in a row; the ones already used in a finished equation turn grey
+  const trayNums = item.noReuse ? [...new Set(item.answers.flatMap(a => {
+    const at = a.match(TOKEN);
+    return rows[0].blanks.map(b => at[b.i]);
+  }))].sort((a, b) => a - b) : [];
+  const tray = trayNums.length ? h('div.four-tray', trayNums.map(n => h('span.four-chip', { 'data-n': n }, n))) : null;
   root.classList.add('four-body');
   if (ctx.write) {
     root.classList.add('write-body');
-    root.append(h('div.m-write', h('div.m-write-left', promptEl(item.prompt, ctx), scene ? h('div.frame.m-frame', scene) : null, eqs), pad));
-  } else root.append(promptEl(item.prompt, ctx), scene ? h('div.frame.m-frame', scene) : null, eqs, pad);
+    root.append(h('div.m-write', h('div.m-write-left', promptEl(item.prompt, ctx), scene ? h('div.frame.m-frame', scene) : null, tray, eqs), pad));
+  } else root.append(promptEl(item.prompt, ctx), scene ? h('div.frame.m-frame', scene) : null, tray, eqs, pad);
   paint();
 
   function paint() {
@@ -367,6 +384,10 @@ export function renderFour(root, item, ctx) {
       r.blanks.forEach(x => { x.el.textContent = x.val; x.el.classList.toggle('now', x === b); });
       r.el.classList.toggle('active', r === cur());
     });
+    if (tray) {
+      const taken = usedNums();
+      for (const chip of tray.children) chip.classList.toggle('used', taken.has(chip.dataset.n));
+    }
   }
   let pending = null;
   async function key(k) {
@@ -381,9 +402,6 @@ export function renderFour(root, item, ctx) {
     b.val = k; sfx.tap(); paint();
     if (!nextBlank()) await checkRow();
   }
-  // noReuse: each number may be used in one row only (e.g. fill 0–7 into four equal sums)
-  const usedNums = () => new Set(rows.filter(x => x.done).flatMap(x => x.blanks.map(b => b.val)));
-  const reuses = r => item.noReuse && r.blanks.some(b => usedNums().has(b.val));
   async function checkRow() {
     const r = cur(), str = rowStr(r);
     if (candidates(r).includes(str) && !reuses(r)) {
@@ -419,5 +437,6 @@ export function renderFour(root, item, ctx) {
       r.blanks.forEach(x => { x.val = at[x.i]; x.el.textContent = x.val; x.el.classList.remove('wrong', 'now'); x.el.classList.add('right'); });
       r.done = true;
     });
+    if (tray) for (const chip of tray.children) chip.classList.toggle('used', usedNums().has(chip.dataset.n));
   };
 }

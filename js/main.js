@@ -1,4 +1,4 @@
-import { h, wait, stageItems } from './ui.js';
+import { h, wait, stageItems, fitItem, autoFit } from './ui.js';
 import { store } from './store.js';
 import { speak, stopSpeaking, preload, warmCache, clipIds, voiceMap, sfx, praise, retry } from './audio.js';
 import { buildDaily, battleUI, finishDaily, showBattleReward, doneToday, weekDots, today, BOSS, buildBoss, finishBoss, hasBoss, bossArt, bossName, bossUnlocked } from './battle.js';
@@ -291,6 +291,7 @@ async function screenPlay(levelId, stageId, opts = {}) {
   paintXP();
   const xp = h('div.xp', xpFill, h('div.xp-ticks'), xpLevel);
   const body = h('div.item-body');
+  autoFit(body);
   if (kid) app.classList.add('child-practice');
   // Ignore carry-over taps during a transition and accidental rapid double taps.
   let tapAfter = 0;
@@ -336,11 +337,12 @@ async function screenPlay(levelId, stageId, opts = {}) {
     current = items[i];
     tapAfter = performance.now() + 450;
     body.innerHTML = '';
-    body.classList.remove('dictation-body', 'lab-body', 'dictation-tones', 'math-explore');
-    body.classList.remove('enter'); void body.offsetWidth; body.classList.add('enter');
+    // every question starts from a clean panel: classes an item type adds (write-body, four-body, …) must not leak
+    body.className = 'item-body';
+    body.style.zoom = '';
+    void body.offsetWidth; body.classList.add('enter');
     if (!kid && current.source) body.append(h('div.item-source', current.source));
     if (!kid && stage.note) body.append(h('div.challenge-note', stage.note));
-    body.classList.remove('revealed', 'cooldown');
     slots.forEach((s, k) => s.classList.toggle('now', k === i));
     let attempts = 0, solved = false;
     const limit = triesFor(current);
@@ -457,6 +459,7 @@ async function screenPlay(levelId, stageId, opts = {}) {
     }
     preload(itemTexts(current), { profile: level.audioProfile });
     ITEM_TYPES[current.type](body, current, ctx);
+    fitItem(body);      // shrink it if it does not fit (js/ui.js), instead of cutting it off
     setTimeout(() => {
       if (!body.isConnected || current !== items[i] || paused) return;
       if (ui && i === 0) { say([S.battleStart, pre, ...current._ask]); return; }
@@ -506,6 +509,8 @@ async function screenPlay(levelId, stageId, opts = {}) {
     showReward(level, stageIdx, stars, chest, fresh, earned, practice ? false : replay, achieved, pack);
   }
 
+  // test aid (localhost): jump to any question, used by test/layout_audit.js
+  if (location.hostname === 'localhost') window.__play = { show: k => show(k), items, stopSpeaking };
   show(0);
 }
 

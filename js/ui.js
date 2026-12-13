@@ -84,8 +84,88 @@ export function promptEl(p = {}, ctx) {
     box.append(frame);
   }
   if (p.label) box.append(h('div.label', p.label));
-  if (p.text) box.append(h(`div.ptext${p.en ? '.en' : ''}`, p.text));
+  if (p.text) box.append(h(`div.ptext${p.en ? '.en' : ''}${p.big ? '.big' : ''}`, p.text));
   if (p.py) box.append(h('div.paper', gridSVG(p.py, 36, { minWidth: 180 })));
   if (p.context) box.append(h('div.paper', contextLine(p.context)));
   return box;
+}
+
+// ---------- fit a question to the play panel ----------
+// Instead of each item type guessing sizes for every screen, a question that does not fit is shrunk (CSS zoom)
+// until it does: nothing is cut off at a side and nothing hides below the panel. In write mode only the left
+// column shrinks, so the writing pad keeps its size; in a handwriting (stroke) question only the prompt does.
+// Within one question the zoom only ever gets smaller, so the page does not jump while he answers.
+const FIT_MIN = 0.55;
+
+function overflowRatio(body, target) {
+  const t = target.getBoundingClientRect();
+  if (t.width < 1) return 1;
+  let minL = t.left, maxR = t.right;
+  for (const el of target.querySelectorAll('*')) {
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) continue;
+    const pos = getComputedStyle(el).position;
+    if (pos === 'absolute' || pos === 'fixed') continue;
+    if (r.left < minL) minL = r.left;
+    if (r.right > maxR) maxR = r.right;
+  }
+  const side = Math.max(t.left - minL, maxR - t.right);
+  const wide = Math.max(maxR - minL, t.width + side) / t.width;
+  // height: the panel (body) must not need scrolling; shrinking the target takes away what sticks out
+  let tall = 1;
+  if (target === body) tall = body.scrollHeight / Math.max(1, body.clientHeight);
+  else {
+    const over = body.scrollHeight - body.clientHeight;
+    if (over > 1) tall = t.height / Math.max(1, t.height - over);
+  }
+  return Math.max(wide, tall);
+}
+
+export function fitTarget(body) {
+  const left = body.querySelector('.m-write-left');
+  if (left) return left;
+  // handwriting: the character grid keeps its size (it maps touches itself); only the prompt above it may shrink
+  if (body.querySelector('.tzg-writer')) return body.querySelector(':scope > .prompt');
+  return body;
+}
+
+export function fitItem(body, { keep = false } = {}) {
+  const target = fitTarget(body);
+  // a new question (or another target): start again from full size
+  for (const el of [body, ...body.querySelectorAll('[data-fit]')]) {
+    if (el !== target || !keep) { el.style.zoom = ''; delete el.dataset.fit; }
+  }
+  if (!target || !body.isConnected) return 1;
+  const apply = z => {
+    target.style.zoom = z === 1 ? '' : z;
+    if (z === 1) delete target.dataset.fit; else target.dataset.fit = z;
+  };
+  let best = { z: keep ? Number(target.dataset.fit || 1) : 1 };
+  best.r = overflowRatio(body, target);
+  for (let pass = 0; pass < 5 && best.r > 1.001; pass++) {
+    const next = Math.max(FIT_MIN, Math.floor((best.z / best.r) * 100) / 100);
+    if (next >= best.z) break;
+    apply(next);
+    const r = overflowRatio(body, target);
+    if (r >= best.r - 0.005) { apply(best.z); break; }   // shrinking this part does not help (something else is too big)
+    best = { z: next, r };
+  }
+  return best.z;
+}
+
+// keep a question fitted while it changes (rows filled in, a phase changes, the window turns)
+export function autoFit(body) {
+  let queued = false;
+  const refit = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; if (body.isConnected) fitItem(body, { keep: true }); });
+  };
+  new MutationObserver(refit).observe(body, { childList: true, subtree: true, characterData: true });
+  const onResize = () => { if (body.isConnected) fitItem(body); else removeEventListener('resize', onResize); };
+  addEventListener('resize', onResize);
+  body.addEventListener('load', refit, true);   // a picture that loads late can change the size
+  document.fonts?.ready.then(refit);             // and so can a font (楷体, Andika) arriving after the first draw
+  document.fonts?.addEventListener?.('loadingdone', refit);
+  return refit;
 }
