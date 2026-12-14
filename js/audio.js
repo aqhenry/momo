@@ -264,6 +264,10 @@ export const sfx = {
   tap() { tone(520, 0, 0.05, 'square', 0.04); },
   place() { tone(140, 0, 0.08, 'triangle', 0.15); tone(90, 0.03, 0.1, 'triangle', 0.12); },
   dig() { tone(110, 0, 0.06, 'sawtooth', 0.06); tone(80, 0.05, 0.08, 'sawtooth', 0.05); },
+  // growth mode's wrong answer: a soft stone crack instead of the buzzer
+  crack() { tone(330, 0, 0.03, 'square', 0.035); tone(190, 0.03, 0.07, 'triangle', 0.09); tone(120, 0.07, 0.08, 'triangle', 0.06); },
+  // a cracked block turning gold
+  mend() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.07, 0.18, 'triangle', 0.07)); },
   chest() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.09, 0.2, 'square', 0.06)); },
 };
 

@@ -21,6 +21,7 @@ const fresh = () => ({
   bank: {},       // item key -> { box 0..5, due: day number, seen } (spaced review for the daily dungeon, js/battle.js)
   daily: { last: null, streak: 0, best: 0, days: {} },
   exploreTime: 0.1,   // explore mode's day/night clock, 0..1 (0 = sunrise), js/explore3d.js   // daily dungeon check-ins (days: date -> stars)
+  runs: {},       // "levelId/stageId" -> a growth-mode stage in progress, saved after every answer (js/main.js)
 });
 
 let state = load();
@@ -59,6 +60,7 @@ export const store = {
       firstTry: result.firstTry,
       total: result.total,
       mistakes: result.mistakes,
+      fixed: result.fixed,      // growth mode: questions he put right himself after a mistake
       plays: (prev?.plays || 0) + 1,
       at: new Date().toISOString(),
     };
@@ -67,8 +69,14 @@ export const store = {
 
   resetLevel(levelId) {
     delete state.progress[levelId];
+    for (const k of Object.keys(state.runs || {})) if (k.startsWith(`${levelId}/`)) delete state.runs[k];
     save();
   },
+
+  // growth mode: a stage in progress, so leaving and coming back continues where he was (it never restarts)
+  run(key) { return state.runs?.[key] || null; },
+  saveRun(key, run) { (state.runs ||= {})[key] = { ...run, at: Date.now() }; save(); },
+  clearRun(key) { if (state.runs?.[key]) { delete state.runs[key]; save(); } },
 
   // returns true the first time this kind of block is ever obtained
   addBlock(type, n = 1) {

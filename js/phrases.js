@@ -3,6 +3,8 @@
 // number word in CN (TTS reads digits awkwardly, e.g. 2个 as 二个).
 export const PRAISE = ['太棒了！', '答对啦！', '真厉害！', '就是它！', '你是拼音小矿工！', '漂亮！', '完全正确！'];
 export const RETRY = ['再想想哦。', '差一点点，再试一次。', '没关系，换一个试试。'];
+// growth mode: said when he puts a question right himself after a mistake (its cracked block turns gold)
+export const FIXED = ['修好啦！裂缝变成金色的了！', '你自己改对了，真了不起！', '改对啦！这块砖变成金砖了！'];
 
 export const S = {
   pickBlock: '先在下面选一个方块。',
@@ -37,6 +39,21 @@ export const S = {
   pointNext: '从左往右，一个词一个词地点。',
   fourSame: '这个算式已经写过了，换一个不一样的。',
   fourReuse: '这个数已经用过了，每个数只能用一次，换一个没用过的数。',
+  growIntro: '这一关不扣心。答错了，砖块会裂开；你自己改对，它就会变成金砖！',
+  growShow: '看，正确答案在这里。记住它哦。',
+  growTry: '现在你自己来做一次！',
+  growLater: '这块砖我们先放一放，下次再来修。',
+  growSaved: '进度已经保存好了，下次回来接着玩。',
+  growResume: '接着上次的地方，继续玩！',
+  teacherRight: '这一题它做对了哦，再找找别的。',
+  teacherFix: '找到错误啦！它应该是什么？选一选，帮它改正。',
+  teacherFixWrong: '再想一想，正确的应该是哪一个？',
+  createGood: '出得好！这道题是对的。',
+  createSame: '这个已经出过了，换一个不一样的。',
+  createFalse: '算一算，这个算式对吗？改一改。',
+  createNotWord: '这个词不太对，换一个字试试。',
+  wordGood: '组得好！',
+  mineWrong: '这块不是哦，再看看。',
   battleStart: '怪物来了！答对题目就能打败它们。',
   bossCome: '大怪物来了！连续答对，打败它！',
   bossRage: '大怪物生气了！再加把劲！',
@@ -60,4 +77,5 @@ export const CN = ['零', '一', '两', '三', '四', '五', '六', '七', '八'
 const cn = k => CN[k] ?? String(k);
 export const tapMissing = k => (n => `还少了${n}个，再找找。`)(cn(k));
 export const tapTotal = k => (n => `一共有${n}个！`)(cn(k));
+export const fixedSummary = k => (n => `这一关你修好了${n}块金砖，这些是你改正的地方，真棒！`)(cn(k));
 export const stageDone = k => (n => `过关啦！你得到了${n}颗星，还有一个宝箱！`)(cn(k));

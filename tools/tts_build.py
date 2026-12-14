@@ -61,6 +61,11 @@ def level_lines(level):
                 out += [o if isinstance(o, str) else o.get('say') or o.get('text') for o in it['options']]
             if it['type'] == 'pointRead':   # tapping an English word reads it (see js/items/english.js)
                 out += [w for w in (re.sub(r"[^A-Za-z']", '', t).strip("'") for l in it['lines'] for t in l.split()) if w]
+            # the new play types (js/items/play.js): bridge planks, homework lines to correct, ore blocks, words made
+            for part in it.get('steps', []) + [l for l in it.get('lines', []) if isinstance(l, dict)] + it.get('blocks', []):
+                out += [part.get('say'), part.get('after'), part.get('hint'), part.get('ask')]
+            if it['type'] == 'create':
+                out += it.get('words', [])
             if it['type'] in ('read', 'recite'):   # tapping a character says its pinyin
                 over = it.get('tapSay', {})
                 out += [over.get(p, p) for p in ' '.join(it['py']).split()]

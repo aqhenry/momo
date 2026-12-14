@@ -2,7 +2,8 @@ import { h, wait, stageItems, fitItem, autoFit } from './ui.js';
 import { store } from './store.js';
 import { speak, stopSpeaking, preload, warmCache, clipIds, voiceMap, sfx, praise, retry } from './audio.js';
 import { buildDaily, battleUI, finishDaily, showBattleReward, doneToday, weekDots, today, BOSS, buildBoss, finishBoss, hasBoss, bossArt, bossName, bossUnlocked } from './battle.js';
-import { S, PRAISE, stageDone } from './phrases.js';
+import { S, PRAISE, FIXED, stageDone, fixedSummary } from './phrases.js';
+import { brickEl } from './growth.js';
 import { BLOCKS, RARITY, blockURL, iconEl } from './blocks.js';
 import { answerXP, COMBO_XP, isCombo, levelOf, levelUpDrop, openChest, CHESTS, materialPack } from './rewards.js';
 import { spriteEl, spriteURL } from './sprites.js';
@@ -22,6 +23,7 @@ import { renderRead, renderTap, renderRecite } from './items/text.js';
 import { renderPointRead } from './items/english.js';
 import { renderCalc, renderCraft, renderPattern, renderFour } from './items/math.js';
 import { render as renderMathExplore } from './items/math-explore.js';
+import { renderBridge, renderTeacher, renderCreate, renderMine } from './items/play.js';
 import { renderHunt, renderLab, renderDictation, mountPaper } from './items/pinyin-challenge.js';
 
 const ITEM_TYPES = {
@@ -42,6 +44,10 @@ const ITEM_TYPES = {
   recite: renderRecite,
   four: renderFour,
   pointRead: renderPointRead,
+  bridge: renderBridge,
+  teacher: renderTeacher,
+  create: renderCreate,
+  mine: renderMine,
 };
 
 const app = document.getElementById('app');
@@ -205,8 +211,11 @@ async function screenLevel(id) {
   const nodes = level.stages.map((s, i) => {
     const p = store.stage(id, s.id);
     const tex = p?.done ? 'gold' : i === nextIdx ? 'grass' : 'stone';
+    // growth: a stage he left halfway shows how far he got (it continues from there)
+    const run = level.rewardPolicy === 'growth' ? store.run(`${id}/${s.id}`) : null;
     const block = h('div.node-block', { style: { backgroundImage: `url(${blockURL(tex)})` } },
-      picEl(s.icon || 'sprite:pickaxe'), h('span.node-num', String(i + 1)));
+      picEl(s.icon || 'sprite:pickaxe'), h('span.node-num', String(i + 1)),
+      run ? h('span.node-run', `${Math.min(run.pos, s.items.length)}/${s.items.length}`) : null);
     return h(`button.node${p?.done ? '.done' : ''}${i === nextIdx ? '.next' : ''}`,
       { onclick: () => { sfx.tap(); go(`#/play/${id}/${s.id}`); } },
       block, h('div.node-sign', s.title), p?.done ? starRow(p.stars, '.node-stars') : h('div.node-stars'));
@@ -269,9 +278,21 @@ async function screenPlay(levelId, stageId, opts = {}) {
   // challenge: hearts, at most two tries per question, a missed question returns once at the end,
   // stars and chest from first-try accuracy, no hearts left = stage failed (see CLAUDE.md)
   const challenge = level.rewardPolicy === 'challenge';
-  const kid = practice || challenge;     // child-friendly play screen (icons, pause, tap guards)
+  // growth (js/growth.js, default for new adventures): no hearts, no failing; a wrong answer cracks the question's
+  // block, hints come first, then the answer is shown and he does the question again himself; put right = gold.
+  // Every answer is saved, so leaving and coming back continues the stage.
+  const growth = level.rewardPolicy === 'growth';
+  const kid = practice || challenge || growth;     // child-friendly play screen (icons, pause, tap guards)
+  const easy = practice || growth;                 // every completed answer counts in full (XP, combos)
 
-  const items = [...stageItems(stage)];
+  // a growth stage in progress (not battles): same question order, answers, cracks and gold blocks as he left them
+  const runKey = `${levelId}/${stageId}`;
+  const keepRun = growth && !opts.mobs;
+  let run = keepRun ? store.run(runKey) : null;
+  if (run && (run.order?.length !== stage.items.length || run.order.some(k => !stage.items[k]) || Date.now() - run.at > 21 * 864e5)) {
+    store.clearRun(runKey); run = null;
+  }
+  const items = run ? run.order.map(k => stage.items[k]) : [...stageItems(stage)];
   const baseTotal = items.length;
   const say = (text, options = {}) => speak(text, { ...options, profile: level.audioProfile });
   const slots = stage.items.map(() => h('div.hb-slot'));
@@ -306,22 +327,49 @@ async function screenPlay(levelId, stageId, opts = {}) {
       h('button.mc-btn.icon', { 'aria-label': '再听一次', onclick: () => say(current?._ask || current?.say || '') }, spriteEl('speaker'))),
     h('div.play-wrap',
       h('div.mc-panel.play-panel', body),
-      h('div.hud', challenge ? (ui ? h('div.bt-hud', ui.player, heartRow) : heartRow) : null, xp, hotbar))));
+      h('div.hud', challenge ? (ui ? h('div.bt-hud', ui.player, heartRow) : heartRow) : ui ? h('div.bt-hud', ui.player) : null, xp, hotbar))));
 
   let current = null;
   let firstTry = 0;
   let streak = 0;   // first-try answers in a row
-  const mistakes = [];
+  let fixedCount = 0;   // growth: questions put right after a mistake
+  let mistakes = [];
   const earned = [];
+  const qstate = [];    // per question: { attempts, reveals } (kept when a question is shown again)
+  const bricks = [];    // growth: per question { s: 'stone' | 'gold' | 'crack', c: cracks }
   let paused = false, pendingNext = null, cooldownTimer = null;
+  let startAt = 0;
+  if (run) {
+    ({ firstTry, fixedCount, streak } = run);
+    mistakes = run.mistakes || [];
+    run.bricks.forEach((b, k) => { if (b) { bricks[k] = b; paintBrick(k); } });
+    if (run.cur) qstate[run.cur.i] = { attempts: run.cur.attempts, reveals: run.cur.reveals };
+    startAt = Math.min(run.pos, items.length - 1);
+  }
   // the hearts rule is explained once per adventure (until a stage of it is finished), not before every stage
   const explainHearts = challenge && !ui && !level.stages.some(s => store.stage(levelId, s.id)?.done);
+  const explainGrowth = growth && !ui && !run && !level.stages.some(s => store.stage(levelId, s.id)?.done);
+
+  function saveRun(pos, cur = null) {
+    if (!keepRun) return;
+    store.saveRun(runKey, {
+      order: items.map(it => stage.items.indexOf(it)), pos, cur,
+      firstTry, fixedCount, streak, mistakes, bricks: [...bricks].map(b => b || null),
+    });
+  }
+  function paintBrick(k) {
+    const b = bricks[k];
+    const now = slots[k].classList.contains('now');
+    slots[k].className = `hb-slot gblock-slot${now ? ' now' : ''}`;
+    slots[k].replaceChildren(brickEl(b.s, b.c, k));
+  }
 
   function pause() {
     if (paused) return;
     paused = true;
     const overlay = h('div.practice-pause', h('div.mc-panel',
       h('div.challenge-title', '休息一下？'),
+      growth && !ui ? h('div.pause-saved', spriteEl('check'), '进度已保存，下次接着玩') : null,
       h('div.pause-actions',
         h('button.mc-btn.go', { onclick: () => {
           paused = false; overlay.remove(); tapAfter = performance.now() + 450;
@@ -330,10 +378,11 @@ async function screenPlay(levelId, stageId, opts = {}) {
         } }, spriteEl('forward'), '继续玩'),
         h('button.mc-btn', { onclick: () => go(opts.exit || `#/level/${levelId}`) }, spriteEl('map'), opts.exit === '#/' ? '回首页' : '回地图'))));
     app.append(overlay);
-    say(level.speech?.pause);
+    say(growth && !ui ? S.growSaved : level.speech?.pause);
   }
 
-  async function show(i) {
+  // again: the same question shown fresh after its answer was shown (growth), to do it himself
+  async function show(i, again = false) {
     current = items[i];
     tapAfter = performance.now() + 450;
     body.innerHTML = '';
@@ -344,8 +393,9 @@ async function screenPlay(levelId, stageId, opts = {}) {
     if (!kid && current.source) body.append(h('div.item-source', current.source));
     if (!kid && stage.note) body.append(h('div.challenge-note', stage.note));
     slots.forEach((s, k) => s.classList.toggle('now', k === i));
-    let attempts = 0, solved = false;
-    const limit = triesFor(current);
+    const q = (qstate[i] ||= { attempts: 0, reveals: 0 });
+    let attempts = q.attempts, since = 0, solved = false;   // since: wrong tries since it was last shown fresh
+    const limit = triesFor(current, growth);
     // the syllable a tone question is about, played on its own and clearly shaped (see tools/tone_build.py)
     // a daily-dungeon question keeps the settings of the adventure it came from (writing pad, letter bank, tones)
     const src = current._src || level;
@@ -356,6 +406,7 @@ async function screenPlay(levelId, stageId, opts = {}) {
     const ctx = {
       practice,
       challenge,
+      growth,
       write: src.inputMode === 'write',
       dictation: src.dictation,
       toneSounds: !!src.toneSounds,
@@ -369,8 +420,26 @@ async function screenPlay(levelId, stageId, opts = {}) {
       },
       wrong(got, hint) {
         if (solved) return;
-        attempts++;
+        attempts++; since++;
+        q.attempts = attempts;
         mistakes.push({ q: current.q || current.say, got: String(got ?? '') });
+        if (growth) {
+          // the block cracks a little more; no buzzer, no hearts, a short visible pause
+          bricks[i] = { s: 'crack', c: Math.min(3, attempts) };
+          paintBrick(i);
+          slots[i].firstChild.animate([{ transform: 'none' }, { transform: 'translateX(-4px) rotate(-6deg)' }, { transform: 'translateX(4px) rotate(5deg)' }, { transform: 'none' }], { duration: 300 });
+          sfx.crack();
+          ui?.wrong(true);
+          saveRun(i, { i, attempts, reveals: q.reveals });
+          if (hint === null) return;            // a slip recorded quietly (e.g. extra strokes in handwriting)
+          tapAfter = performance.now() + 700;
+          body.classList.add('cooldown');
+          clearTimeout(cooldownTimer);
+          cooldownTimer = setTimeout(() => body.classList.remove('cooldown'), 700);
+          if (since >= limit) showAnswer();
+          else say([hint || retry(), snd]);
+          return;
+        }
         if (!challenge) {
           if (hint !== null) { (practice ? sfx.tap : sfx.wrong)(); say([hint || retry(), snd]); }
           return;
@@ -396,11 +465,11 @@ async function screenPlay(levelId, stageId, opts = {}) {
         if (first) firstTry++;
         ui?.right(first);
         if (!current._redo) store.recordItem(current._key, first, today());   // spaced review (js/battle.js)
-        if (practice || first) streak++; else streak = 0;
+        if (easy || first) streak++; else streak = 0;
         // XP instead of a block per answer; a full XP bar (level-up) gives one block.
-        let gain = answerXP(current, practice || first);
+        let gain = answerXP(current, easy || first);
         if (challenge && current._redo) gain = 1;
-        const combo = (practice || first) && isCombo(streak);
+        const combo = (easy || first) && isCombo(streak);
         if (combo) gain += COMBO_XP;
         const before = levelOf(store.state.xp || 0).level;
         const smelting = furnaceStatus() && !furnaceStatus().ready;
@@ -417,9 +486,24 @@ async function screenPlay(levelId, stageId, opts = {}) {
         }
         sfx.right();
         orbs(xp, undefined, 4 + gain * 2);
-        slots[i].innerHTML = '';
-        slots[i].className = 'hb-slot xp-done';
-        slots[i].append(spriteEl('orb'), h('span.xp-gain', `+${gain}`));
+        const mended = growth && attempts > 0;
+        if (growth) {
+          // a block in the hotbar for every question: plain stone, or gold-veined where he put a mistake right
+          bricks[i] = { s: mended ? 'gold' : 'stone', c: Math.min(3, attempts) };
+          paintBrick(i);
+          slots[i].append(h('span.xp-gain', `+${gain}`));
+          if (mended) {
+            fixedCount++;
+            store.bump('fixed');
+            const r = slots[i].getBoundingClientRect();
+            setTimeout(() => { sfx.mend(); burst('gold', { x: r.left + r.width / 2, y: r.top + r.height / 2 }, 14); }, 250);
+          }
+          saveRun(i + 1);
+        } else {
+          slots[i].innerHTML = '';
+          slots[i].className = 'hb-slot xp-done';
+          slots[i].append(spriteEl('orb'), h('span.xp-gain', `+${gain}`));
+        }
         setTimeout(() => { paintXP(); sfx.place(); }, 750);
         ups.forEach(({ block, isNew }, k) => setTimeout(() => {
           if (!body.isConnected) return;
@@ -427,7 +511,7 @@ async function screenPlay(levelId, stageId, opts = {}) {
           burst(block, undefined, 18);
           banner(block, `升级啦！${BLOCKS[block].name}${isNew ? '（新）' : ''}`);
         }, 900 + k * 1400));
-        const lines = [praise(level.blockSet), snd, after];
+        const lines = [mended ? FIXED[Math.floor(Math.random() * FIXED.length)] : praise(level.blockSet), snd, after];
         if (combo) lines.push(practice ? level.speech.combo : S.combo);
         if (ups.length) lines.push(S.levelUp);
         await say(lines);
@@ -457,13 +541,41 @@ async function screenPlay(levelId, stageId, opts = {}) {
       if (!body.isConnected || location.hash !== here) return;
       advance(i);
     }
+    // growth: the hints did not help, so show the answer, then the same question comes back fresh for him to do.
+    // After two showings the block stays cracked for now (the daily dungeon brings the question back).
+    async function showAnswer() {
+      solved = true;
+      body.classList.add('revealed');
+      let shown = false;
+      try { if (ctx.reveal) { ctx.reveal(); shown = true; } } catch (e) { console.error(e); }
+      q.reveals++;
+      const again = q.reveals <= 2;
+      saveRun(again ? i : i + 1, again ? { i, attempts, reveals: q.reveals } : null);
+      await say([shown ? S.growShow : null, snd, current.after]);
+      await wait(again ? 900 : 500);
+      if (!body.isConnected || location.hash !== here) return;
+      if (again) {
+        const redo = () => show(i, true);
+        if (paused) pendingNext = redo; else redo();
+        return;
+      }
+      ui?.missed();
+      if (!current._redo) store.recordItem(current._key, false, today());
+      await say(S.growLater);
+      if (!body.isConnected || location.hash !== here) return;
+      advance(i);
+    }
     preload(itemTexts(current), { profile: level.audioProfile });
     ITEM_TYPES[current.type](body, current, ctx);
     fitItem(body);      // shrink it if it does not fit (js/ui.js), instead of cutting it off
+    if (growth && bricks[i]?.s === 'crack') paintBrick(i);     // a question he left with cracks: they are still there
     setTimeout(() => {
       if (!body.isConnected || current !== items[i] || paused) return;
+      if (again) { say([S.growTry, ...current._ask]); return; }
       if (ui && i === 0) { say([S.battleStart, pre, ...current._ask]); return; }
       if (explainHearts && i === 0) { say([S.challengeIntro, ...current._ask]); return; }
+      if (explainGrowth && i === 0) { say([S.growIntro, ...current._ask]); return; }
+      if (run && i === startAt) { say([S.growResume, pre, ...current._ask]); return; }
       if (current._redo && !items[i - 1]?._redo) { say([S.redo, ...current._ask]); return; }
       const guide = kid && (i === 0 || items[i - 1].type !== current.type)
         ? current.type === 'dictation' ? speech.letters : current.type === 'pinyinLab' ? speech.labGuide
@@ -494,10 +606,12 @@ async function screenPlay(levelId, stageId, opts = {}) {
   function finish() {
     const total = baseTotal;
     const rate = firstTry / total;
-    const stars = practice ? 3 : rate >= 0.9 ? 3 : rate >= 0.7 ? 2 : 1;
-    if (opts.onFinish) { opts.onFinish({ stars, firstTry, total, mistakes }); return; }
+    // growth: finishing (with the mistakes put right) is full marks; first-try numbers stay for the parent page
+    const stars = easy ? 3 : rate >= 0.9 ? 3 : rate >= 0.7 ? 2 : 1;
+    if (opts.onFinish) { opts.onFinish({ stars, firstTry, total, mistakes, fixed: growth ? fixedCount : undefined }); return; }
     const replay = !!store.stage(levelId, stageId)?.done;
-    store.finishStage(levelId, stageId, { stars, firstTry, total, mistakes });
+    if (keepRun) store.clearRun(runKey);
+    store.finishStage(levelId, stageId, { stars, firstTry, total, mistakes, fixed: growth ? fixedCount : undefined });
     const chest = openChest(stars, practice ? false : replay, level.blockSet);
     const fresh = chest.blocks.map(b => store.addBlock(b));
     const pack = materialPack(stars);
@@ -506,31 +620,38 @@ async function screenPlay(levelId, stageId, opts = {}) {
     const achieved = (level.achievements || [])
       .filter(a => a.stages.every(id => store.stage(levelId, id)?.done) && store.achieve(a.id))
       .map(a => ({ ...a, isNew: store.addBlock(a.block) }));
-    showReward(level, stageIdx, stars, chest, fresh, earned, practice ? false : replay, achieved, pack);
+    showReward(level, stageIdx, stars, chest, fresh, earned, practice ? false : replay, achieved, pack, growth ? { bricks: [...bricks], fixed: fixedCount } : null);
   }
 
   // test aid (localhost): jump to any question, used by test/layout_audit.js
   if (location.hostname === 'localhost') window.__play = { show: k => show(k), items, stopSpeaking };
-  show(0);
+  if (run && run.pos >= items.length) finish();     // he left during the last answer's praise
+  else show(startAt);
 }
 
 // Everything an item might say, so its clips are fetched before they're needed.
 function itemTexts(it) {
   const opts = (it.options || []).map(o => (typeof o === 'string' ? o : o.say || o.text));
-  return [it.say, it.after, it.hint, it.prompt?.picSay, it.read, it.sound && `♪${it.sound}`, ...(it.strokes || []), ...(it.pieces || []), ...opts, ...PRAISE];
+  // the new play types' own lines (js/items/play.js): bridge planks, homework lines to correct, words to make
+  const parts = [...(it.steps || []), ...(it.lines || []).filter(l => typeof l === 'object'), ...(it.blocks || [])].flatMap(p => [p.say, p.after, p.hint, p.ask]);
+  return [it.say, it.after, it.hint, it.prompt?.picSay, it.read, it.sound && `♪${it.sound}`, ...(it.strokes || []), ...(it.pieces || []), ...opts, ...parts, ...(it.words || []), ...PRAISE, ...FIXED];
 }
 
 // How many wrong tries a question gets in challenge mode before its answer is shown. A choice never gets
 // so many that eliminating options would leave only the right one.
-function triesFor(it) {
-  if (it.type === 'choice') return Math.max(1, Math.min(2, it.options.length - 2));
-  if (['letterHunt', 'dictation', 'pointRead', 'order', 'four'].includes(it.type)) return 3;
+// In growth mode the answer is shown and the question done again, so a choice may use its second try.
+// A bridge never shows its answer: each plank's wrong options simply grey out.
+function triesFor(it, growth = false) {
+  if (it.type === 'bridge') return Infinity;
+  if (it.type === 'choice') return growth ? Math.min(2, it.options.length - 1) : Math.max(1, Math.min(2, it.options.length - 2));
+  if (it.type === 'teacher') return 4;
+  if (['letterHunt', 'dictation', 'pointRead', 'order', 'four', 'mine', 'create'].includes(it.type)) return 3;
   return 2;
 }
 
-function showReward(level, stageIdx, stars, chest, fresh, earned, replay, achieved = [], pack = {}) {
+function showReward(level, stageIdx, stars, chest, fresh, earned, replay, achieved = [], pack = {}, grown = null) {
   const next = level.stages[stageIdx + 1];
-  const practice = level.rewardPolicy === 'practice' || level.rewardPolicy === 'challenge';
+  const practice = ['practice', 'challenge', 'growth'].includes(level.rewardPolicy);
   app.innerHTML = '';
   const kind = chest.kind === 'wood' ? 'chest' : `chest_${chest.kind}`;
   const chestIcon = spriteEl(kind, `chest ${chest.kind}`);
@@ -560,9 +681,14 @@ function showReward(level, stageIdx, stars, chest, fresh, earned, replay, achiev
       achieved.length ? h('div.reward-ach', achieved.map(a => h('div.ach-card.got',
         h(`div.inv-slot.r${BLOCKS[a.block].rarity}`, iconEl(a.block)),
         h('div.ach-text', h('div.craft-name', { style: { color: RARITY[BLOCKS[a.block].rarity].color } }, BLOCKS[a.block].name), h('div.ach-title', `成就：${a.title}`))))) : null,
+      // growth: the row of blocks he built in this stage; the gold-veined ones are the mistakes he put right
+      grown?.bricks.length ? h('div.reward-bricks',
+        h('div.rbk-row', grown.bricks.map((b, k) => b ? brickEl(b.s, b.c, k) : null)),
+        grown.fixed ? h('div.rbk-cap', spriteEl('check'), `金砖 ${grown.fixed} 块：你改正的地方`) : null) : null,
       h('div.reward-sub', `这一关一共得到 ${earned.length + chest.blocks.length + achieved.length + Object.values(pack).reduce((a, n) => a + n, 0)} 个方块`),
       btns)));
   const lines = [stageDone(stars)];
+  if (grown?.fixed) lines.push(grown.fixed <= 12 ? fixedSummary(grown.fixed) : FIXED[1]);
   if (replay) lines.push(S.replayChest);
   speak(lines, { profile: level.audioProfile });
   for (let k = 0; k < stars; k++) setTimeout(() => sfx.tap(), 200 + k * 250);
@@ -654,7 +780,7 @@ async function screenParent() {
       const miss = p?.mistakes || [];
       return h('div.p-stage',
         h('div.p-head', `${i + 1}. ${s.title}`,
-          h('span.p-stat', p?.done ? `${starsText(p.stars)}  一次答对 ${p.firstTry}/${p.total}  玩了${p.plays}次  ${new Date(p.at).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}` : '未完成')),
+          h('span.p-stat', p?.done ? `${starsText(p.stars)}  一次答对 ${p.firstTry}/${p.total}${p.fixed != null ? `  改正 ${p.fixed}` : ''}  玩了${p.plays}次  ${new Date(p.at).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}` : '未完成')),
         miss.length ? h('ul.p-miss', miss.map(m => h('li', `${m.q}  →  选了：${m.got}`))) : null);
     });
     if (hasBoss(lv)) {
@@ -666,6 +792,7 @@ async function screenParent() {
       h('h2', `${meta.subject} · ${lv.title}`),
       h('div.p-note', lv.note || ''),
       lv.rewardPolicy === 'practice' ? h('div.p-note', '练习完成并订正即可获得三星；首次答对情况仅供复习参考，重练不减少奖励。') : null,
+      lv.rewardPolicy === 'growth' ? h('div.p-note', '成长模式：不扣心、不会失败。答错时方块裂开，先给提示，提示不够就显示答案，再让他自己重做一遍；自己改对的题变成金砖。每答一题自动保存，退出后回来接着做，不会从头再来。做完即三星；“一次答对”是第一次就对的题数，“改正”是错了以后自己改对的题数。') : null,
       lv.rewardPolicy === 'challenge' ? h('div.p-note', '挑战模式：每关 5 颗心，答错一次少一颗，心用完本关失败；每题最多两次机会，错了会显示答案并在最后重考；星星和宝箱按一次答对率（90% 三星、70% 两星）。') : null,
       rows,
       h('button.mc-btn.small', { onclick: () => { if (confirm('清空这个任务的进度？')) { store.resetLevel(lv.id); route(); } } }, '重置这个任务')));
@@ -678,6 +805,8 @@ async function screenParent() {
     h('div.row-btns',
       h('button.mc-btn.small', { onclick: () => { ['diamond', 'gold', 'toy_red', 'toy_blue', 'toy_yellow'].forEach(b => store.addBlock(b, 2)); route(); } }, '奖励 10 个方块'),
       h('button.mc-btn.small', { onclick: () => { Object.keys(BLOCKS).forEach(b => store.addBlock(b, 5)); route(); } }, '试玩：每种方块送 5 个'),
+      // growth mode and the new play types (levels/demo-growth, not in the adventure list)
+      h('button.mc-btn.small', { onclick: () => go('#/level/demo-growth') }, '新玩法试玩'),
       h('button.mc-btn.small.danger', { onclick: () => { if (confirm('清空所有进度、方块和建造？不能恢复。')) { store.resetAll(); route(); } } }, '清空全部数据'))));
   app.append(h('div.screen', topBar(backBtn('#/'), h('div.plate', '家长页面'), ''), box));
 }

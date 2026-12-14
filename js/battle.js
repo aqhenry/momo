@@ -22,9 +22,9 @@ export const MOBS = ['mob_slime', 'mob_mushroom', 'mob_ghost', 'mob_bat', 'mob_g
 const MOB_NAMES = { mob_slime: '史莱姆', mob_mushroom: '蘑菇怪', mob_ghost: '小幽灵', mob_bat: '蝙蝠', mob_golem: '石头人', boss_slime_king: '史莱姆国王', boss_golem_king: '石头巨人王', boss_ink_squid: '墨水乌贼王', giant: '饥饿的巨人' };
 export const BOSS = 'boss_slime_king';
 const PROFILE = 'jqx-b';
-const QUIZ = new Set(['choice', 'calc', 'dictation', 'stroke', 'pinyinLab', 'letterHunt', 'order', 'blend', 'spell', 'craft', 'pattern', 'mathExplore', 'tapText']);
-const CAPS = { stroke: 1, dictation: 2, letterHunt: 1, order: 1, mathExplore: 1, tapText: 1, pinyinLab: 2 };
-const HARD = new Set(['dictation', 'stroke', 'pinyinLab', 'order', 'spell', 'mathExplore']);
+const QUIZ = new Set(['choice', 'calc', 'dictation', 'stroke', 'pinyinLab', 'letterHunt', 'order', 'blend', 'spell', 'craft', 'pattern', 'mathExplore', 'tapText', 'teacher', 'create', 'mine']);
+const CAPS = { stroke: 1, dictation: 2, letterHunt: 1, order: 1, mathExplore: 1, tapText: 1, pinyinLab: 2, teacher: 1, create: 1, mine: 1 };
+const HARD = new Set(['dictation', 'stroke', 'pinyinLab', 'order', 'spell', 'mathExplore', 'teacher', 'create']);
 const PLAN = { 语文: 2, 数学: 2, 英语: 2 };   // regular questions per subject (one maths question is freshly generated)
 const BOSS_HP = 3, MOB_HP = 2;
 const STREAK_BLOCKS = [[3, 'streak-3', 'campfire_block'], [7, 'streak-7', 'lantern_block'], [14, 'streak-14', 'meteor_block'], [30, 'streak-30', 'aurora_block']];
@@ -37,8 +37,8 @@ export const doneToday = () => store.state.daily?.last === dateKey();
 
 // ---------- choosing questions ----------
 function subjectOf(meta, stage) {
-  if (meta.subject === '英语' || /^en/.test(stage.id)) return '英语';
-  if (meta.subject?.includes('数学')) return '数学';
+  if (meta?.subject === '英语' || /^en/.test(stage.id)) return '英语';
+  if (meta?.subject?.includes('数学')) return '数学';
   return '语文';
 }
 
@@ -173,7 +173,8 @@ export async function buildBoss({ level, meta, loadLevel, profile }) {
   const art = bossArt(level, meta);
   const reg = shuffle(regular);
   return {
-    level: { ...level, rewardPolicy: 'challenge', stages: [{ id: 'boss', title: MOB_NAMES[art], icon: `art:${art}`, items: [...reg, ...boss] }] },
+    // a growth adventure's boss cannot beat him either: fight until it is down (js/growth.js)
+    level: { ...level, rewardPolicy: level.rewardPolicy === 'growth' ? 'growth' : 'challenge', stages: [{ id: 'boss', title: MOB_NAMES[art], icon: `art:${art}`, items: [...reg, ...boss] }] },
     mobs: monsters(reg, boss, art),
     art,
   };
@@ -263,8 +264,10 @@ export function battleUI(mobs) {
       return null;
     },
     right(first) { swing(first); setTimeout(() => seg('hit'), 380); },
-    wrong() {
+    // soft (growth mode): the monster only blocks with a wobble, it does not hit him
+    wrong(soft = false) {
       if (!mobEl) return;
+      if (soft) { mobEl.animate([{ transform: 'none' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(8deg)' }, { transform: 'none' }], { duration: 380 }); return; }
       mobEl.animate([{ transform: 'none' }, { transform: 'translateY(40px) scale(1.25)' }, { transform: 'none' }], { duration: 380 });
       player.animate([{ transform: 'none' }, { transform: 'translateX(-10px)', filter: 'brightness(2) sepia(1) hue-rotate(-50deg)' }, { transform: 'none' }], { duration: 380 });
     },

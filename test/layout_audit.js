@@ -59,6 +59,11 @@ export function measure(panel = document.querySelector('.play-panel')) {
       }
     }
   }
+  // a stray "null" / "undefined" shown as text (Element.append(null) writes the word "null")
+  const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+    if (/^\s*(null|undefined|NaN)\s*$/.test(t.data)) { out.push({ what: `stray text "${t.data.trim()}" in ${name(t.parentElement)}`, px: 0 }); break; }
+  }
   return out.map(p => ({ ...p, px: Math.round(p.px) }));
 }
 

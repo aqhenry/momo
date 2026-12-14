@@ -130,6 +130,8 @@ export const TROPHIES = [
   { id: 'pets', name: '动物朋友', sprite: 'paw', tiers: [1, 4, 7], value: s => Object.keys(s.pets || {}).length },
   { id: 'fish', name: '钓鱼高手', sprite: 'fish_item', tiers: [3, 10, 25], value: s => s.stats.fished || 0 },
   { id: 'achieve', name: '成就猎人', sprite: 'star', tiers: [1, 3, 6], value: s => Object.keys(s.achievements).length },
+  // growth mode: questions he put right himself after a mistake (cracked blocks turned gold)
+  { id: 'fixed', name: '错题克星', sprite: 'ingot_gold', tiers: [5, 20, 50], value: s => s.stats.fixed || 0 },
 ];
 const TIER_NAMES = ['铜', '银', '金'];
 

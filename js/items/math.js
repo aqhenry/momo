@@ -68,18 +68,18 @@ export function numpad(max, onKey) {
   pad.append(h('button.mc-btn.m-key.back', { onclick: () => onKey('back') }, '⌫'));
   return pad;
 }
-function signpad(signs, onKey) {
+export function signpad(signs, onKey) {
   return h('div.m-pad.signs', signs.map(s => h('button.mc-btn.m-key.sign', { onclick: () => onKey(s) }, s)));
 }
 
 // ---------- equation checking ----------
-const TOKEN = /(\d+|□|○|[+\-=<>])/g;
+export const TOKEN = /(\d+|□|○|[+\-=<>])/g;
 function sideValue(tokens) {
   let v = Number(tokens[0]);
   for (let i = 1; i < tokens.length; i += 2) v = tokens[i] === '+' ? v + Number(tokens[i + 1]) : v - Number(tokens[i + 1]);
   return v;
 }
-function isTrue(tokens) {
+export function isTrue(tokens) {
   const k = tokens.findIndex(t => t === '=' || t === '<' || t === '>');
   if (k < 1) return false;
   const l = sideValue(tokens.slice(0, k)), r = sideValue(tokens.slice(k + 1));
@@ -124,7 +124,7 @@ export function renderCalc(root, item, ctx) {
   } else {
     root.append(promptEl(item.prompt, ctx));
     if (scene) root.append(h('div.frame.m-frame', scene));
-    root.append(eqEl, midRow, h('div.m-pads', sgnPad, numPad));
+    root.append(...[eqEl, midRow, h('div.m-pads', sgnPad, numPad)].filter(Boolean));   // append(null) would show "null"
   }
   let busy = false;
   paint();
