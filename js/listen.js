@@ -111,7 +111,14 @@ export function packProgress(packs, heard = listenState().heard) {
 function* rounds(packs) {
   const day = dayNum();
   const rot = (a, k) => (a.length ? [...a.slice(k % a.length), ...a.slice(0, k % a.length)] : a);
-  const { fresh, review } = planStories(packs);
+  let { fresh, review } = planStories(packs);
+  // preview aid (local / LAN only, never the published site): ?pack=<id> plays that pack's stories first
+  const want = location.protocol !== 'https:' && new URLSearchParams(location.search).get('pack');
+  const forced = want && packs.find(p => p.id === want);
+  if (forced) {
+    fresh = forced.stories.map((story, si) => ({ pack: forced, story, si, key: keyOf(forced, story), days: listenState().heard[keyOf(forced, story)] || [] }));
+    review = [];
+  }
   const stories = [...fresh, ...review];
   if (!stories.length) return;
   // 跟读: the current pack's sentences first, then the others (rotated by day)
