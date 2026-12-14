@@ -1246,3 +1246,9 @@ img.ow-art { width: 170px; height: 170px; padding: 0; animation: bob 2.4s ease-i
 .home-side .daily-btn { margin-bottom: 0; }
 .home-side .mc-panel .row-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .home-side .mc-panel .row-btns .mc-btn { width: auto; padding-left: 6px; padding-right: 6px; }
+/* parent page: listening packs */
+.p-pack { display: grid; grid-template-columns: 9em 1fr auto; gap: 10px; align-items: baseline; padding: 4px 0; border-bottom: 1px dashed rgba(0,0,0,.12); }
+.p-pack-name { font-weight: bold; }
+.p-pack-en { font-family: var(--en, Andika), sans-serif; font-size: 14px; color: #555; }
+.p-pack.now .p-pack-name { color: #2e7d32; }
+.p-pack.later { opacity: .55; }

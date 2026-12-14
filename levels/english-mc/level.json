@@ -54,10 +54,14 @@
        ]
       },
       "alt": {
-       "bg": "cave",
+       "bg": "day",
        "items": [
         [
-         "art:torch",
+         "art:school",
+         1
+        ],
+        [
+         "art:tree",
          1
         ]
        ]
@@ -281,7 +285,7 @@
          2
         ],
         [
-         "art:tree",
+         "art:home",
          1
         ]
        ]
@@ -303,10 +307,10 @@
        ]
       },
       "alt": {
-       "bg": "night",
+       "bg": "day",
        "items": [
         [
-         "art:crescent",
+         "art:sun",
          1
         ],
         [
@@ -338,10 +342,14 @@
        ]
       },
       "alt": {
-       "bg": "day",
+       "bg": "cave",
        "items": [
         [
-         "art:fishing",
+         "art:torch",
+         1
+        ],
+        [
+         "art:kid",
          1
         ]
        ]
@@ -395,7 +403,8 @@
          1
         ]
        ]
-      }
+      },
+      "check": false
      },
      {
       "text": "I see one red block and two blue blocks.",
@@ -560,7 +569,7 @@
        "bg": "day",
        "items": [
         [
-         "art:grandma",
+         "art:mom",
          1
         ],
         [
@@ -610,7 +619,7 @@
        "bg": "day",
        "items": [
         [
-         "art:kid_hot",
+         "art:kid_hungry",
          1
         ],
         [
@@ -1301,10 +1310,14 @@
        ]
       },
       {
-       "bg": "cave",
+       "bg": "day",
        "items": [
         [
-         "art:torch",
+         "art:school",
+         1
+        ],
+        [
+         "art:tree",
          1
         ]
        ]
@@ -1716,7 +1729,7 @@
          2
         ],
         [
-         "art:tree",
+         "art:home",
          1
         ]
        ]
@@ -1757,10 +1770,10 @@
        ]
       },
       {
-       "bg": "night",
+       "bg": "day",
        "items": [
         [
-         "art:crescent",
+         "art:sun",
          1
         ],
         [
@@ -2320,10 +2333,14 @@
        ]
       },
       {
-       "bg": "day",
+       "bg": "cave",
        "items": [
         [
-         "art:fishing",
+         "art:torch",
+         1
+        ],
+        [
+         "art:kid",
          1
         ]
        ]

@@ -14,7 +14,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SW = ROOT / 'sw.js'
 PATTERNS = ['index.html', 'manifest.webmanifest', 'css/*.css', 'js/*.js', 'js/*.json', 'js/items/*.js',
-            'levels/index.json', 'levels/*/level.json', 'audio/manifest.json', 'audio/tones.json', 'audio/profiles/*.json',
+            'levels/index.json', 'levels/*/level.json', 'levels/listen/*.json', 'audio/manifest.json', 'audio/tones.json', 'audio/profiles/*.json',
             'fonts/*.woff2', 'vendor/*.js', 'vendor/three/*.js', 'vendor/hanzi/*.json', 'art/*.png', 'icons/*.png']
 
 

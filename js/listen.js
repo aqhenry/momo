@@ -2,10 +2,15 @@
 // A round = a story read aloud page by page (each word lights up as it is said), the same story again where after
 // each page he picks the matching picture (that is how we know he is listening), then 跟读 of two or three long
 // sentences built up from their end (js/items/listen.js renderShadow, microphone + lenient check).
-// Rounds go on (newest adventure's stories first, rotated by day, then review stories) until he stops.
+// Content comes in packs, in learning order: the `listen` block of English adventures (newest adventure first), then
+// the listening packs in levels/listen (index.json lists them; independent of the adventures). A pack is
+// { id, title, zh, stories: [{ id, title, review?, pages: [{ text, scene, alt, check? }] }], shadow: [...] }.
+// Schedule: the current pack is the first one with a story not yet heard on KNOW different days; its stories come
+// first each day, then review: every story heard before (and review stories), the longest unheard first. So a pack
+// takes about three days, then the next one starts and the old stories come back as review.
+// The picture check goes through the pages in a random order; `alt` is a near miss (one detail differs).
 // Time counts only while the screen is on and he is responding: an unanswered picture pauses the clock.
 // Ten minutes in a day is the check-in: streak, chest by check accuracy, material pack, streak blocks.
-// Content: the `listen` block of English adventures ({ stories: [{ id, title, pages: [{ text, scene, alt? }] }], shadow: [...] }).
 import { h, wait, shuffle } from './ui.js';
 import { store, save } from './store.js';
 import { speak, speakSlow, stopSpeaking, clipBuffer, preload, sfx } from './audio.js';
@@ -20,14 +25,19 @@ import { banner } from './fx.js';
 export const GOAL = 600;            // seconds a day
 const PROFILE = 'jqx-b';
 const IDLE = 25;                    // seconds without an answer before the clock pauses
+export const KNOW = 3;              // days a story is heard (listened to and checked) before it counts as known
 const STREAK_BLOCKS = [[3, 'listen-3', 'music_box_block'], [7, 'listen-7', 'echo_shell_block'], [14, 'listen-14', 'gramophone_block'], [30, 'listen-30', 'golden_horn_block']];
 
-export const listenState = () => ({ last: null, streak: 0, best: 0, total: 0, days: {}, checks: {}, done: {}, ...store.state.listen });
+export const listenState = () => ({ last: null, streak: 0, best: 0, total: 0, days: {}, checks: {}, done: {}, heard: {}, ...store.state.listen });
 export const listenedToday = () => listenState().days[dateKey()] || 0;
 export const listenDoneToday = () => !!listenState().done[dateKey()];
 
 function update(fn) { const d = listenState(); fn(d); store.state.listen = d; }
 const addTime = sec => update(d => { const k = dateKey(); d.days = { ...d.days, [k]: (d.days[k] || 0) + sec }; d.total += sec; });
+const markHeard = key => update(d => {
+  const k = dateKey(), list = d.heard[key] || [];
+  if (!list.includes(k)) d.heard = { ...d.heard, [key]: [...list, k].slice(-8) };
+});
 const addCheck = right => update(d => { const k = dateKey(), c = d.checks[k] || { n: 0, right: 0 }; d.checks = { ...d.checks, [k]: { n: c.n + 1, right: c.right + (right ? 1 : 0) } }; });
 
 // the last seven days as dots, today last
@@ -60,29 +70,59 @@ export function finishListen() {
   return out;
 }
 
-async function material(loadIndex, loadLevel) {
+// every pack in learning order: adventures' own material (newest first), then the listening packs
+export async function listenPacks(loadIndex, loadLevel) {
   const packs = [];
   for (const meta of await loadIndex()) {
     if (meta.subject !== '英语') continue;
     const lv = await loadLevel(meta.id).catch(() => null);
-    if (lv?.listen?.stories?.length) packs.push({ id: lv.id, ...lv.listen });
+    if (lv?.listen?.stories?.length) packs.push({ id: lv.id, title: meta.title, zh: meta.title, adventure: true, ...lv.listen });
   }
+  const list = await fetch('levels/listen/index.json').then(r => r.json()).catch(() => []);
+  const got = await Promise.all(list.map(m => fetch(m.path).then(r => r.json()).catch(() => null)));
+  for (const p of got) if (p?.stories?.length) packs.push(p);
   return packs;
 }
 
-// rounds: story (listen), story (pick the picture), 跟读; the newest adventure's stories first, rotated by day
+const keyOf = (pack, story) => `${pack.id}/${story.id}`;
+
+// today's order: the current pack's stories not yet known, then review (longest unheard first)
+export function planStories(packs, heard = listenState().heard) {
+  const all = packs.flatMap((pack, pi) => pack.stories.map((story, si) => ({ pack, story, pi, si, key: keyOf(pack, story), days: heard[keyOf(pack, story)] || [] })));
+  const cur = packs.findIndex(p => p.stories.some(s => !s.review && (heard[keyOf(p, s)] || []).length < KNOW));
+  const day = dayNum();
+  const fresh = all.filter(e => e.pi === cur && !e.story.review && e.days.length < KNOW)
+    .sort((a, b) => a.days.length - b.days.length || ((a.si + day) % 7) - ((b.si + day) % 7));
+  const review = all.filter(e => !fresh.includes(e) && (cur < 0 || e.days.length || (e.story.review && e.pi <= cur)))
+    .sort((a, b) => (a.days.at(-1) || '').localeCompare(b.days.at(-1) || '') || a.pi - b.pi || a.si - b.si);
+  return { cur, fresh, review };
+}
+
+// parent page: each pack's state
+export function packProgress(packs, heard = listenState().heard) {
+  const { cur } = planStories(packs, heard);
+  return packs.map((p, k) => {
+    const days = p.stories.filter(s => !s.review).map(s => Math.min(KNOW, (heard[keyOf(p, s)] || []).length));
+    return { pack: p, days, state: cur < 0 || k < cur ? (days.every(d => d >= KNOW) ? 'known' : 'part') : k === cur ? 'now' : days.some(Boolean) ? 'part' : 'later' };
+  });
+}
+
+// rounds: story (listen), story (pick the picture), 跟读
 function* rounds(packs) {
   const day = dayNum();
   const rot = (a, k) => (a.length ? [...a.slice(k % a.length), ...a.slice(0, k % a.length)] : a);
-  // new stories of the newest adventure first (rotated by day), then review stories and older adventures' stories
-  const fresh = packs[0].stories.filter(s => !s.review);
-  const stories = [...rot(fresh, day), ...packs[0].stories.filter(s => s.review), ...packs.slice(1).flatMap(p => p.stories)];
-  const shadows = rot(packs.flatMap(p => (p.shadow || []).map(s => ({ ...s, level: p.id }))), day * 3);
+  const { fresh, review } = planStories(packs);
+  const stories = [...fresh, ...review];
+  if (!stories.length) return;
+  // 跟读: the current pack's sentences first, then the others (rotated by day)
+  const now = fresh[0]?.pack;
+  const tag = p => (p.shadow || []).map(s => ({ ...s, level: p.id }));
+  const shadows = [...(now ? tag(now) : []), ...rot(packs.filter(p => p !== now).flatMap(tag), day * 3)];
   let sh = 0;
   for (let r = 0; ; r++) {
-    const story = stories[r % stories.length];
-    yield { kind: 'listen', story, first: r === 0 };
-    yield { kind: 'check', story, first: r === 0 };
+    const entry = stories[r % stories.length];
+    yield { kind: 'listen', entry, first: r === 0 };
+    yield { kind: 'check', entry, first: r === 0 };
     const n = r === 0 ? 3 : 2;
     if (shadows.length) {
       yield { kind: 'shadow', items: Array.from({ length: n }, () => shadows[sh++ % shadows.length]), first: r === 0 };
@@ -91,7 +131,7 @@ function* rounds(packs) {
 }
 
 export async function screenListen(app, { loadIndex, loadLevel, go, topBar, backBtn }) {
-  const packs = await material(loadIndex, loadLevel);
+  const packs = await listenPacks(loadIndex, loadLevel);
   const say = t => speak(t, { profile: PROFILE });
   const slow = t => speakSlow(t, { profile: PROFILE });
   const here = location.hash;
@@ -150,7 +190,8 @@ export async function screenListen(app, { loadIndex, loadLevel, go, topBar, back
   }
   const wordSpans = text => text.split(/\s+/).filter(Boolean).map(w => h('span.ls-word', w));
 
-  async function listenPass(story, first) {
+  async function listenPass(entry, first) {
+    const story = entry.story;
     panel.replaceChildren();
     const dots = story.pages.map(() => h('span.ls-dot'));
     const stage = h('div.ls-stage');
@@ -163,7 +204,7 @@ export async function screenListen(app, { loadIndex, loadLevel, go, topBar, back
       const text = h('div.ls-text', words);
       stage.replaceChildren(h('button.ls-page', { onclick: () => { sfx.tap(); say(page.text); } }, sceneEl(page.scene, 'ls-scene')), text);
       // the first picture is already there while the story is introduced
-      if (k === 0) await say([first ? (listenedToday() > 3 ? S.listenResume : S.listenIntro) : S.listenMore, S.listenStory, story.title]);
+      if (k === 0) await say([first ? (listenedToday() > 3 ? S.listenResume : S.listenIntro) : S.listenMore, entry.days.length || story.review ? null : S.listenNew, S.listenStory, story.title].filter(Boolean));
       await wait(250);
       if (!alive()) return;
       await readPage(text, words, page.text);
@@ -172,16 +213,19 @@ export async function screenListen(app, { loadIndex, loadLevel, go, topBar, back
     }
   }
 
-  async function checkPass(story, first) {
+  async function checkPass(entry, first) {
+    const story = entry.story;
+    // a random order, so knowing the story by heart does not help: he has to listen to each sentence
+    const pages = shuffle(story.pages.filter(p => p.check !== false));
     panel.replaceChildren();
-    const dots = story.pages.map(() => h('span.ls-dot'));
+    const dots = pages.map(() => h('span.ls-dot'));
     const stage = h('div.ls-stage');
     panel.append(h('div.ls-story', h('div.ls-head', h('div.ls-title', story.title), h('div.ls-dots', dots)), stage));
     if (first) await say(S.listenCheck);
-    for (let k = 0; k < story.pages.length && alive(); k++) {
-      const page = story.pages[k];
+    for (let k = 0; k < pages.length && alive(); k++) {
+      const page = pages[k];
       dots.forEach((d, j) => { d.className = `ls-dot${j < k ? ' done' : j === k ? ' now' : ''}`; });
-      // the other picture: a near miss written for this page, or another page of the story
+      // the other picture: the near miss written for this page (another page of the story only as a fallback)
       const others = story.pages.filter(p => p !== page && JSON.stringify(p.scene) !== JSON.stringify(page.scene));
       const alt = page.alt || others[Math.floor(Math.random() * others.length)]?.scene;
       await new Promise(resolve => {
@@ -215,6 +259,7 @@ export async function screenListen(app, { loadIndex, loadLevel, go, topBar, back
       });
       await goalPoint();
     }
+    if (alive()) markHeard(entry.key);
   }
 
   async function shadowPass(items, first) {
@@ -270,8 +315,8 @@ export async function screenListen(app, { loadIndex, loadLevel, go, topBar, back
 
   for (const step of rounds(packs)) {
     if (!alive()) break;
-    if (step.kind === 'listen') await listenPass(step.story, step.first);
-    else if (step.kind === 'check') await checkPass(step.story, step.first);
+    if (step.kind === 'listen') await listenPass(step.entry, step.first);
+    else if (step.kind === 'check') await checkPass(step.entry, step.first);
     else await shadowPass(step.items, step.first);
   }
   disarm();

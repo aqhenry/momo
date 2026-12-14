@@ -1,0 +1,388 @@
+{
+ "id": "farm",
+ "title": "On the Farm",
+ "zh": "农场的动物",
+ "source": "农场动物 · 小马睡觉",
+ "stories": [
+  {
+   "id": "farm2",
+   "title": "Animals on the Farm",
+   "pages": [
+    {
+     "text": "This is a farm. I see a farmer.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:farmer",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:king",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I see a cow and a pig.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cow",
+        1
+       ],
+       [
+        "art:pig",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cow",
+        1
+       ],
+       [
+        "art:sheep",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Two sheep are eating.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sheep",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sheep",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The chicken has three eggs.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:chicken",
+        1
+       ],
+       [
+        "art:egg",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:chicken",
+        1
+       ],
+       [
+        "art:egg",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Look! A duck is in the water.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:duck",
+        1
+       ],
+       [
+        "art:pond",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:frog",
+        1
+       ],
+       [
+        "art:pond",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The rooster says good morning!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:rooster",
+        1
+       ],
+       [
+        "art:sun",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "night",
+      "items": [
+       [
+        "art:rooster",
+        1
+       ],
+       [
+        "art:crescent",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sleepy",
+   "title": "The Little Horse",
+   "pages": [
+    {
+     "text": "The sun is going down.",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:sunset",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Four horses are in the garden.",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:horse",
+        4
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:horse",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The big horses are sleeping.",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:horse_sleep",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:horse",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The little horse is not sleepy.",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:horse",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:horse_sleep",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Now it is night. Good night, little horse!",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:crescent",
+        1
+       ],
+       [
+        "art:horse_sleep",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ],
+       [
+        "art:horse_sleep",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "All the horses are sleeping.",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:horse_sleep",
+        4
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "night",
+      "items": [
+       [
+        "art:horse",
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "I see a cow and a pig.",
+   "build": [
+    "a cow and a pig",
+    "I see a cow and a pig."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:cow",
+      1
+     ],
+     [
+      "art:pig",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "The chicken has three eggs.",
+   "build": [
+    "three eggs",
+    "has three eggs",
+    "The chicken has three eggs."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:chicken",
+      1
+     ],
+     [
+      "art:egg",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Four horses are in the garden.",
+   "build": [
+    "in the garden",
+    "are in the garden",
+    "Four horses are in the garden."
+   ],
+   "scene": {
+    "bg": "dusk",
+    "items": [
+     [
+      "art:horse",
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "text": "All the horses are sleeping.",
+   "build": [
+    "are sleeping",
+    "All the horses are sleeping."
+   ],
+   "scene": {
+    "bg": "night",
+    "items": [
+     [
+      "art:horse_sleep",
+      4
+     ]
+    ]
+   }
+  }
+ ]
+}

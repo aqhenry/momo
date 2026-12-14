@@ -8,7 +8,7 @@ import subprocess
 import re
 import tempfile
 
-from tts_build import ROOT, AUDIO, code_lines, level_lines
+from tts_build import ROOT, AUDIO, code_lines, level_lines, listen_lines
 from tts_check import check, too_long
 from tts_samples import api_key
 
@@ -36,6 +36,14 @@ def build(name):
             for stage in data['stages']:
                 if subject.get(level) != '英语' and not stage['id'].startswith('en'):
                     others |= {t for t in level_lines({'stages': [stage]}) if t}
+    # `listen`: the daily listening packs (levels/listen), all English
+    index = ROOT / 'levels' / 'listen' / 'index.json'
+    if config.get('listen') and index.exists():
+        for meta in json.loads(index.read_text()):
+            got = listen_lines(json.loads((ROOT / meta['path']).read_text()))
+            lines += got
+            if english:
+                en_lines |= {t for t in got if t and not CJK.search(t) and not PINYIN.search(t) and re.search('[A-Za-z]', t)}
     en_lines -= {t for t in others if BARE.match(t)}
     lines = list(dict.fromkeys(t for t in lines if t and t.strip()))
     voice_of = lambda t: english if t in en_lines else config

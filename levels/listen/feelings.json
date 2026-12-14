@@ -1,0 +1,424 @@
+{
+ "id": "feelings",
+ "title": "How Are You?",
+ "zh": "你好吗",
+ "source": "1A Unit 2 · How are you? I'm ...",
+ "stories": [
+  {
+   "id": "how",
+   "title": "How Are You?",
+   "pages": [
+    {
+     "text": "How are you? I'm cold.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid_cold",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid_hot",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Here you are. Put on your shirt.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid_cold",
+        1
+       ],
+       [
+        "art:shirt",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid_cold",
+        1
+       ],
+       [
+        "art:towel",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "How are you? I'm hot.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid_hot",
+        1
+       ],
+       [
+        "art:sun",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid_cold",
+        1
+       ],
+       [
+        "art:sun",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I'm thirsty, Mum.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid_thirsty",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid_hungry",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I'm hungry. Here is a peach.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid_hungry",
+        1
+       ],
+       [
+        "art:peach",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid_hungry",
+        1
+       ],
+       [
+        "art:pear",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Now I'm fine. Thank you!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid_cold",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "hotcold",
+   "title": "Hot and Cold",
+   "pages": [
+    {
+     "text": "The sun is up. It is hot.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ],
+       [
+        "art:kid_hot",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ],
+       [
+        "art:kid_cold",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The dog is thirsty. Here is some water.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dog",
+        1
+       ],
+       [
+        "art:water_splash",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cat",
+        1
+       ],
+       [
+        "art:water_splash",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I have a big umbrella.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:umbrella",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:balloon",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Now it is night. It is cold.",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:crescent",
+        1
+       ],
+       [
+        "art:kid_cold",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ],
+       [
+        "art:kid_cold",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Grandma, I'm cold!",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:grandma",
+        1
+       ],
+       [
+        "art:kid_cold",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "night",
+      "items": [
+       [
+        "art:grandpa",
+        1
+       ],
+       [
+        "art:kid_cold",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Here you are. A hot bun!",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:bun",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "night",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:cookie",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "How are you? I'm cold.",
+   "build": [
+    "I'm cold.",
+    "How are you? I'm cold."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:kid_cold",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "I'm hungry. Here is a peach.",
+   "build": [
+    "a peach",
+    "Here is a peach.",
+    "I'm hungry. Here is a peach."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:kid_hungry",
+      1
+     ],
+     [
+      "art:peach",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "The dog is thirsty. Here is some water.",
+   "build": [
+    "some water",
+    "Here is some water.",
+    "The dog is thirsty. Here is some water."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:dog",
+      1
+     ],
+     [
+      "art:water_splash",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Now it is night. It is cold.",
+   "build": [
+    "It is cold.",
+    "Now it is night. It is cold."
+   ],
+   "scene": {
+    "bg": "night",
+    "items": [
+     [
+      "art:crescent",
+      1
+     ],
+     [
+      "art:kid_cold",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

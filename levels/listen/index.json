@@ -1,0 +1,68 @@
+[
+ {
+  "id": "giant",
+  "title": "The Giant",
+  "zh": "巨人的故事",
+  "path": "levels/listen/giant.json"
+ },
+ {
+  "id": "family",
+  "title": "My Family",
+  "zh": "我的家",
+  "path": "levels/listen/family.json"
+ },
+ {
+  "id": "feelings",
+  "title": "How Are You?",
+  "zh": "你好吗",
+  "path": "levels/listen/feelings.json"
+ },
+ {
+  "id": "school",
+  "title": "What Do You See?",
+  "zh": "我看到了什么",
+  "path": "levels/listen/school.json"
+ },
+ {
+  "id": "pets",
+  "title": "My Pets",
+  "zh": "我的宠物",
+  "path": "levels/listen/pets.json"
+ },
+ {
+  "id": "garden",
+  "title": "In the Garden",
+  "zh": "花园和王宫",
+  "path": "levels/listen/garden.json"
+ },
+ {
+  "id": "farm",
+  "title": "On the Farm",
+  "zh": "农场的动物",
+  "path": "levels/listen/farm.json"
+ },
+ {
+  "id": "food",
+  "title": "I'm Hungry",
+  "zh": "好饿呀",
+  "path": "levels/listen/food.json"
+ },
+ {
+  "id": "blocks",
+  "title": "Build and Dig",
+  "zh": "盖房子和挖矿",
+  "path": "levels/listen/blocks.json"
+ },
+ {
+  "id": "numbers",
+  "title": "Count with Me",
+  "zh": "数一数",
+  "path": "levels/listen/numbers.json"
+ },
+ {
+  "id": "monkey",
+  "title": "The Little Monkey",
+  "zh": "太阳月亮和小猴子",
+  "path": "levels/listen/monkey.json"
+ }
+]

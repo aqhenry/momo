@@ -1081,6 +1081,19 @@ def horse_sleep():
     p.line([(27, 0), (29, 0), (27, 2), (29, 2)], '#3f6fd0')
     return p.finish()
 
+@pic
+def pond():
+    # a small pond with grass round it and ripples, for "in the water"
+    p = Pic()
+    p.layer(lambda d, c: d.ellipse((1, 9, 30, 29), fill=c), '#4a8a3a')
+    p.layer(lambda d, c: d.ellipse((3, 11, 28, 27), fill=c), '#3a8ad8')
+    p.layer(lambda d, c: d.ellipse((6, 13, 25, 24), fill=c), '#5aa6ec')
+    for x, y, w in ((9, 16, 5), (17, 20, 6), (12, 22, 3)):
+        p.rect((x, y, x + w, y), '#bfe2ff', bevel=False)
+    p.px([(4, 9), (7, 7), (26, 8), (28, 10), (2, 13)], '#6aba4a')
+    return p.finish()
+
+
 def main():
     names = sys.argv[1:] or [n for n in DRAW if not (ART / f'{n}.png').exists()]
     for n in names:

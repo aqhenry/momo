@@ -1,0 +1,386 @@
+{
+ "id": "pets",
+ "title": "My Pets",
+ "zh": "我的宠物",
+ "source": "1A Unit 5 · pets, Go fishing",
+ "stories": [
+  {
+   "id": "pets",
+   "title": "My Pets",
+   "pages": [
+    {
+     "text": "I have a dog. He is lovely.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dog",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cat",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I have a cat. She is lovely too.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cat",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:rabbit",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Look! I have two fish.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:fish",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:fish",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "This is my hamster. It is little.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:hamster",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:rabbit",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "My tortoise is very slow.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:turtle",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:snake",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I love my pets!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dog",
+        1
+       ],
+       [
+        "art:cat",
+        1
+       ],
+       [
+        "art:hamster",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dog",
+        1
+       ],
+       [
+        "art:cat",
+        1
+       ],
+       [
+        "art:rabbit",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "fishing",
+   "title": "Go Fishing",
+   "pages": [
+    {
+     "text": "Dad and I go fishing.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:fishing",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:fishing",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Look! I see a fish!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:fish",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:frog",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I see one, two, three fish!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:fish",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:fish",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The cat is hungry. Here is a fish.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cat",
+        1
+       ],
+       [
+        "art:fish",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dog",
+        1
+       ],
+       [
+        "art:fish",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Be careful! A snake!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:snake",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:frog",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Let's go home, Dad.",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:tree",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "I have a dog. He is lovely.",
+   "build": [
+    "He is lovely.",
+    "I have a dog. He is lovely."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:dog",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Look! I have two fish.",
+   "build": [
+    "two fish",
+    "Look! I have two fish."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:fish",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Dad and I go fishing.",
+   "build": [
+    "go fishing",
+    "Dad and I go fishing."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:dad",
+      1
+     ],
+     [
+      "art:fishing",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "The cat is hungry. Here is a fish.",
+   "build": [
+    "Here is a fish.",
+    "The cat is hungry. Here is a fish."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:cat",
+      1
+     ],
+     [
+      "art:fish",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

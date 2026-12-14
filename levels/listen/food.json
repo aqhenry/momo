@@ -1,0 +1,415 @@
+{
+ "id": "food",
+ "title": "I'm Hungry",
+ "zh": "好饿呀",
+ "source": "食物 · I'm hungry, Here you are",
+ "stories": [
+  {
+   "id": "hungry",
+   "title": "Mum, I'm Hungry!",
+   "pages": [
+    {
+     "text": "Mum, I'm hungry!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:kid_hungry",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:kid_cold",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Here you are. An apple and a banana.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:apple",
+        1
+       ],
+       [
+        "art:banana",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:apple",
+        1
+       ],
+       [
+        "art:pear",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I like apples.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:apple",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:banana",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Dad has some grapes.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:grapes",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:peach",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Grandma makes a big cake.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:grandma",
+        1
+       ],
+       [
+        "art:cake",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:grandma",
+        1
+       ],
+       [
+        "art:bread",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Yum! Now I'm not hungry.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid_hungry",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "zlunch",
+   "title": "The Zombie's Lunch",
+   "pages": [
+    {
+     "text": "The zombie is hungry.",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:zombie",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:spider",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Do you want a carrot?",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:zombie",
+        1
+       ],
+       [
+        "art:carrot",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:zombie",
+        1
+       ],
+       [
+        "art:tomato",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "No! Do you want a tomato?",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:zombie",
+        1
+       ],
+       [
+        "art:tomato",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:zombie",
+        1
+       ],
+       [
+        "art:carrot",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "No! Do you want a cookie?",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:zombie",
+        1
+       ],
+       [
+        "art:cookie",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:zombie",
+        1
+       ],
+       [
+        "art:cake",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Yes! I like cookies!",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:zombie",
+        1
+       ],
+       [
+        "art:cookie",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:zombie",
+        1
+       ],
+       [
+        "art:carrot",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The zombie eats five cookies.",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:cookie",
+        5
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:cookie",
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "Here you are. An apple and a banana.",
+   "build": [
+    "an apple and a banana",
+    "Here you are. An apple and a banana."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:apple",
+      1
+     ],
+     [
+      "art:banana",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Grandma makes a big cake.",
+   "build": [
+    "a big cake",
+    "Grandma makes a big cake."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:grandma",
+      1
+     ],
+     [
+      "art:cake",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "The zombie eats five cookies.",
+   "build": [
+    "five cookies",
+    "The zombie eats five cookies."
+   ],
+   "scene": {
+    "bg": "dusk",
+    "items": [
+     [
+      "art:cookie",
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "text": "No! Do you want a cookie?",
+   "build": [
+    "a cookie",
+    "Do you want a cookie?",
+    "No! Do you want a cookie?"
+   ],
+   "scene": {
+    "bg": "dusk",
+    "items": [
+     [
+      "art:zombie",
+      1
+     ],
+     [
+      "art:cookie",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

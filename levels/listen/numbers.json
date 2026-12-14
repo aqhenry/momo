@@ -1,0 +1,395 @@
+{
+ "id": "numbers",
+ "title": "Count with Me",
+ "zh": "数一数",
+ "source": "数字 1–10",
+ "stories": [
+  {
+   "id": "balloons",
+   "title": "Five Balloons",
+   "pages": [
+    {
+     "text": "Look! I see five balloons.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:balloon",
+        5
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:balloon",
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "text": "One balloon is for Mum.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:balloon",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:balloon",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "One balloon is for Grandpa.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:grandpa",
+        1
+       ],
+       [
+        "art:balloon",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:grandma",
+        1
+       ],
+       [
+        "art:balloon",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The dog has a balloon too.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dog",
+        1
+       ],
+       [
+        "art:balloon",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cat",
+        1
+       ],
+       [
+        "art:balloon",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Now I have two balloons.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:balloon",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:balloon",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Happy birthday! Here is a cake.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cake",
+        1
+       ],
+       [
+        "art:balloon",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bread",
+        1
+       ],
+       [
+        "art:balloon",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "title": "Count with Me",
+   "pages": [
+    {
+     "text": "Count with me! I see six ducks.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:duck",
+        6
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:duck",
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I see seven birds.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bird",
+        7
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bird",
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I see eight fish.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:fish",
+        8
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:frog",
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I see nine bees.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bee",
+        9
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bird",
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I see ten apples.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:apple",
+        10
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pear",
+        10
+       ]
+      ]
+     }
+    },
+    {
+     "text": "One, two, three. One pig for me!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pig",
+        1
+       ],
+       [
+        "art:kid",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cow",
+        1
+       ],
+       [
+        "art:kid",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "Look! I see five balloons.",
+   "build": [
+    "five balloons",
+    "Look! I see five balloons."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:balloon",
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "text": "One balloon is for Grandpa.",
+   "build": [
+    "for Grandpa",
+    "One balloon is for Grandpa."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:grandpa",
+      1
+     ],
+     [
+      "art:balloon",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Happy birthday! Here is a cake.",
+   "build": [
+    "Here is a cake.",
+    "Happy birthday! Here is a cake."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:cake",
+      1
+     ],
+     [
+      "art:balloon",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Count with me! I see six ducks.",
+   "build": [
+    "six ducks",
+    "I see six ducks.",
+    "Count with me! I see six ducks."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:duck",
+      6
+     ]
+    ]
+   }
+  }
+ ]
+}

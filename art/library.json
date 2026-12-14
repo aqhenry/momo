@@ -546,5 +546,9 @@
   "horse_sleep": {
     "zh": "睡着的马",
     "prompt": "睡着的马 (drawn in tools/art_draw.py)"
+  },
+  "pond": {
+    "zh": "池塘",
+    "prompt": "池塘 (drawn in tools/art_draw.py)"
   }
 }

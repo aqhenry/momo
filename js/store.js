@@ -22,7 +22,7 @@ const fresh = () => ({
   daily: { last: null, streak: 0, best: 0, days: {} },
   exploreTime: 0.1,   // explore mode's day/night clock, 0..1 (0 = sunrise), js/explore3d.js   // daily dungeon check-ins (days: date -> stars)
   runs: {},       // "levelId/stageId" -> a growth-mode stage in progress, saved after every answer (js/main.js)
-  listen: { last: null, streak: 0, best: 0, total: 0, days: {}, checks: {}, done: {} },   // 每日磨耳朵 (js/listen.js): seconds per day, picture checks, check-ins
+  listen: { last: null, streak: 0, best: 0, total: 0, days: {}, checks: {}, done: {}, heard: {} },   // 每日磨耳朵 (js/listen.js): seconds per day, picture checks, check-ins, days each story was heard
 });
 
 let state = load();

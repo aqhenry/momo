@@ -1,0 +1,402 @@
+{
+ "id": "giant",
+ "title": "The Giant",
+ "zh": "巨人的故事",
+ "source": "第十二大关 饥饿的巨人 · 3A 口语",
+ "level": "english-giant",
+ "stories": [
+  {
+   "id": "grow",
+   "title": "I Am Growing Up",
+   "pages": [
+    {
+     "text": "Look! This is a baby.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:baby",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I started crawling when I was one.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:crawl",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:walk",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I started walking when I was two.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:walk",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:crawl",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I started riding a tricycle when I was three.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:tricycle",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:walk",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I started going to school when I was six.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:school",
+        1
+       ],
+       [
+        "art:schoolbag",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:home",
+        1
+       ],
+       [
+        "art:schoolbag",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Now I am big. I am a giant!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:giant",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:baby",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "picnic",
+   "title": "The Giant's Picnic",
+   "pages": [
+    {
+     "text": "The giant is very hungry.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:giant",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:king",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Look! He sees a big tree.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:giant",
+        1
+       ],
+       [
+        "art:tree",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:giant",
+        1
+       ],
+       [
+        "art:flower",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I see one, two, three apples!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:apple",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:apple",
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The people have bread and honey.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:people",
+        1
+       ],
+       [
+        "art:bread",
+        1
+       ],
+       [
+        "art:honey",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:people",
+        1
+       ],
+       [
+        "art:bread",
+        1
+       ],
+       [
+        "art:butter",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Here you are, giant. Have some bread.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:giant",
+        1
+       ],
+       [
+        "art:bread",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:giant",
+        1
+       ],
+       [
+        "art:egg",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Thank you! I like bread and honey!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bread",
+        1
+       ],
+       [
+        "art:honey",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bread",
+        1
+       ],
+       [
+        "art:butter",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "The giant is very hungry.",
+   "build": [
+    "very hungry",
+    "The giant is very hungry."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:giant",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "I started riding a tricycle when I was three.",
+   "build": [
+    "when I was three",
+    "riding a tricycle when I was three",
+    "I started riding a tricycle when I was three."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:tricycle",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "The people have bread and honey.",
+   "build": [
+    "bread and honey",
+    "have bread and honey",
+    "The people have bread and honey."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:people",
+      1
+     ],
+     [
+      "art:bread",
+      1
+     ],
+     [
+      "art:honey",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "I started going to school when I was six.",
+   "build": [
+    "when I was six",
+    "going to school when I was six",
+    "I started going to school when I was six."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:school",
+      1
+     ],
+     [
+      "art:schoolbag",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,371 @@
+{
+ "id": "school",
+ "title": "What Do You See?",
+ "zh": "我看到了什么",
+ "source": "1A Unit 3 · Look! What do you see?",
+ "stories": [
+  {
+   "id": "case",
+   "title": "My Schoolbag",
+   "pages": [
+    {
+     "text": "Look! This is my schoolbag.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:schoolbag",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pencil_case",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "What do you see? I see one pencil case.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pencil_case",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pencil_case",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I see two erasers.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:eraser",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:eraser",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I see three pencils.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pencil",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pencil",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I see four rulers. Wow!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:ruler",
+        4
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:ruler",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Put them in my schoolbag.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:schoolbag",
+        1
+       ],
+       [
+        "art:pencil_case",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pencil_case",
+        1
+       ],
+       [
+        "art:eraser",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "title": "At School",
+   "pages": [
+    {
+     "text": "This is my school.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:school",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:home",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I have two picture books.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:picture_book",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:picture_book",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Look! I see a big map.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:map",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:painting",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I draw a red apple.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:crayon",
+        1
+       ],
+       [
+        "art:apple",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:crayon",
+        1
+       ],
+       [
+        "art:pear",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Scissors! Be careful!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:scissors",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:ruler",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Let's go home.",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:school",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "What do you see? I see one pencil case.",
+   "build": [
+    "one pencil case",
+    "I see one pencil case.",
+    "What do you see? I see one pencil case."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:pencil_case",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "I see three pencils.",
+   "build": [
+    "three pencils",
+    "I see three pencils."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:pencil",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Put them in my schoolbag.",
+   "build": [
+    "in my schoolbag",
+    "Put them in my schoolbag."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:schoolbag",
+      1
+     ],
+     [
+      "art:pencil_case",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "I draw a red apple.",
+   "build": [
+    "a red apple",
+    "I draw a red apple."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:crayon",
+      1
+     ],
+     [
+      "art:apple",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

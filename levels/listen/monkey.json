@@ -1,0 +1,411 @@
+{
+ "id": "monkey",
+ "title": "The Little Monkey",
+ "zh": "太阳月亮和小猴子",
+ "source": "白天黑夜 · 开心害怕生气",
+ "stories": [
+  {
+   "id": "sun",
+   "title": "Sun and Moon",
+   "pages": [
+    {
+     "text": "Good morning, sun!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "night",
+      "items": [
+       [
+        "art:crescent",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The sun is hot. I'm hot.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ],
+       [
+        "art:kid_hot",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ],
+       [
+        "art:kid_cold",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I see a frog in the water.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:frog",
+        1
+       ],
+       [
+        "art:pond",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:duck",
+        1
+       ],
+       [
+        "art:pond",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The sun is going down.",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:sunset",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Good night, sun! Hello, moon!",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:crescent",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The cat is sleeping. Good night, cat.",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:cat",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "night",
+      "items": [
+       [
+        "art:dog",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "monkey",
+   "title": "The Little Monkey",
+   "pages": [
+    {
+     "text": "This is a little monkey. He is happy.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:monkey_happy",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:monkey_angry",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The monkey has a banana.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:monkey_happy",
+        1
+       ],
+       [
+        "art:banana",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:monkey_happy",
+        1
+       ],
+       [
+        "art:apple",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Oh no! A tiger! The monkey is scared.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:tiger",
+        1
+       ],
+       [
+        "art:monkey_scared",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:tiger",
+        1
+       ],
+       [
+        "art:monkey_happy",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Run, monkey, run! Go up the tree!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:monkey_scared",
+        1
+       ],
+       [
+        "art:tree",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:monkey_scared",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Now the monkey is angry. Go away, tiger!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:monkey_angry",
+        1
+       ],
+       [
+        "art:tiger",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:monkey_happy",
+        1
+       ],
+       [
+        "art:tiger",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The tiger goes away. The monkey is happy.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:monkey_happy",
+        1
+       ],
+       [
+        "art:tree",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:monkey_scared",
+        1
+       ],
+       [
+        "art:tree",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "The sun is hot. I'm hot.",
+   "build": [
+    "I'm hot.",
+    "The sun is hot. I'm hot."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:sun",
+      1
+     ],
+     [
+      "art:kid_hot",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "I see a frog in the water.",
+   "build": [
+    "in the water",
+    "a frog in the water",
+    "I see a frog in the water."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:frog",
+      1
+     ],
+     [
+      "art:pond",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "The monkey has a banana.",
+   "build": [
+    "a banana",
+    "The monkey has a banana."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:monkey_happy",
+      1
+     ],
+     [
+      "art:banana",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Oh no! A tiger! The monkey is scared.",
+   "build": [
+    "The monkey is scared.",
+    "Oh no! A tiger! The monkey is scared."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:tiger",
+      1
+     ],
+     [
+      "art:monkey_scared",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

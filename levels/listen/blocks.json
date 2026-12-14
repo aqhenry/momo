@@ -1,0 +1,412 @@
+{
+ "id": "blocks",
+ "title": "Build and Dig",
+ "zh": "盖房子和挖矿",
+ "source": "方块世界 · 数数和颜色",
+ "stories": [
+  {
+   "id": "house",
+   "title": "Build a House",
+   "pages": [
+    {
+     "text": "I have a pickaxe and a block.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:pickaxe",
+        1
+       ],
+       [
+        "block:planks",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:pickaxe",
+        1
+       ],
+       [
+        "art:torch",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "One block, two blocks, three blocks.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "block:toy_red",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "block:toy_red",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Red block, blue block, red block.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "block:toy_red",
+        1
+       ],
+       [
+        "block:toy_blue",
+        1
+       ],
+       [
+        "block:toy_red",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "block:toy_blue",
+        1
+       ],
+       [
+        "block:toy_red",
+        1
+       ],
+       [
+        "block:toy_blue",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Look! This is my little house.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:home",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:school",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Put a torch in the house.",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:torch",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:diamond",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Now it is night. I'm in my house.",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:crescent",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cave",
+   "title": "In the Cave",
+   "pages": [
+    {
+     "text": "I go into the cave.",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:torch",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:tree",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I see a bat. Hello, bat!",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:mob_bat",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:spider",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Oh no! I see two spiders!",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:spider",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:spider",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Wow! Three diamonds!",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:diamond",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:diamond",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Dig, dig, dig! I have the diamonds.",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "sprite:pickaxe",
+        1
+       ],
+       [
+        "art:diamond",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "cave",
+      "items": [
+       [
+        "sprite:pickaxe",
+        1
+       ],
+       [
+        "block:coal_ore",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Good night, cave. I go home.",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:torch",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "One block, two blocks, three blocks.",
+   "build": [
+    "three blocks",
+    "two blocks, three blocks",
+    "One block, two blocks, three blocks."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "block:toy_red",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Put a torch in the house.",
+   "build": [
+    "in the house",
+    "Put a torch in the house."
+   ],
+   "scene": {
+    "bg": "dusk",
+    "items": [
+     [
+      "art:torch",
+      1
+     ],
+     [
+      "art:home",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "I see a bat. Hello, bat!",
+   "build": [
+    "Hello, bat!",
+    "I see a bat. Hello, bat!"
+   ],
+   "scene": {
+    "bg": "cave",
+    "items": [
+     [
+      "art:mob_bat",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Dig, dig, dig! I have the diamonds.",
+   "build": [
+    "the diamonds",
+    "I have the diamonds.",
+    "Dig, dig, dig! I have the diamonds."
+   ],
+   "scene": {
+    "bg": "cave",
+    "items": [
+     [
+      "sprite:pickaxe",
+      1
+     ],
+     [
+      "art:diamond",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

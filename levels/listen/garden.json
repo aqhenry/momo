@@ -1,0 +1,425 @@
+{
+ "id": "garden",
+ "title": "In the Garden",
+ "zh": "花园和王宫",
+ "source": "1A Unit 5 · garden, king and queen",
+ "stories": [
+  {
+   "id": "garden",
+   "title": "In the Garden",
+   "pages": [
+    {
+     "text": "This is my garden.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:garden",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:home",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Look! I see a bird in the nest.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bird",
+        1
+       ],
+       [
+        "art:nest",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:duck",
+        1
+       ],
+       [
+        "art:nest",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I see a bee on the flower.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bee",
+        1
+       ],
+       [
+        "art:flower",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bird",
+        1
+       ],
+       [
+        "art:flower",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "A rabbit is eating a carrot.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:rabbit",
+        1
+       ],
+       [
+        "art:carrot",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:rabbit",
+        1
+       ],
+       [
+        "art:cabbage",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Oh no! A snake! Be careful!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:snake",
+        1
+       ],
+       [
+        "art:garden",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:frog",
+        1
+       ],
+       [
+        "art:garden",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Go away, snake! Go away!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:snake",
+        1
+       ],
+       [
+        "art:kid",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:tiger",
+        1
+       ],
+       [
+        "art:kid",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "king",
+   "title": "The King and the Queen",
+   "pages": [
+    {
+     "text": "This is the king.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:king",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:queen",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "This is the queen. She is lovely.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:queen",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:king",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The king has a big tiger.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:king",
+        1
+       ],
+       [
+        "art:tiger",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:king",
+        1
+       ],
+       [
+        "art:cat",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The queen has a little bird.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:queen",
+        1
+       ],
+       [
+        "art:bird",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:queen",
+        1
+       ],
+       [
+        "art:fish",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Look! A baby! Hello, baby!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:baby",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The king, the queen and the baby.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:king",
+        1
+       ],
+       [
+        "art:queen",
+        1
+       ],
+       [
+        "art:baby",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:king",
+        1
+       ],
+       [
+        "art:queen",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "Look! I see a bird in the nest.",
+   "build": [
+    "in the nest",
+    "a bird in the nest",
+    "Look! I see a bird in the nest."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:bird",
+      1
+     ],
+     [
+      "art:nest",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "A rabbit is eating a carrot.",
+   "build": [
+    "a carrot",
+    "eating a carrot",
+    "A rabbit is eating a carrot."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:rabbit",
+      1
+     ],
+     [
+      "art:carrot",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "The king has a big tiger.",
+   "build": [
+    "a big tiger",
+    "The king has a big tiger."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:king",
+      1
+     ],
+     [
+      "art:tiger",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "I see a bee on the flower.",
+   "build": [
+    "on the flower",
+    "a bee on the flower",
+    "I see a bee on the flower."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:bee",
+      1
+     ],
+     [
+      "art:flower",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

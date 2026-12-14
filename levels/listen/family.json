@@ -1,0 +1,452 @@
+{
+ "id": "family",
+ "title": "My Family",
+ "zh": "我的家",
+ "source": "1A Unit 1 · This is my ...",
+ "stories": [
+  {
+   "id": "family",
+   "title": "This Is My Family",
+   "pages": [
+    {
+     "text": "This is my mum. She is lovely.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:mom",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:grandma",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "This is my dad.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dad",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:grandpa",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "This is my grandpa and my grandma.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:grandpa",
+        1
+       ],
+       [
+        "art:grandma",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:grandma",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "And this is me!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "We have a cat and a dog.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cat",
+        1
+       ],
+       [
+        "art:dog",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cat",
+        1
+       ],
+       [
+        "art:rabbit",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I love my family.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:kid",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:kid",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "day",
+   "title": "Good Morning, Mum!",
+   "pages": [
+    {
+     "text": "Good morning, Mum! Good morning, Dad!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:sun",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "night",
+      "items": [
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:crescent",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "I'm hungry. I eat an egg and some bread.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:egg",
+        1
+       ],
+       [
+        "art:bread",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:egg",
+        1
+       ],
+       [
+        "art:apple",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Grandpa has a big umbrella.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:grandpa",
+        1
+       ],
+       [
+        "art:umbrella",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:grandma",
+        1
+       ],
+       [
+        "art:umbrella",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Let's go to school!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:school",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Goodbye, Grandpa! Goodbye, Grandma!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:grandpa",
+        1
+       ],
+       [
+        "art:grandma",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:dad",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Good night, Mum. Good night, Dad.",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:crescent",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:sun",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "This is my grandpa and my grandma.",
+   "build": [
+    "my grandma",
+    "my grandpa and my grandma",
+    "This is my grandpa and my grandma."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:grandpa",
+      1
+     ],
+     [
+      "art:grandma",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Good morning, Mum! Good morning, Dad!",
+   "build": [
+    "Good morning, Dad!",
+    "Good morning, Mum! Good morning, Dad!"
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:mom",
+      1
+     ],
+     [
+      "art:dad",
+      1
+     ],
+     [
+      "art:sun",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "I'm hungry. I eat an egg and some bread.",
+   "build": [
+    "some bread",
+    "I eat an egg and some bread.",
+    "I'm hungry. I eat an egg and some bread."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:egg",
+      1
+     ],
+     [
+      "art:bread",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "We have a cat and a dog.",
+   "build": [
+    "a cat and a dog",
+    "We have a cat and a dog."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:cat",
+      1
+     ],
+     [
+      "art:dog",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}
