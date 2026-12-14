@@ -1,0 +1,3401 @@
+{
+ "id": "english-mc",
+ "title": "方块之夜",
+ "blockSet": "night",
+ "audioProfile": "jqx-b",
+ "rewardPolicy": "growth",
+ "boss": {
+  "block": "trophy_night",
+  "art": "boss_zombie_king"
+ },
+ "note": "英语磨耳朵：老师反馈长句子跟读有困难。两个原创方块世界小故事（Night on the Farm、My Pickaxe）加复习句，用的都是 1A 学过的词和句型，加上几个有图的新词；听长句选图（图只差细节，要听完整句）、找僵尸读错的词、拼长句、从句尾一段段加长的跟读（录音）、指读。英文由英语母语的声音朗读。故事也进入首页的“每日磨耳朵”。",
+ "intro": "墨然，天黑了，方块农场来了僵尸！听懂英语长句子，帮小马们安全度过这一夜。闯过全部关卡，就能挑战僵尸王！",
+ "speech": {
+  "pause": "休息一下吗？点绿色箭头继续玩，点地图回去。",
+  "combo": "你又连对了三题，经验加倍！"
+ },
+ "achievements": [
+  {
+   "id": "mc-all",
+   "block": "horseshoe_block",
+   "title": "方块之夜：完成全部关卡",
+   "stages": [
+    "words",
+    "farm",
+    "detail",
+    "zombie",
+    "mine",
+    "build",
+    "shadow",
+    "read",
+    "review"
+   ]
+  }
+ ],
+ "listen": {
+  "stories": [
+   {
+    "id": "farm",
+    "title": "Night on the Farm",
+    "pages": [
+     {
+      "text": "This is my farm.",
+      "scene": {
+       "bg": "day",
+       "items": [
+        [
+         "art:home",
+         1
+        ],
+        [
+         "art:tree",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "cave",
+       "items": [
+        [
+         "art:torch",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "I see two horses and three pigs.",
+      "scene": {
+       "bg": "day",
+       "items": [
+        [
+         "art:horse",
+         2
+        ],
+        [
+         "art:pig",
+         3
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:horse",
+         3
+        ],
+        [
+         "art:pig",
+         2
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Look! The sun is going down.",
+      "scene": {
+       "bg": "dusk",
+       "items": [
+        [
+         "art:sunset",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:sun",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "The horses are sleepy.",
+      "scene": {
+       "bg": "dusk",
+       "items": [
+        [
+         "art:horse",
+         2
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "dusk",
+       "items": [
+        [
+         "art:pig",
+         2
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Good night, horses! Good night, pigs!",
+      "scene": {
+       "bg": "night",
+       "items": [
+        [
+         "art:horse",
+         1
+        ],
+        [
+         "art:pig",
+         1
+        ],
+        [
+         "art:crescent",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:horse",
+         1
+        ],
+        [
+         "art:pig",
+         1
+        ],
+        [
+         "art:sun",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Oh no! A zombie is in the garden!",
+      "scene": {
+       "bg": "night",
+       "items": [
+        [
+         "art:zombie",
+         1
+        ],
+        [
+         "art:garden",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "night",
+       "items": [
+        [
+         "art:spider",
+         1
+        ],
+        [
+         "art:garden",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Be careful! Put a torch on the wall.",
+      "scene": {
+       "bg": "night",
+       "items": [
+        [
+         "art:torch",
+         1
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "night",
+       "items": [
+        [
+         "art:bread",
+         1
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Go away, zombie! Go away!",
+      "scene": {
+       "bg": "night",
+       "items": [
+        [
+         "art:zombie",
+         1
+        ],
+        [
+         "art:torch",
+         2
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "night",
+       "items": [
+        [
+         "art:pig",
+         1
+        ],
+        [
+         "art:torch",
+         2
+        ]
+       ]
+      }
+     },
+     {
+      "text": "The horses are sleeping in the little house.",
+      "scene": {
+       "bg": "night",
+       "items": [
+        [
+         "art:horse_sleep",
+         2
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "night",
+       "items": [
+        [
+         "art:horse",
+         2
+        ],
+        [
+         "art:tree",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Good morning! Wake up, horses! Let's go!",
+      "scene": {
+       "bg": "day",
+       "items": [
+        [
+         "art:sun",
+         1
+        ],
+        [
+         "art:horse",
+         2
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "night",
+       "items": [
+        [
+         "art:crescent",
+         1
+        ],
+        [
+         "art:horse_sleep",
+         2
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "mine",
+    "title": "My Pickaxe",
+    "pages": [
+     {
+      "text": "I have a pickaxe. Dig, dig, dig!",
+      "scene": {
+       "bg": "cave",
+       "items": [
+        [
+         "sprite:pickaxe",
+         1
+        ],
+        [
+         "art:kid",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:fishing",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "It is dark. I put a torch here.",
+      "scene": {
+       "bg": "cave",
+       "items": [
+        [
+         "art:torch",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "cave",
+       "items": [
+        [
+         "art:diamond",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Look! What do you see?",
+      "scene": {
+       "bg": "cave",
+       "items": [
+        [
+         "art:kid",
+         1
+        ],
+        [
+         "block:coal_ore",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:kid",
+         1
+        ],
+        [
+         "art:tree",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "I see one red block and two blue blocks.",
+      "scene": {
+       "bg": "cave",
+       "items": [
+        [
+         "block:toy_red",
+         1
+        ],
+        [
+         "block:toy_blue",
+         2
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "cave",
+       "items": [
+        [
+         "block:toy_red",
+         2
+        ],
+        [
+         "block:toy_blue",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Wow! I see a big diamond!",
+      "scene": {
+       "bg": "cave",
+       "items": [
+        [
+         "art:diamond",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "cave",
+       "items": [
+        [
+         "art:diamond",
+         3
+        ]
+       ]
+      }
+     },
+     {
+      "text": "A spider is coming! Run, run, run!",
+      "scene": {
+       "bg": "cave",
+       "items": [
+        [
+         "art:spider",
+         1
+        ],
+        [
+         "art:kid",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "cave",
+       "items": [
+        [
+         "art:zombie",
+         1
+        ],
+        [
+         "art:kid",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "I'm hungry. I eat some bread and honey.",
+      "scene": {
+       "bg": "day",
+       "items": [
+        [
+         "art:bread",
+         1
+        ],
+        [
+         "art:honey",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:bread",
+         1
+        ],
+        [
+         "art:apple",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Mum, this diamond is for you!",
+      "scene": {
+       "bg": "day",
+       "items": [
+        [
+         "art:mom",
+         1
+        ],
+        [
+         "art:diamond",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:dad",
+         1
+        ],
+        [
+         "art:diamond",
+         1
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "friends",
+    "title": "Hello, Friends!",
+    "review": true,
+    "pages": [
+     {
+      "text": "This is my mum. This is my dad.",
+      "scene": {
+       "bg": "day",
+       "items": [
+        [
+         "art:mom",
+         1
+        ],
+        [
+         "art:dad",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:grandma",
+         1
+        ],
+        [
+         "art:grandpa",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "How are you? I'm cold.",
+      "scene": {
+       "bg": "day",
+       "items": [
+        [
+         "art:kid_cold",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:kid_hot",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "I'm hungry. I'm thirsty.",
+      "scene": {
+       "bg": "day",
+       "items": [
+        [
+         "art:kid_hungry",
+         1
+        ],
+        [
+         "art:kid_thirsty",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:kid_hot",
+         1
+        ],
+        [
+         "art:kid_cold",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Look! What do you see? I see four rulers.",
+      "scene": {
+       "bg": "day",
+       "items": [
+        [
+         "art:ruler",
+         4
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:pencil",
+         4
+        ]
+       ]
+      }
+     },
+     {
+      "text": "I see a rabbit and a bird in the garden.",
+      "scene": {
+       "bg": "day",
+       "items": [
+        [
+         "art:rabbit",
+         1
+        ],
+        [
+         "art:bird",
+         1
+        ],
+        [
+         "art:garden",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:rabbit",
+         1
+        ],
+        [
+         "art:cat",
+         1
+        ],
+        [
+         "art:garden",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Be careful! I see a tiger!",
+      "scene": {
+       "bg": "day",
+       "items": [
+        [
+         "art:tiger",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:cat",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "The giant is very hungry.",
+      "scene": {
+       "bg": "day",
+       "items": [
+        [
+         "art:giant",
+         1
+        ],
+        [
+         "art:bread",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:king",
+         1
+        ],
+        [
+         "art:bread",
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "text": "I started walking when I was one.",
+      "scene": {
+       "bg": "day",
+       "items": [
+        [
+         "art:walk",
+         1
+        ]
+       ]
+      },
+      "alt": {
+       "bg": "day",
+       "items": [
+        [
+         "art:tricycle",
+         1
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "shadow": [
+   {
+    "text": "I see two horses and three pigs.",
+    "build": [
+     "three pigs",
+     "two horses and three pigs",
+     "I see two horses and three pigs."
+    ],
+    "scene": {
+     "bg": "day",
+     "items": [
+      [
+       "art:horse",
+       2
+      ],
+      [
+       "art:pig",
+       3
+      ]
+     ]
+    }
+   },
+   {
+    "text": "The horses are sleeping in the little house.",
+    "build": [
+     "in the little house",
+     "sleeping in the little house",
+     "The horses are sleeping in the little house."
+    ],
+    "scene": {
+     "bg": "night",
+     "items": [
+      [
+       "art:horse_sleep",
+       2
+      ],
+      [
+       "art:home",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Be careful! Put a torch on the wall.",
+    "build": [
+     "on the wall",
+     "Put a torch on the wall.",
+     "Be careful! Put a torch on the wall."
+    ],
+    "scene": {
+     "bg": "night",
+     "items": [
+      [
+       "art:torch",
+       1
+      ],
+      [
+       "art:home",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Good morning! Wake up, horses! Let's go!",
+    "build": [
+     "Let's go!",
+     "Wake up, horses! Let's go!",
+     "Good morning! Wake up, horses! Let's go!"
+    ],
+    "scene": {
+     "bg": "day",
+     "items": [
+      [
+       "art:sun",
+       1
+      ],
+      [
+       "art:horse",
+       2
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Oh no! A zombie is in the garden!",
+    "build": [
+     "in the garden",
+     "A zombie is in the garden!",
+     "Oh no! A zombie is in the garden!"
+    ],
+    "scene": {
+     "bg": "night",
+     "items": [
+      [
+       "art:zombie",
+       1
+      ],
+      [
+       "art:garden",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "text": "I see one red block and two blue blocks.",
+    "build": [
+     "two blue blocks",
+     "one red block and two blue blocks",
+     "I see one red block and two blue blocks."
+    ],
+    "scene": {
+     "bg": "cave",
+     "items": [
+      [
+       "block:toy_red",
+       1
+      ],
+      [
+       "block:toy_blue",
+       2
+      ]
+     ]
+    }
+   },
+   {
+    "text": "I'm hungry. I eat some bread and honey.",
+    "build": [
+     "bread and honey",
+     "I eat some bread and honey.",
+     "I'm hungry. I eat some bread and honey."
+    ],
+    "scene": {
+     "bg": "day",
+     "items": [
+      [
+       "art:bread",
+       1
+      ],
+      [
+       "art:honey",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Mum, this diamond is for you!",
+    "build": [
+     "for you",
+     "this diamond is for you",
+     "Mum, this diamond is for you!"
+    ],
+    "scene": {
+     "bg": "day",
+     "items": [
+      [
+       "art:mom",
+       1
+      ],
+      [
+       "art:diamond",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "text": "I see a rabbit and a bird in the garden.",
+    "build": [
+     "in the garden",
+     "a rabbit and a bird in the garden",
+     "I see a rabbit and a bird in the garden."
+    ],
+    "scene": {
+     "bg": "day",
+     "items": [
+      [
+       "art:rabbit",
+       1
+      ],
+      [
+       "art:bird",
+       1
+      ],
+      [
+       "art:garden",
+       1
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "stages": [
+  {
+   "id": "words",
+   "title": "方块世界的新单词",
+   "icon": "art:horse",
+   "items": [
+    {
+     "type": "choice",
+     "q": "听音选图 horse",
+     "source": "新单词",
+     "say": [
+      "听一听，选出对的图。",
+      "horse"
+     ],
+     "options": [
+      {
+       "pic": "art:horse"
+      },
+      {
+       "pic": "art:pig"
+      },
+      {
+       "pic": "art:sheep"
+      },
+      {
+       "pic": "art:cow"
+      }
+     ],
+     "answer": 0,
+     "after": [
+      "horse",
+      "马。"
+     ],
+     "hint": [
+      "再听一遍：",
+      "horse"
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 pig",
+     "source": "新单词",
+     "say": [
+      "听一听，选出对的图。",
+      "pig"
+     ],
+     "options": [
+      {
+       "pic": "art:pig"
+      },
+      {
+       "pic": "art:horse"
+      },
+      {
+       "pic": "art:dog"
+      },
+      {
+       "pic": "art:sheep"
+      }
+     ],
+     "answer": 0,
+     "after": [
+      "pig",
+      "猪。"
+     ],
+     "hint": [
+      "再听一遍：",
+      "pig"
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 sheep",
+     "source": "新单词",
+     "say": [
+      "听一听，选出对的图。",
+      "sheep"
+     ],
+     "options": [
+      {
+       "pic": "art:sheep"
+      },
+      {
+       "pic": "art:cow"
+      },
+      {
+       "pic": "art:pig"
+      },
+      {
+       "pic": "art:rabbit"
+      }
+     ],
+     "answer": 0,
+     "after": [
+      "sheep",
+      "羊。"
+     ],
+     "hint": [
+      "再听一遍：",
+      "sheep"
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 sun",
+     "source": "新单词",
+     "say": [
+      "听一听，选出对的图。",
+      "sun"
+     ],
+     "options": [
+      {
+       "pic": "art:sun"
+      },
+      {
+       "pic": "art:crescent"
+      },
+      {
+       "pic": "art:tree"
+      },
+      {
+       "pic": "art:home"
+      }
+     ],
+     "answer": 0,
+     "after": [
+      "sun",
+      "太阳。"
+     ],
+     "hint": [
+      "再听一遍：",
+      "sun"
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 moon",
+     "source": "新单词",
+     "say": [
+      "听一听，选出对的图。",
+      "moon"
+     ],
+     "options": [
+      {
+       "pic": "art:crescent"
+      },
+      {
+       "pic": "art:sun"
+      },
+      {
+       "pic": "art:diamond"
+      },
+      {
+       "pic": "art:torch"
+      }
+     ],
+     "answer": 0,
+     "after": [
+      "moon",
+      "月亮。"
+     ],
+     "hint": [
+      "再听一遍：",
+      "moon"
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 zombie",
+     "source": "新单词",
+     "say": [
+      "听一听，选出对的图。",
+      "zombie"
+     ],
+     "options": [
+      {
+       "pic": "art:zombie"
+      },
+      {
+       "pic": "art:giant"
+      },
+      {
+       "pic": "art:king"
+      },
+      {
+       "pic": "art:spider"
+      }
+     ],
+     "answer": 0,
+     "after": [
+      "zombie",
+      "僵尸。"
+     ],
+     "hint": [
+      "再听一遍：",
+      "zombie"
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 torch",
+     "source": "新单词",
+     "say": [
+      "听一听，选出对的图。",
+      "torch"
+     ],
+     "options": [
+      {
+       "pic": "art:torch"
+      },
+      {
+       "pic": "art:pencil"
+      },
+      {
+       "pic": "art:ruler"
+      },
+      {
+       "pic": "sprite:pickaxe"
+      }
+     ],
+     "answer": 0,
+     "after": [
+      "torch",
+      "火把。"
+     ],
+     "hint": [
+      "再听一遍：",
+      "torch"
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 spider",
+     "source": "新单词",
+     "say": [
+      "听一听，选出对的图。",
+      "spider"
+     ],
+     "options": [
+      {
+       "pic": "art:spider"
+      },
+      {
+       "pic": "art:bee"
+      },
+      {
+       "pic": "art:bird"
+      },
+      {
+       "pic": "art:zombie"
+      }
+     ],
+     "answer": 0,
+     "after": [
+      "spider",
+      "蜘蛛。"
+     ],
+     "hint": [
+      "再听一遍：",
+      "spider"
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 diamond",
+     "source": "新单词",
+     "say": [
+      "听一听，选出对的图。",
+      "diamond"
+     ],
+     "options": [
+      {
+       "pic": "art:diamond"
+      },
+      {
+       "pic": "block:toy_blue"
+      },
+      {
+       "pic": "art:honey"
+      },
+      {
+       "pic": "art:torch"
+      }
+     ],
+     "answer": 0,
+     "after": [
+      "diamond",
+      "钻石。"
+     ],
+     "hint": [
+      "再听一遍：",
+      "diamond"
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 pickaxe",
+     "source": "新单词",
+     "say": [
+      "听一听，选出对的图。",
+      "pickaxe"
+     ],
+     "options": [
+      {
+       "pic": "sprite:pickaxe"
+      },
+      {
+       "pic": "art:torch"
+      },
+      {
+       "pic": "sprite:sword"
+      },
+      {
+       "pic": "art:ruler"
+      }
+     ],
+     "answer": 0,
+     "after": [
+      "pickaxe",
+      "镐子。"
+     ],
+     "hint": [
+      "再听一遍：",
+      "pickaxe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "farm",
+   "title": "农场之夜",
+   "icon": "art:crescent",
+   "items": [
+    {
+     "type": "listenPick",
+     "q": "This is my farm.",
+     "source": "原创故事 Night on the Farm",
+     "text": "This is my farm.",
+     "options": [
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:home",
+         1
+        ],
+        [
+         "art:tree",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:torch",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:horse",
+         1
+        ],
+        [
+         "art:pig",
+         1
+        ],
+        [
+         "art:crescent",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听故事，选出对的图。",
+      "This is my farm."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "I see two horses and three pigs.",
+     "source": "原创故事 Night on the Farm",
+     "text": "I see two horses and three pigs.",
+     "options": [
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:horse",
+         2
+        ],
+        [
+         "art:pig",
+         3
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:horse",
+         3
+        ],
+        [
+         "art:pig",
+         2
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:zombie",
+         1
+        ],
+        [
+         "art:garden",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "I see two horses and three pigs."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "Look! The sun is going down.",
+     "source": "原创故事 Night on the Farm",
+     "text": "Look! The sun is going down.",
+     "options": [
+      {
+       "bg": "dusk",
+       "items": [
+        [
+         "art:sunset",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:sun",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:torch",
+         1
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "Look! The sun is going down."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "The horses are sleepy.",
+     "source": "原创故事 Night on the Farm",
+     "text": "The horses are sleepy.",
+     "options": [
+      {
+       "bg": "dusk",
+       "items": [
+        [
+         "art:horse",
+         2
+        ]
+       ]
+      },
+      {
+       "bg": "dusk",
+       "items": [
+        [
+         "art:pig",
+         2
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:zombie",
+         1
+        ],
+        [
+         "art:torch",
+         2
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "The horses are sleepy."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "Good night, horses! Good night, pigs!",
+     "source": "原创故事 Night on the Farm",
+     "text": "Good night, horses! Good night, pigs!",
+     "options": [
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:horse",
+         1
+        ],
+        [
+         "art:pig",
+         1
+        ],
+        [
+         "art:crescent",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:horse",
+         1
+        ],
+        [
+         "art:pig",
+         1
+        ],
+        [
+         "art:sun",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:horse_sleep",
+         2
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "Good night, horses! Good night, pigs!"
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "Oh no! A zombie is in the garden!",
+     "source": "原创故事 Night on the Farm",
+     "text": "Oh no! A zombie is in the garden!",
+     "options": [
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:zombie",
+         1
+        ],
+        [
+         "art:garden",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:spider",
+         1
+        ],
+        [
+         "art:garden",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:sun",
+         1
+        ],
+        [
+         "art:horse",
+         2
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "Oh no! A zombie is in the garden!"
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "Be careful! Put a torch on the wall.",
+     "source": "原创故事 Night on the Farm",
+     "text": "Be careful! Put a torch on the wall.",
+     "options": [
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:torch",
+         1
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:bread",
+         1
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:home",
+         1
+        ],
+        [
+         "art:tree",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "Be careful! Put a torch on the wall."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "Go away, zombie! Go away!",
+     "source": "原创故事 Night on the Farm",
+     "text": "Go away, zombie! Go away!",
+     "options": [
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:zombie",
+         1
+        ],
+        [
+         "art:torch",
+         2
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:pig",
+         1
+        ],
+        [
+         "art:torch",
+         2
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:horse",
+         2
+        ],
+        [
+         "art:pig",
+         3
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "Go away, zombie! Go away!"
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "The horses are sleeping in the little house.",
+     "source": "原创故事 Night on the Farm",
+     "text": "The horses are sleeping in the little house.",
+     "options": [
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:horse_sleep",
+         2
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:horse",
+         2
+        ],
+        [
+         "art:tree",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "dusk",
+       "items": [
+        [
+         "art:sunset",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "The horses are sleeping in the little house."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "Good morning! Wake up, horses! Let's go!",
+     "source": "原创故事 Night on the Farm",
+     "text": "Good morning! Wake up, horses! Let's go!",
+     "options": [
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:sun",
+         1
+        ],
+        [
+         "art:horse",
+         2
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:crescent",
+         1
+        ],
+        [
+         "art:horse_sleep",
+         2
+        ]
+       ]
+      },
+      {
+       "bg": "dusk",
+       "items": [
+        [
+         "art:horse",
+         2
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "Good morning! Wake up, horses! Let's go!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "detail",
+   "title": "听仔细",
+   "icon": "sprite:ear",
+   "items": [
+    {
+     "type": "listenPick",
+     "q": "I see three sheep and one horse.",
+     "source": "听仔细",
+     "text": "I see three sheep and one horse.",
+     "options": [
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:sheep",
+         3
+        ],
+        [
+         "art:horse",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:sheep",
+         1
+        ],
+        [
+         "art:horse",
+         3
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:pig",
+         3
+        ],
+        [
+         "art:horse",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听仔细，选出对的图。",
+      "I see three sheep and one horse."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "Two zombies are in the garden.",
+     "source": "听仔细",
+     "text": "Two zombies are in the garden.",
+     "options": [
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:zombie",
+         2
+        ],
+        [
+         "art:garden",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:zombie",
+         1
+        ],
+        [
+         "art:garden",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:spider",
+         2
+        ],
+        [
+         "art:garden",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听仔细，选出对的图。",
+      "Two zombies are in the garden."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "Put two torches on the wall.",
+     "source": "听仔细",
+     "text": "Put two torches on the wall.",
+     "options": [
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:torch",
+         2
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:torch",
+         1
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:bread",
+         2
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听仔细，选出对的图。",
+      "Put two torches on the wall."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "I see one red block and three blue blocks.",
+     "source": "听仔细",
+     "text": "I see one red block and three blue blocks.",
+     "options": [
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "block:toy_red",
+         1
+        ],
+        [
+         "block:toy_blue",
+         3
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "block:toy_red",
+         3
+        ],
+        [
+         "block:toy_blue",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "block:toy_red",
+         1
+        ],
+        [
+         "block:toy_blue",
+         2
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听仔细，选出对的图。",
+      "I see one red block and three blue blocks."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "The horses are sleeping under the moon.",
+     "source": "听仔细",
+     "text": "The horses are sleeping under the moon.",
+     "options": [
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:horse_sleep",
+         2
+        ],
+        [
+         "art:crescent",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:horse",
+         2
+        ],
+        [
+         "art:sun",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:horse_sleep",
+         2
+        ],
+        [
+         "art:sun",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听仔细，选出对的图。",
+      "The horses are sleeping under the moon."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "A spider and a zombie are coming!",
+     "source": "听仔细",
+     "text": "A spider and a zombie are coming!",
+     "options": [
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:spider",
+         1
+        ],
+        [
+         "art:zombie",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:spider",
+         1
+        ],
+        [
+         "art:pig",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:zombie",
+         1
+        ],
+        [
+         "art:horse",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听仔细，选出对的图。",
+      "A spider and a zombie are coming!"
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "Look! Four pigs are in the little house.",
+     "source": "听仔细",
+     "text": "Look! Four pigs are in the little house.",
+     "options": [
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:pig",
+         4
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:pig",
+         2
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:horse",
+         4
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听仔细，选出对的图。",
+      "Look! Four pigs are in the little house."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "I have a pickaxe and a big diamond.",
+     "source": "听仔细",
+     "text": "I have a pickaxe and a big diamond.",
+     "options": [
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "sprite:pickaxe",
+         1
+        ],
+        [
+         "art:diamond",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "sprite:pickaxe",
+         1
+        ],
+        [
+         "art:torch",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:diamond",
+         1
+        ],
+        [
+         "art:torch",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听仔细，选出对的图。",
+      "I have a pickaxe and a big diamond."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zombie",
+   "title": "僵尸读错了",
+   "icon": "art:zombie",
+   "items": [
+    {
+     "type": "oddWord",
+     "q": "I see two horses and three pigs.（读成 I see two horses and three cats.）",
+     "source": "原创故事 Night on the Farm",
+     "text": "I see two horses and three pigs.",
+     "heard": "I see two horses and three cats.",
+     "who": "zombie",
+     "name": "僵尸",
+     "say": [
+      "僵尸在读书，有一个词读错了。听一听，点出读错的词。",
+      "I see two horses and three cats."
+     ]
+    },
+    {
+     "type": "oddWord",
+     "q": "Look! The sun is going down.（读成 Look! The moon is going down.）",
+     "source": "原创故事 Night on the Farm",
+     "text": "Look! The sun is going down.",
+     "heard": "Look! The moon is going down.",
+     "who": "zombie",
+     "name": "僵尸",
+     "say": [
+      "僵尸在读书，有一个词读错了。听一听，点出读错的词。",
+      "Look! The moon is going down."
+     ]
+    },
+    {
+     "type": "oddWord",
+     "q": "Be careful! Put a torch on the wall.（读成 Be careful! Put a cake on the wall.）",
+     "source": "原创故事 Night on the Farm",
+     "text": "Be careful! Put a torch on the wall.",
+     "heard": "Be careful! Put a cake on the wall.",
+     "who": "zombie",
+     "name": "僵尸",
+     "say": [
+      "僵尸在读书，有一个词读错了。听一听，点出读错的词。",
+      "Be careful! Put a cake on the wall."
+     ]
+    },
+    {
+     "type": "oddWord",
+     "q": "The horses are sleeping in the little house.（读成 The horses are eating in the little house.）",
+     "source": "原创故事 Night on the Farm",
+     "text": "The horses are sleeping in the little house.",
+     "heard": "The horses are eating in the little house.",
+     "who": "zombie",
+     "name": "僵尸",
+     "say": [
+      "僵尸在读书，有一个词读错了。听一听，点出读错的词。",
+      "The horses are eating in the little house."
+     ]
+    },
+    {
+     "type": "oddWord",
+     "q": "I see one red block and two blue blocks.（读成 I see one red block and two green blocks.）",
+     "source": "原创故事 My Pickaxe",
+     "text": "I see one red block and two blue blocks.",
+     "heard": "I see one red block and two green blocks.",
+     "who": "zombie",
+     "name": "僵尸",
+     "say": [
+      "僵尸在读书，有一个词读错了。听一听，点出读错的词。",
+      "I see one red block and two green blocks."
+     ]
+    },
+    {
+     "type": "oddWord",
+     "q": "Mum, this diamond is for you!（读成 Dad, this diamond is for you!）",
+     "source": "原创故事 My Pickaxe",
+     "text": "Mum, this diamond is for you!",
+     "heard": "Dad, this diamond is for you!",
+     "who": "zombie",
+     "name": "僵尸",
+     "say": [
+      "僵尸在读书，有一个词读错了。听一听，点出读错的词。",
+      "Dad, this diamond is for you!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mine",
+   "title": "我的镐子",
+   "icon": "sprite:pickaxe",
+   "items": [
+    {
+     "type": "listenPick",
+     "q": "I have a pickaxe. Dig, dig, dig!",
+     "source": "原创故事 My Pickaxe",
+     "text": "I have a pickaxe. Dig, dig, dig!",
+     "options": [
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "sprite:pickaxe",
+         1
+        ],
+        [
+         "art:kid",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:fishing",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "block:toy_red",
+         1
+        ],
+        [
+         "block:toy_blue",
+         2
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听故事，选出对的图。",
+      "I have a pickaxe. Dig, dig, dig!"
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "It is dark. I put a torch here.",
+     "source": "原创故事 My Pickaxe",
+     "text": "It is dark. I put a torch here.",
+     "options": [
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:torch",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:diamond",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:diamond",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "It is dark. I put a torch here."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "Look! What do you see?",
+     "source": "原创故事 My Pickaxe",
+     "text": "Look! What do you see?",
+     "options": [
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:kid",
+         1
+        ],
+        [
+         "block:coal_ore",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:kid",
+         1
+        ],
+        [
+         "art:tree",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:spider",
+         1
+        ],
+        [
+         "art:kid",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "Look! What do you see?"
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "I see one red block and two blue blocks.",
+     "source": "原创故事 My Pickaxe",
+     "text": "I see one red block and two blue blocks.",
+     "options": [
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "block:toy_red",
+         1
+        ],
+        [
+         "block:toy_blue",
+         2
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "block:toy_red",
+         2
+        ],
+        [
+         "block:toy_blue",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:bread",
+         1
+        ],
+        [
+         "art:honey",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "I see one red block and two blue blocks."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "Wow! I see a big diamond!",
+     "source": "原创故事 My Pickaxe",
+     "text": "Wow! I see a big diamond!",
+     "options": [
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:diamond",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:diamond",
+         3
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:mom",
+         1
+        ],
+        [
+         "art:diamond",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "Wow! I see a big diamond!"
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "A spider is coming! Run, run, run!",
+     "source": "原创故事 My Pickaxe",
+     "text": "A spider is coming! Run, run, run!",
+     "options": [
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:spider",
+         1
+        ],
+        [
+         "art:kid",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:zombie",
+         1
+        ],
+        [
+         "art:kid",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "sprite:pickaxe",
+         1
+        ],
+        [
+         "art:kid",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "A spider is coming! Run, run, run!"
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "I'm hungry. I eat some bread and honey.",
+     "source": "原创故事 My Pickaxe",
+     "text": "I'm hungry. I eat some bread and honey.",
+     "options": [
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:bread",
+         1
+        ],
+        [
+         "art:honey",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:bread",
+         1
+        ],
+        [
+         "art:apple",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:torch",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "I'm hungry. I eat some bread and honey."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "Mum, this diamond is for you!",
+     "source": "原创故事 My Pickaxe",
+     "text": "Mum, this diamond is for you!",
+     "options": [
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:mom",
+         1
+        ],
+        [
+         "art:diamond",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:dad",
+         1
+        ],
+        [
+         "art:diamond",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "cave",
+       "items": [
+        [
+         "art:kid",
+         1
+        ],
+        [
+         "block:coal_ore",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听一听，选出对的图。",
+      "Mum, this diamond is for you!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "title": "拼长句",
+   "icon": "art:torch",
+   "items": [
+    {
+     "type": "order",
+     "q": "I see two horses and three pigs.",
+     "source": "原创故事 Night on the Farm",
+     "en": true,
+     "pieces": [
+      "I see",
+      "two horses",
+      "and three pigs."
+     ],
+     "prompt": {
+      "pic": "art:horse"
+     },
+     "say": [
+      "听一听，把句子排好。",
+      "I see two horses and three pigs."
+     ],
+     "after": "I see two horses and three pigs.",
+     "hint": [
+      "再听一遍：",
+      "I see two horses and three pigs."
+     ]
+    },
+    {
+     "type": "order",
+     "q": "The horses are sleeping in the little house.",
+     "source": "原创故事 Night on the Farm",
+     "en": true,
+     "pieces": [
+      "The horses",
+      "are sleeping",
+      "in the little house."
+     ],
+     "prompt": {
+      "pic": "art:horse_sleep"
+     },
+     "say": [
+      "听一听，把句子排好。",
+      "The horses are sleeping in the little house."
+     ],
+     "after": "The horses are sleeping in the little house.",
+     "hint": [
+      "再听一遍：",
+      "The horses are sleeping in the little house."
+     ]
+    },
+    {
+     "type": "order",
+     "q": "Be careful! Put a torch on the wall.",
+     "source": "原创故事 Night on the Farm",
+     "en": true,
+     "pieces": [
+      "Be careful!",
+      "Put a torch",
+      "on the wall."
+     ],
+     "prompt": {
+      "pic": "art:torch"
+     },
+     "say": [
+      "听一听，把句子排好。",
+      "Be careful! Put a torch on the wall."
+     ],
+     "after": "Be careful! Put a torch on the wall.",
+     "hint": [
+      "再听一遍：",
+      "Be careful! Put a torch on the wall."
+     ]
+    },
+    {
+     "type": "order",
+     "q": "I see one red block and two blue blocks.",
+     "source": "原创故事 My Pickaxe",
+     "en": true,
+     "pieces": [
+      "I see",
+      "one red block",
+      "and two blue blocks."
+     ],
+     "prompt": {
+      "pic": "block:toy_blue"
+     },
+     "say": [
+      "听一听，把句子排好。",
+      "I see one red block and two blue blocks."
+     ],
+     "after": "I see one red block and two blue blocks.",
+     "hint": [
+      "再听一遍：",
+      "I see one red block and two blue blocks."
+     ]
+    },
+    {
+     "type": "order",
+     "q": "I'm hungry. I eat some bread and honey.",
+     "source": "原创故事 My Pickaxe",
+     "en": true,
+     "pieces": [
+      "I'm hungry.",
+      "I eat some",
+      "bread and honey."
+     ],
+     "prompt": {
+      "pic": "art:bread"
+     },
+     "say": [
+      "听一听，把句子排好。",
+      "I'm hungry. I eat some bread and honey."
+     ],
+     "after": "I'm hungry. I eat some bread and honey.",
+     "hint": [
+      "再听一遍：",
+      "I'm hungry. I eat some bread and honey."
+     ]
+    },
+    {
+     "type": "order",
+     "q": "Good morning! Wake up, horses! Let's go!",
+     "source": "原创故事 Night on the Farm",
+     "en": true,
+     "pieces": [
+      "Good morning!",
+      "Wake up, horses!",
+      "Let's go!"
+     ],
+     "prompt": {
+      "pic": "art:sun"
+     },
+     "say": [
+      "听一听，把句子排好。",
+      "Good morning! Wake up, horses! Let's go!"
+     ],
+     "after": "Good morning! Wake up, horses! Let's go!",
+     "hint": [
+      "再听一遍：",
+      "Good morning! Wake up, horses! Let's go!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shadow",
+   "title": "跟读长句子",
+   "icon": "sprite:mic",
+   "items": [
+    {
+     "type": "shadow",
+     "q": "跟读 I see two horses and three pigs.",
+     "source": "原创故事 Night on the Farm",
+     "text": "I see two horses and three pigs.",
+     "build": [
+      "three pigs",
+      "two horses and three pigs",
+      "I see two horses and three pigs."
+     ],
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:horse",
+        2
+       ],
+       [
+        "art:pig",
+        3
+       ]
+      ]
+     },
+     "say": "跟读：先听老师说，再跟着说，一段一段加长。"
+    },
+    {
+     "type": "shadow",
+     "q": "跟读 The horses are sleeping in the little house.",
+     "source": "原创故事 Night on the Farm",
+     "text": "The horses are sleeping in the little house.",
+     "build": [
+      "in the little house",
+      "sleeping in the little house",
+      "The horses are sleeping in the little house."
+     ],
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:horse_sleep",
+        2
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     },
+     "say": "跟读：先听，再跟着说。"
+    },
+    {
+     "type": "shadow",
+     "q": "跟读 Be careful! Put a torch on the wall.",
+     "source": "原创故事 Night on the Farm",
+     "text": "Be careful! Put a torch on the wall.",
+     "build": [
+      "on the wall",
+      "Put a torch on the wall.",
+      "Be careful! Put a torch on the wall."
+     ],
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:torch",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     },
+     "say": "跟读：先听，再跟着说。"
+    },
+    {
+     "type": "shadow",
+     "q": "跟读 I see one red block and two blue blocks.",
+     "source": "原创故事 My Pickaxe",
+     "text": "I see one red block and two blue blocks.",
+     "build": [
+      "two blue blocks",
+      "one red block and two blue blocks",
+      "I see one red block and two blue blocks."
+     ],
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "block:toy_red",
+        1
+       ],
+       [
+        "block:toy_blue",
+        2
+       ]
+      ]
+     },
+     "say": "跟读：先听，再跟着说。"
+    },
+    {
+     "type": "shadow",
+     "q": "跟读 I'm hungry. I eat some bread and honey.",
+     "source": "原创故事 My Pickaxe",
+     "text": "I'm hungry. I eat some bread and honey.",
+     "build": [
+      "bread and honey",
+      "I eat some bread and honey.",
+      "I'm hungry. I eat some bread and honey."
+     ],
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bread",
+        1
+       ],
+       [
+        "art:honey",
+        1
+       ]
+      ]
+     },
+     "say": "跟读：先听，再跟着说。"
+    },
+    {
+     "type": "shadow",
+     "q": "跟读 Good morning! Wake up, horses! Let's go!",
+     "source": "原创故事 Night on the Farm",
+     "text": "Good morning! Wake up, horses! Let's go!",
+     "build": [
+      "Let's go!",
+      "Wake up, horses! Let's go!",
+      "Good morning! Wake up, horses! Let's go!"
+     ],
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ],
+       [
+        "art:horse",
+        2
+       ]
+      ]
+     },
+     "say": "跟读：先听，再跟着说。"
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "title": "指读和搭桥",
+   "icon": "art:diamond",
+   "items": [
+    {
+     "type": "pointRead",
+     "q": "This is my farm. I see two horses and three pigs.",
+     "source": "原创故事 Night on the Farm",
+     "lines": [
+      "This is my farm.",
+      "I see two horses and three pigs."
+     ],
+     "pic": "art:horse",
+     "say": [
+      "听一听，再用手指着读。",
+      "This is my farm. I see two horses and three pigs."
+     ],
+     "after": "This is my farm. I see two horses and three pigs."
+    },
+    {
+     "type": "pointRead",
+     "q": "Oh no! A zombie is in the garden! Be careful! Put a torch on the wall.",
+     "source": "原创故事 Night on the Farm",
+     "lines": [
+      "Oh no! A zombie is in the garden!",
+      "Be careful! Put a torch on the wall."
+     ],
+     "pic": "art:zombie",
+     "say": [
+      "听一听，再用手指着读。",
+      "Oh no! A zombie is in the garden! Be careful! Put a torch on the wall."
+     ],
+     "after": "Oh no! A zombie is in the garden! Be careful! Put a torch on the wall."
+    },
+    {
+     "type": "pointRead",
+     "q": "I have a pickaxe. Wow! I see a big diamond!",
+     "source": "原创故事 My Pickaxe",
+     "lines": [
+      "I have a pickaxe.",
+      "Wow! I see a big diamond!"
+     ],
+     "pic": "art:diamond",
+     "say": [
+      "听一听，再用手指着读。",
+      "I have a pickaxe. Wow! I see a big diamond!"
+     ],
+     "after": "I have a pickaxe. Wow! I see a big diamond!"
+    },
+    {
+     "type": "pointRead",
+     "q": "Good morning! Wake up, horses! Let's go!",
+     "source": "原创故事 Night on the Farm",
+     "lines": [
+      "Good morning! Wake up, horses!",
+      "Let's go!"
+     ],
+     "pic": "art:sun",
+     "say": [
+      "听一听，再用手指着读。",
+      "Good morning! Wake up, horses! Let's go!"
+     ],
+     "after": "Good morning! Wake up, horses! Let's go!"
+    },
+    {
+     "type": "bridge",
+     "q": "搭桥：听词选木板",
+     "source": "新单词",
+     "say": "岩浆上没有桥！听到哪个词，就选哪块木板，搭一座桥走过去。",
+     "steps": [
+      {
+       "q": "听到的是哪个词？",
+       "say": "torch",
+       "options": [
+        "torch",
+        "tiger",
+        "toy"
+       ],
+       "answer": 0,
+       "after": "torch",
+       "hint": [
+        "再听一遍：",
+        "torch"
+       ]
+      },
+      {
+       "q": "听到的是哪个词？",
+       "say": "sleeping",
+       "options": [
+        "sleepy",
+        "sleeping",
+        "sheep"
+       ],
+       "answer": 1,
+       "after": "sleeping",
+       "hint": [
+        "再听一遍：",
+        "sleeping"
+       ]
+      },
+      {
+       "q": "听到的是哪个词？",
+       "say": "garden",
+       "options": [
+        "giant",
+        "go",
+        "garden"
+       ],
+       "answer": 2,
+       "after": "garden",
+       "hint": [
+        "再听一遍：",
+        "garden"
+       ]
+      },
+      {
+       "q": "听到的是哪个词？",
+       "say": "zombie",
+       "options": [
+        "zombie",
+        "zoo",
+        "snake"
+       ],
+       "answer": 0,
+       "after": "zombie",
+       "hint": [
+        "再听一遍：",
+        "zombie"
+       ]
+      },
+      {
+       "q": "听到的是哪个词？",
+       "say": "diamond",
+       "options": [
+        "dad",
+        "diamond",
+        "dig"
+       ],
+       "answer": 1,
+       "after": "diamond",
+       "hint": [
+        "再听一遍：",
+        "diamond"
+       ]
+      }
+     ],
+     "after": "桥搭好啦！"
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "title": "方块之夜大复习",
+   "icon": "art:sun",
+   "items": [
+    {
+     "type": "listenPick",
+     "q": "The sun is going down and the horses are sleepy.",
+     "source": "复习",
+     "text": "The sun is going down and the horses are sleepy.",
+     "options": [
+      {
+       "bg": "dusk",
+       "items": [
+        [
+         "art:sunset",
+         1
+        ],
+        [
+         "art:horse",
+         2
+        ]
+       ]
+      },
+      {
+       "bg": "day",
+       "items": [
+        [
+         "art:sun",
+         1
+        ],
+        [
+         "art:horse",
+         2
+        ]
+       ]
+      },
+      {
+       "bg": "dusk",
+       "items": [
+        [
+         "art:sunset",
+         1
+        ],
+        [
+         "art:pig",
+         2
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听仔细，选出对的图。",
+      "The sun is going down and the horses are sleepy."
+     ]
+    },
+    {
+     "type": "listenPick",
+     "q": "A spider is in the little house!",
+     "source": "复习",
+     "text": "A spider is in the little house!",
+     "options": [
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:spider",
+         1
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:spider",
+         1
+        ],
+        [
+         "art:tree",
+         1
+        ]
+       ]
+      },
+      {
+       "bg": "night",
+       "items": [
+        [
+         "art:zombie",
+         1
+        ],
+        [
+         "art:home",
+         1
+        ]
+       ]
+      }
+     ],
+     "answer": 0,
+     "say": [
+      "听仔细，选出对的图。",
+      "A spider is in the little house!"
+     ]
+    },
+    {
+     "type": "oddWord",
+     "q": "Good morning! Wake up, horses!（读成 Good night! Wake up, horses!）",
+     "source": "复习",
+     "text": "Good morning! Wake up, horses!",
+     "heard": "Good night! Wake up, horses!",
+     "who": "zombie",
+     "name": "僵尸",
+     "say": [
+      "僵尸在读书，有一个词读错了。听一听，点出读错的词。",
+      "Good night! Wake up, horses!"
+     ]
+    },
+    {
+     "type": "oddWord",
+     "q": "I'm hungry. I eat some bread and honey.（读成 I'm hungry. I eat some bread and butter.）",
+     "source": "复习",
+     "text": "I'm hungry. I eat some bread and honey.",
+     "heard": "I'm hungry. I eat some bread and butter.",
+     "who": "zombie",
+     "name": "僵尸",
+     "say": [
+      "僵尸在读书，有一个词读错了。听一听，点出读错的词。",
+      "I'm hungry. I eat some bread and butter."
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 sheep",
+     "source": "复习",
+     "say": [
+      "听一听，选出对的图。",
+      "sheep"
+     ],
+     "options": [
+      {
+       "pic": "art:sheep"
+      },
+      {
+       "pic": "art:horse"
+      },
+      {
+       "pic": "art:pig"
+      },
+      {
+       "pic": "art:cow"
+      }
+     ],
+     "answer": 0,
+     "after": [
+      "sheep",
+      "羊。"
+     ],
+     "hint": [
+      "再听一遍：",
+      "sheep"
+     ]
+    },
+    {
+     "type": "choice",
+     "q": "听音选图 spider",
+     "source": "复习",
+     "say": [
+      "听一听，选出对的图。",
+      "spider"
+     ],
+     "options": [
+      {
+       "pic": "art:spider"
+      },
+      {
+       "pic": "art:zombie"
+      },
+      {
+       "pic": "art:bee"
+      },
+      {
+       "pic": "art:bird"
+      }
+     ],
+     "answer": 0,
+     "after": [
+      "spider",
+      "蜘蛛。"
+     ],
+     "hint": [
+      "再听一遍：",
+      "spider"
+     ]
+    },
+    {
+     "type": "order",
+     "q": "A spider is coming! Run, run, run!",
+     "source": "复习",
+     "en": true,
+     "pieces": [
+      "A spider",
+      "is coming!",
+      "Run, run, run!"
+     ],
+     "prompt": {
+      "pic": "art:spider"
+     },
+     "say": [
+      "听一听，把句子排好。",
+      "A spider is coming! Run, run, run!"
+     ],
+     "after": "A spider is coming! Run, run, run!",
+     "hint": [
+      "再听一遍：",
+      "A spider is coming! Run, run, run!"
+     ]
+    },
+    {
+     "type": "shadow",
+     "q": "跟读 I see a rabbit and a bird in the garden.",
+     "source": "复习 1A Unit 1–5 / 绘本 / 3A 口语",
+     "text": "I see a rabbit and a bird in the garden.",
+     "build": [
+      "in the garden",
+      "a rabbit and a bird in the garden",
+      "I see a rabbit and a bird in the garden."
+     ],
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:rabbit",
+        1
+       ],
+       [
+        "art:bird",
+        1
+       ],
+       [
+        "art:garden",
+        1
+       ]
+      ]
+     },
+     "say": "跟读：先听，再跟着说。"
+    }
+   ],
+   "shuffle": true
+  }
+ ]
+}

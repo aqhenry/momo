@@ -4,6 +4,11 @@
 export const PRAISE = ['太棒了！', '答对啦！', '真厉害！', '就是它！', '你是拼音小矿工！', '漂亮！', '完全正确！'];
 export const RETRY = ['再想想哦。', '差一点点，再试一次。', '没关系，换一个试试。'];
 // growth mode: said when he puts a question right himself after a mistake (its cracked block turns gold)
+// 跟读 feedback by how complete it sounded (tier 1..3); the check is lenient, every tier is praise
+export const SHADOW = [null,
+  ['开口说了，真勇敢！', '你敢大声说英语，真棒！'],
+  ['说得不错，越来越像了！', '很好，再练几次就更流利了！'],
+  ['说得真完整！', '节奏和老师一模一样！', '太棒了，一个词都没落下！']];
 export const FIXED = ['修好啦！裂缝变成金色的了！', '你自己改对了，真了不起！', '改对啦！这块砖变成金砖了！'];
 
 export const S = {
@@ -54,6 +59,31 @@ export const S = {
   createNotWord: '这个词不太对，换一个字试试。',
   wordGood: '组得好！',
   mineWrong: '这块不是哦，再看看。',
+  // 跟读 (shadow): listen, then say it; encouragement only (js/items/listen.js, js/mic.js)
+  shadowTurn: '轮到你了，跟着说！',
+  shadowNone: '我没听到你的声音，再大声跟着说一遍吧！',
+  shadowGoOn: '没关系，我们接着练。',
+  shadowSelf: '听听你自己的声音！',
+  shadowShort: '后面的词也要说出来哦！',
+  shadowQuiet: '声音再大一点点就更好了！',
+  shadowNoMic: '跟着老师说一遍，说完点绿色的勾。',
+  shadowWhole: '最后，整句话连起来说！',
+  micAsk: '要用麦克风了，请爸爸妈妈帮忙点允许。',
+  // 听句子选图 / 怪物读错了
+  lpHint: '再听一遍：',
+  oddRight: '找到了！它读错了这个词。应该这样读：',
+  oddHint: '再听一遍，哪个词和书上不一样？',
+  // 每日磨耳朵 (js/listen.js)
+  listenIntro: '每日磨耳朵！今天听十分钟英语，听到的句子要选出对的图哦。',
+  listenResume: '接着磨耳朵！',
+  listenStory: '先听故事。',
+  listenCheck: '再听一遍，这次选出对的图！',
+  listenShadow: '跟读时间到！',
+  listenMore: '我们再听一个故事。',
+  listenIdle: '还在听吗？点一下继续。',
+  listenDone: '今天的十分钟完成了！你的耳朵越来越厉害了！',
+  listenFree: '还想听吗？多听的时间也会记下来哦。',
+  listenCheckin: k => (n => `磨耳朵连续打卡${n}天！`)(cn(k)),   // 1..12 recorded; longer streaks use checkinMore
   battleStart: '怪物来了！答对题目就能打败它们。',
   bossCome: '大怪物来了！连续答对，打败它！',
   bossRage: '大怪物生气了！再加把劲！',

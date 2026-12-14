@@ -1,5 +1,16 @@
 [
   {
+    "id": "english-mc",
+    "chapter": 14,
+    "subject": "英语",
+    "title": "方块之夜",
+    "subtitle": "长句子磨耳朵 · 听句选图、找错词、拼长句、跟读录音",
+    "date": "2026-12-14",
+    "block": "moon_lamp",
+    "path": "levels/english-mc/level.json",
+    "audioProfile": "jqx-b"
+  },
+  {
     "id": "math-u4",
     "chapter": 13,
     "subject": "数学",

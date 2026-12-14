@@ -54,7 +54,7 @@ export async function voiceMap(profile) { return (await voiceProfile(profile)) |
 export async function clipIds(texts, profile) {
   await audioReady;
   const overrides = await voiceProfile(profile);
-  return texts.filter(Boolean).map(t => (t.startsWith('♪') ? tones[t] : overrides?.[t] || manifest[t])).filter(Boolean);
+  return texts.flat(4).filter(Boolean).map(t => (t.startsWith('♪') ? tones[t] : overrides?.[t] || manifest[t])).filter(Boolean);
 }
 
 // Quietly download clips that are not on the device yet, `first` ones (the newest adventures) before the rest,
@@ -82,7 +82,7 @@ export function warmCache(first = []) {
 export async function preload(texts, { profile } = {}) {
   await audioReady;
   const overrides = await voiceProfile(profile);
-  for (const t of texts) if (t) clip(t, overrides);
+  for (const t of texts.flat(4)) if (t) clip(t, overrides);
 }
 
 let current = null;   // { stop() } for whatever is speaking now
@@ -141,13 +141,25 @@ function sayBuiltIn(text, rate = 0.85) {
 
 // speak('一句话') or speak(['太棒了！', '讲解…']). Resolves when finished or interrupted.
 // `fallback` is what the built-in voice says if there is no clip (e.g. a character instead of its pinyin).
-export async function speak(text, { fallback, profile } = {}) {
+// Lines may be nested arrays (an item's say can be ['中文说明', 'An English sentence.']): each entry is its own clip,
+// so English sentences can be voiced by the English voice of the profile (see tools/tts_profile.py).
+export function speak(text, options) {
+  const run = speakNow(text, options);
+  busy = run;
+  run.finally(() => { if (busy === run) busy = null; });
+  return run;
+}
+let busy = null;
+// resolves when nothing is being said (an item that runs its own listen-then-speak flow waits for the question's intro)
+export async function whenQuiet() { while (busy) await busy; }
+
+async function speakNow(text, { fallback, profile } = {}) {
   stopSpeaking();
   const mine = ++token;
   await audioReady;
   const overrides = await voiceProfile(profile);
   if (mine !== token) return;
-  const parts = (Array.isArray(text) ? text : [text]).filter(Boolean);
+  const parts = [text].flat(4).filter(Boolean);
   parts.forEach(part => clip(part, overrides));
   for (const part of parts) {
     if (mine !== token) return;
@@ -158,6 +170,55 @@ export async function speak(text, { fallback, profile } = {}) {
     if (buf) await playBuffer(buf, maxSeconds(part));
     else await sayBuiltIn(parts.length === 1 && fallback ? fallback : part.replace(/^♪/, ''));
   }
+}
+
+// The decoded clip of a line (for measuring the model sentence a child repeats), or null.
+export async function clipBuffer(text, { profile } = {}) {
+  await audioReady;
+  return clip(text, await voiceProfile(profile));
+}
+
+// Play a line slower without lowering the voice (跟读 🐢): a media element with preservesPitch, fed from the
+// clip's bytes (a blob URL, so the service worker's cache is used and no range requests are needed).
+export async function speakSlow(text, { profile, rate = 0.72 } = {}) {
+  stopSpeaking();
+  const mine = ++token;
+  await audioReady;
+  const id = (await voiceProfile(profile))?.[text] || manifest[text];
+  if (!id) return speak(text, { profile });
+  let data;
+  try { data = await fetch(`audio/${id}.m4a`).then(r => (r.ok ? r.blob() : Promise.reject())); } catch (e) { return speak(text, { profile }); }
+  if (mine !== token) return;
+  const url = URL.createObjectURL(data);
+  const el = new Audio(url);
+  el.preservesPitch = el.webkitPreservesPitch = el.mozPreservesPitch = true;
+  el.playbackRate = rate;
+  await new Promise(resolve => {
+    const done = () => { clearTimeout(timer); el.pause(); URL.revokeObjectURL(url); resolve(); };
+    const timer = setTimeout(done, (maxSeconds(text) / rate) * 1000 + 1500);
+    el.onended = el.onerror = done;
+    current = { stop: done };
+    el.play().catch(done);
+  });
+}
+
+// Play an already decoded buffer (a child's own recording) like a spoken line: it stops whatever is speaking.
+export async function playAudioBuffer(buf, limit = 30) {
+  stopSpeaking();
+  ++token;
+  if (buf) await playBuffer(buf, limit);
+}
+export function decodeAudio(bytes) {
+  const c = ac();
+  return new Promise((ok, fail) => c.decodeAudioData(bytes.slice(0), ok, fail));
+}
+export const audioContext = () => ac();
+
+// While the microphone records, iOS needs the play-and-record session; every tap would otherwise switch it back.
+let recordHold = false;
+export function holdRecordSession(on) {
+  recordHold = on;
+  try { if (navigator.audioSession) navigator.audioSession.type = on ? 'play-and-record' : 'playback'; } catch (e) {}
 }
 
 export function stopSpeaking() {
@@ -192,7 +253,7 @@ function ac() {
 let primedSpeech = false;
 export function unlockAudio(e) {
   // play through the silent switch, like a game would
-  if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback';
+  if (navigator.audioSession && !recordHold && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback';
   // only touchend / click may start audio on iOS: build the fresh context there and unlock it with a silent sound
   if (needFresh && ctx && (!e || e.type === 'touchend' || e.type === 'click')) {
     needFresh = false;
@@ -268,6 +329,10 @@ export const sfx = {
   crack() { tone(330, 0, 0.03, 'square', 0.035); tone(190, 0.03, 0.07, 'triangle', 0.09); tone(120, 0.07, 0.08, 'triangle', 0.06); },
   // a cracked block turning gold
   mend() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.07, 0.18, 'triangle', 0.07)); },
+  // your turn to speak (跟读): a soft rising two-note chime
+  turn() { tone(587, 0, 0.1, 'triangle', 0.08); tone(880, 0.1, 0.16, 'triangle', 0.08); },
+  // a listening check answered right: a small bell, no speech, so the story keeps flowing
+  ding() { tone(1046, 0, 0.12, 'triangle', 0.07); tone(1568, 0.08, 0.2, 'triangle', 0.05); },
   chest() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.09, 0.2, 'square', 0.06)); },
 };
 

@@ -514,5 +514,37 @@
   "queen_bee": {
     "zh": "蜂王",
     "prompt": "蜂王 (drawn in tools/art_draw.py)"
+  },
+  "zombie": {
+    "zh": "僵尸",
+    "prompt": "僵尸 (drawn in tools/art_draw.py)"
+  },
+  "boss_zombie_king": {
+    "zh": "僵尸王",
+    "prompt": "僵尸王 (drawn in tools/art_draw.py)"
+  },
+  "torch": {
+    "zh": "火把",
+    "prompt": "火把 (drawn in tools/art_draw.py)"
+  },
+  "spider": {
+    "zh": "蜘蛛",
+    "prompt": "蜘蛛 (drawn in tools/art_draw.py)"
+  },
+  "sun": {
+    "zh": "太阳",
+    "prompt": "太阳 (drawn in tools/art_draw.py)"
+  },
+  "sunset": {
+    "zh": "太阳下山",
+    "prompt": "太阳下山 (drawn in tools/art_draw.py)"
+  },
+  "diamond": {
+    "zh": "钻石",
+    "prompt": "钻石 (drawn in tools/art_draw.py)"
+  },
+  "horse_sleep": {
+    "zh": "睡着的马",
+    "prompt": "睡着的马 (drawn in tools/art_draw.py)"
   }
 }

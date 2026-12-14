@@ -51,11 +51,34 @@ def code_lines():
     return lines
 
 
+def flat(*values):
+    """say / after / hint may be lists: one clip per entry (English sentences get their own clip and voice)."""
+    out = []
+    for v in values:
+        if isinstance(v, (list, tuple)):
+            out += flat(*v)
+        elif v:
+            out.append(v)
+    return out
+
+
+def listen_lines(listen):
+    """The daily listening material (js/listen.js): story titles, pages, 跟读 sentences and their parts."""
+    out = []
+    for story in listen.get('stories', []):
+        out += [story.get('title')] + [p['text'] for p in story['pages']]
+    for sh in listen.get('shadow', []):
+        out += [sh['text'], *sh.get('build', [])]
+    return out
+
+
 def level_lines(level):
     out = [level.get('intro'), *level.get('speech', {}).values()]
+    out += listen_lines(level.get('listen') or {})
     for stage in level['stages']:
         for it in stage['items']:
-            out += [it.get('say'), it.get('after'), it.get('hint'), it.get('read'), (it.get('prompt') or {}).get('picSay')]
+            out += flat(it.get('say'), it.get('after'), it.get('hint'), it.get('read'), (it.get('prompt') or {}).get('picSay'))
+            out += flat(it.get('text'), it.get('heard'), it.get('build'))      # shadow / listenPick / oddWord (js/items/listen.js)
             out += it.get('strokes', []) + ([] if it.get('en') else it.get('pieces', []))
             if it.get('listen'):
                 out += [o if isinstance(o, str) else o.get('say') or o.get('text') for o in it['options']]
@@ -63,7 +86,7 @@ def level_lines(level):
                 out += [w for w in (re.sub(r"[^A-Za-z']", '', t).strip("'") for l in it['lines'] for t in l.split()) if w]
             # the new play types (js/items/play.js): bridge planks, homework lines to correct, ore blocks, words made
             for part in it.get('steps', []) + [l for l in it.get('lines', []) if isinstance(l, dict)] + it.get('blocks', []):
-                out += [part.get('say'), part.get('after'), part.get('hint'), part.get('ask')]
+                out += flat(part.get('say'), part.get('after'), part.get('hint'), part.get('ask'))
             if it['type'] == 'create':
                 out += it.get('words', [])
             if it['type'] in ('read', 'recite'):   # tapping a character says its pinyin

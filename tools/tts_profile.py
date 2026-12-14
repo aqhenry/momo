@@ -5,6 +5,7 @@ import hashlib
 import json
 import pathlib
 import subprocess
+import re
 import tempfile
 
 from tts_build import ROOT, AUDIO, code_lines, level_lines
@@ -12,15 +13,38 @@ from tts_check import check, too_long
 from tts_samples import api_key
 
 
+CJK = re.compile(r'[\u3400-\u9fff]')
+PINYIN = re.compile(r'[āáǎàōóǒòēéěèīíǐìūúǔùǖǘǚǜü]')
+BARE = re.compile(r'^[a-z]+$')          # a lone lowercase word could also be a pinyin syllable (a, ai, ...)
+
+
 def build(name):
     config = json.loads((ROOT / 'tools' / 'voices' / f'{name}.json').read_text())
+    # `english`: a native English voice for the plain-English lines of the levels it lists (listening, 跟读)
+    english = config.get('english')
     lines = code_lines()
+    others, en_lines = set(lines), set()
+    subject = {m['id']: m.get('subject', '') for m in json.loads((ROOT / 'levels' / 'index.json').read_text())}
     for level in config['levels']:
-        lines += level_lines(json.loads((ROOT / 'levels' / level / 'level.json').read_text()))
+        data = json.loads((ROOT / 'levels' / level / 'level.json').read_text())
+        got = level_lines(data)
+        lines += got
+        if english and level in english['levels']:
+            en_lines |= {t for t in got if t and not CJK.search(t) and not PINYIN.search(t) and re.search('[A-Za-z]', t)}
+        else:
+            # lines of Chinese / maths questions: a bare word there may be pinyin ("a", "ai") and keeps the teacher's voice
+            for stage in data['stages']:
+                if subject.get(level) != '英语' and not stage['id'].startswith('en'):
+                    others |= {t for t in level_lines({'stages': [stage]}) if t}
+    en_lines -= {t for t in others if BARE.match(t)}
     lines = list(dict.fromkeys(t for t in lines if t and t.strip()))
-    ids = {t: hashlib.sha1(json.dumps([config['model'], config['voice'], config['instructions'],
-                                     config.get('pronunciation', {}).get(t, t)], ensure_ascii=False).encode()).hexdigest()[:16]
-           for t in lines}
+    voice_of = lambda t: english if t in en_lines else config
+
+    def clip_id(t):
+        v = voice_of(t)
+        spoken = t if v is english else config.get('pronunciation', {}).get(t, t)
+        return hashlib.sha1(json.dumps([v['model'], v['voice'], v.get('instructions', ''), spoken], ensure_ascii=False).encode()).hexdigest()[:16]
+    ids = {t: clip_id(t) for t in lines}
     cache = ROOT / '.cache' / 'tts-profiles'
     cache.mkdir(parents=True, exist_ok=True)
     lock = (cache.parent / 'tts-build.lock').open('w')
@@ -43,8 +67,9 @@ def build(name):
             raw = pathlib.Path(tmp) / 'clip.mp3'
             headers = pathlib.Path(tmp) / 'headers'
             for attempt in range(1, 4):
-                body = {k: config[k] for k in ('model', 'voice', 'instructions')}
-                body.update(input=config.get('pronunciation', {}).get(text, text), response_format='mp3')
+                v = voice_of(text)
+                body = {k: v[k] for k in ('model', 'voice', 'instructions') if v.get(k)}
+                body.update(input=text if v is english else config.get('pronunciation', {}).get(text, text), response_format='mp3')
                 p = subprocess.run(['curl', '-sS', '--max-time', '180', '-D', str(headers), '-o', str(raw),
                                     '-w', '%{http_code}', 'https://openrouter.ai/api/v1/audio/speech',
                                     '-H', f'Authorization: Bearer {key}', '-H', 'Content-Type: application/json',

@@ -163,11 +163,22 @@ export const BLOCKS = {
   bunting_block:    { name: '彩旗方块', rarity: 2, set: 'sports' },
   scoreboard_block: { name: '记分牌方块', rarity: 2, set: 'sports' },
   gold_medal:       { name: '金牌方块', rarity: 4, obtain: 'achieve', glow: true },
+  // 方块之夜 (英语: 长句子磨耳朵, 农场之夜 / 我的镐子 stories)
+  stable_planks:    { name: '马厩木板', rarity: 1, set: 'night' },
+  saddle_block:     { name: '马鞍方块', rarity: 1, set: 'night' },
+  night_sky_block:  { name: '夜空方块', rarity: 2, set: 'night' },
+  moon_lamp:        { name: '月光灯', rarity: 2, set: 'night', glow: true },
+  horseshoe_block:  { name: '马蹄铁方块', rarity: 3, obtain: 'achieve' },
   // daily dungeon check-in streaks (js/battle.js)
   campfire_block:   { name: '篝火方块', rarity: 2, obtain: 'achieve', glow: true },
   lantern_block:    { name: '灯笼方块', rarity: 3, obtain: 'achieve', glow: true },
   meteor_block:     { name: '流星方块', rarity: 3, obtain: 'achieve', glow: true },
   aurora_block:     { name: '极光方块', rarity: 4, obtain: 'achieve', glow: true },
+  // 每日磨耳朵 check-in streaks (js/listen.js)
+  music_box_block:  { name: '音乐盒方块', rarity: 2, obtain: 'achieve' },
+  echo_shell_block: { name: '海螺方块', rarity: 3, obtain: 'achieve' },
+  gramophone_block: { name: '留声机方块', rarity: 3, obtain: 'achieve' },
+  golden_horn_block:{ name: '金喇叭方块', rarity: 4, obtain: 'achieve', glow: true },
   // adventure boss trophies (js/battle.js buildBoss): a banner per adventure, given the first time its boss is beaten
   trophy_jqx:       { name: '秘境旗帜', rarity: 3, obtain: 'achieve' },
   trophy_mine:      { name: '矿洞旗帜', rarity: 3, obtain: 'achieve' },
@@ -180,6 +191,7 @@ export const BLOCKS = {
   trophy_paint:     { name: '画家旗帜', rarity: 3, obtain: 'achieve' },
   trophy_giant:     { name: '巨人旗帜', rarity: 3, obtain: 'achieve' },
   trophy_sports:    { name: '运动会旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_night:     { name: '夜晚旗帜', rarity: 3, obtain: 'achieve' },
 };
 
 // blocks of a rarity that can drop in an adventure using `set` (base blocks always can)
@@ -714,6 +726,50 @@ Object.assign(PAINT, {
     const band = Math.sin(x * 0.7) * 2 + y;
     px(x, y, band < 5 ? '#2a1a5a' : band < 8 ? '#5ad8a0' : band < 10 ? '#5ab0e8' : band < 12 ? '#b06ae0' : '#1a1a3a');
   }),
+  stable_planks: (px, r) => each((x, y) => {
+    const seam = x % 4 === 0, nail = (x % 4 === 2) && (y === 2 || y === 13);
+    px(x, y, nail ? '#c8c8d0' : seam ? '#4a2a14' : shade([122, 74, 40], 0.86 + ((x >> 2) * 7 % 5) * 0.04 + r() * 0.08));
+  }),
+  saddle_block: (px, r) => each((x, y) => {
+    const stitch = (x === 2 || x === 13 || y === 2 || y === 13) && (x + y) % 2 === 0 && x > 1 && x < 14 && y > 1 && y < 14;
+    const buckle = x >= 6 && x <= 9 && y >= 6 && y <= 9 && !(x >= 7 && x <= 8 && y >= 7 && y <= 8);
+    px(x, y, buckle ? '#ffcf30' : stitch ? '#f2d8a8' : shade([150, 70, 40], edgeK(x, y) * (0.9 + r() * 0.12)));
+  }),
+  night_sky_block: (px, r) => each((x, y) => {
+    const star = r() < 0.06, big = (x === 4 && y === 4) || (x === 11 && y === 9);
+    px(x, y, big ? '#fff6c8' : star ? '#c8d8ff' : shade([24, 30, 70], 0.85 + y * 0.02 + r() * 0.08));
+  }),
+  moon_lamp: px => each((x, y) => {
+    const frame = x < 2 || x > 13 || y < 2 || y > 13;
+    const moon = Math.hypot(x - 7.5, y - 7.5) < 4.5 && Math.hypot(x - 9.5, y - 6) > 3.6;
+    px(x, y, frame ? (x + y) % 3 === 0 ? '#3a3a52' : '#2a2a40' : moon ? '#fff2a0' : '#3a4a8a');
+  }),
+  horseshoe_block: (px, r) => each((x, y) => {
+    const d = Math.hypot(x - 7.5, y - 6.5);
+    const shoe = (d < 6 && d > 3.2 && y < 9) || (y >= 9 && y <= 13 && ((x >= 2 && x <= 4) || (x >= 11 && x <= 13)));
+    const hole = shoe && ((x === 3 && (y === 10 || y === 12)) || (x === 12 && (y === 10 || y === 12)));
+    px(x, y, hole ? '#2a2a30' : shoe ? shade([190, 196, 210], 0.9 + r() * 0.15) : shade([110, 160, 90], 0.9 + r() * 0.12));
+  }),
+  music_box_block: (px, r) => each((x, y) => {
+    const lid = y < 4, comb = y >= 7 && y <= 11 && x >= 3 && x <= 12 && x % 2 === 1;
+    const note = (x === 11 && y >= 1 && y <= 2) || (x === 10 && y === 2);
+    px(x, y, note ? '#ffd23a' : lid ? shade([170, 100, 50], 0.95 + r() * 0.1) : comb ? '#ffe680' : y === 4 ? '#5a3a1e' : shade([140, 80, 40], edgeK(x, y) * (0.9 + r() * 0.1)));
+  }),
+  echo_shell_block: px => each((x, y) => {
+    const a = Math.atan2(y - 8, x - 8), d = Math.hypot(x - 8, y - 8);
+    const spiral = Math.abs(((d - a * 1.1) % 3.2 + 3.2) % 3.2 - 1.6) < 0.6 && d < 7;
+    px(x, y, d >= 7 ? '#2a6a9a' : spiral ? '#e88a8a' : '#ffd8c8');
+  }),
+  gramophone_block: px => each((x, y) => {
+    const bell = Math.hypot(x - 10, y - 5) < 5, inner = Math.hypot(x - 10, y - 5) < 2.5;
+    const box = y >= 11, arm = x >= 4 && x <= 5 && y >= 6 && y < 11;
+    px(x, y, inner ? '#7a5a10' : bell ? '#ffcf30' : arm ? '#c98a18' : box ? (y === 11 ? '#5a3a1e' : '#8a5a2e') : '#2a2a40');
+  }),
+  golden_horn_block: px => each((x, y) => {
+    const horn = y >= 5 && y <= 11 && x >= 2 && Math.abs(y - 8) <= 1 + (x - 2) * 0.35;
+    const mouth = x >= 12 && Math.abs(y - 8) <= 5;
+    px(x, y, horn || mouth ? (x + y) % 5 === 0 ? '#fff4a0' : '#ffcf30' : '#5a2a8a');
+  }),
   // boss trophy banners: a cloth banner on a dark frame with the adventure's colours and emblem
   trophy_jqx: px => bannerOf(px, '#3a9a4a', '#ffd23a', 'diamond'),
   trophy_mine: px => bannerOf(px, '#5a5f68', '#ff8a20', 'cross'),
@@ -726,6 +782,7 @@ Object.assign(PAINT, {
   trophy_paint: px => bannerOf(px, '#f4f0e8', '#e0303a', 'dots'),
   trophy_giant: px => bannerOf(px, '#2f62b0', '#ffc030', 'hive'),
   trophy_sports: px => bannerOf(px, '#d6343a', '#ffffff', 'star'),
+  trophy_night: px => bannerOf(px, '#1f2a5a', '#ffe680', 'circle'),
   crown_block: px => each((x, y) => {
     const edge = x === 0 || y === 0 || x === 15 || y === 15;
     const band = y >= 9 && y <= 12 && x >= 2 && x <= 13;

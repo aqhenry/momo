@@ -117,6 +117,12 @@ export const ACHIEVEMENTS = [
   { id: 'boss-yuwen-snow', block: 'trophy_paint', title: '打败雪地小画家的大怪物' },
   { id: 'boss-english-giant', block: 'trophy_giant', title: '打败饥饿的巨人' },
   { id: 'boss-math-u4', block: 'trophy_sports', title: '打败森林运动会的大怪物' },
+  { id: 'boss-english-mc', block: 'trophy_night', title: '打败方块之夜的僵尸王' },
+  { id: 'mc-all', block: 'horseshoe_block', title: '方块之夜：完成全部关卡' },
+  { id: 'listen-3', block: 'music_box_block', title: '每日磨耳朵连续打卡 3 天' },
+  { id: 'listen-7', block: 'echo_shell_block', title: '每日磨耳朵连续打卡 7 天' },
+  { id: 'listen-14', block: 'gramophone_block', title: '每日磨耳朵连续打卡 14 天' },
+  { id: 'listen-30', block: 'golden_horn_block', title: '每日磨耳朵连续打卡 30 天' },
 ];
 
 const stagesDone = s => Object.values(s.progress).reduce((a, lv) => a + Object.values(lv).filter(x => x.done).length, 0);
@@ -131,6 +137,7 @@ export const TROPHIES = [
   { id: 'fish', name: '钓鱼高手', sprite: 'fish_item', tiers: [3, 10, 25], value: s => s.stats.fished || 0 },
   { id: 'achieve', name: '成就猎人', sprite: 'star', tiers: [1, 3, 6], value: s => Object.keys(s.achievements).length },
   // growth mode: questions he put right himself after a mistake (cracked blocks turned gold)
+  { id: 'listen', name: '磨耳朵达人', sprite: 'disc', tiers: [60, 300, 1200], value: s => Math.floor((s.listen?.total || 0) / 60) },
   { id: 'fixed', name: '错题克星', sprite: 'ingot_gold', tiers: [5, 20, 50], value: s => s.stats.fixed || 0 },
 ];
 const TIER_NAMES = ['铜', '银', '金'];

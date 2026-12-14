@@ -979,6 +979,108 @@ def queen_bee():
     return p.finish()
 
 
+# ---------- 方块之夜 (english-mc): a block-world night on the farm and in the mine ----------
+def zombie_body(p, skin='#7fae6a', shirt='#8a5a3a', pants='#5a4a8a', arms=True):
+    # a friendly-looking generic zombie: grey-green skin, torn brown shirt, arms forward
+    p.rect((10, 25, 14, 31), pants); p.rect((17, 25, 21, 31), pants)
+    p.rect((9, 14, 22, 26), shirt)
+    p.px([(10, 25), (13, 24), (19, 25)], '#%02x%02x%02x' % shade(hexc(shirt), 0.7)[:3])                   # torn hem
+    if arms:
+        p.rect((22, 15, 30, 18), skin); p.rect((1, 15, 9, 18), skin)                # arms reaching forward
+    p.rect((9, 2, 22, 14), skin)
+    p.rect((11, 6, 13, 8), '#1d1a22', bevel=False); p.rect((18, 6, 20, 8), '#1d1a22', bevel=False)
+    p.px([(12, 7), (19, 7)], '#ff5a4a')
+    p.rect((13, 10, 18, 11), '#3f5a32', bevel=False)
+    p.px([(10, 3), (15, 3), (20, 4)], '#%02x%02x%02x' % shade(hexc(skin), 0.75)[:3])
+
+
+@pic
+def zombie():
+    p = Pic()
+    zombie_body(p)
+    return p.finish()
+
+
+@pic
+def boss_zombie_king():
+    # 僵尸王 (english-mc boss): a big zombie with a crown and a cape
+    p = Pic()
+    p.poly([(7, 13), (24, 13), (28, 31), (3, 31)], '#7a2a5a')                       # cape
+    zombie_body(p, skin='#6f9e5a', shirt='#5a3a2a', pants='#3a3a6a')
+    crown(p, 9, 0, 13)
+    return p.finish()
+
+
+@pic
+def torch():
+    p = Pic()
+    p.rect((14, 13, 17, 30), '#8a5a2e')
+    p.rect((13, 11, 18, 14), '#5a3a1e')
+    p.layer(lambda d, c: d.polygon([(15, 0), (20, 6), (19, 11), (12, 11), (11, 6)], fill=c), '#ff9a2a')
+    p.layer(lambda d, c: d.polygon([(15, 4), (18, 8), (17, 11), (14, 11), (13, 8)], fill=c), '#ffe25a', bevel=False)
+    p.px([(9, 3), (22, 5), (21, 1)], '#ffd23a')                                     # sparks
+    return p.finish()
+
+
+@pic
+def spider():
+    p = Pic()
+    for y, dy in ((12, -4), (16, -1), (20, 2), (24, 5)):
+        p.line([(10, y), (5, y + dy), (2, y + dy + 4)], '#2a2228', width=2)
+        p.line([(21, y), (26, y + dy), (29, y + dy + 4)], '#2a2228', width=2)
+    p.ellipse((9, 11, 22, 28), '#3a3036')
+    p.ellipse((11, 5, 20, 14), '#4a3e44')
+    p.px([(12, 8), (13, 8), (18, 8), (19, 8), (14, 10), (17, 10)], '#ff3a3a')
+    return p.finish()
+
+
+@pic
+def sun():
+    p = Pic()
+    for a in range(8):
+        import math
+        x, y = 16 + 13 * math.cos(a * math.pi / 4), 16 + 13 * math.sin(a * math.pi / 4)
+        p.rect((round(x) - 2, round(y) - 2, round(x) + 1, round(y) + 1), '#ffb02a')
+    p.ellipse((7, 7, 25, 25), '#ffd23a')
+    p.ellipse((10, 10, 17, 15), '#fff0a0', bevel=False)
+    return p.finish()
+
+
+@pic
+def sunset():
+    # the sun going down behind a hill
+    p = Pic()
+    p.layer(lambda d, c: d.pieslice((4, 8, 28, 32), 180, 360, fill=c), '#ff8a3a')
+    p.rect((4, 18, 27, 19), '#ffb05a', bevel=False)
+    p.rect((0, 20, 31, 31), '#4a8a3a')
+    p.layer(lambda d, c: d.ellipse((-8, 18, 14, 34), fill=c), '#5a9a44')
+    p.px([(2, 6), (29, 9), (25, 3)], '#ffcf8a')
+    return p.finish()
+
+
+@pic
+def diamond():
+    p = Pic()
+    p.poly([(6, 11), (11, 5), (21, 5), (26, 11), (16, 28)], '#5ee0e8')
+    p.poly([(6, 11), (26, 11), (16, 28)], '#3ab8d0')
+    p.poly([(11, 11), (21, 11), (16, 24)], '#8af0f4', bevel=False)
+    p.px([(12, 7), (13, 7), (14, 6)], '#ffffff')
+    return p.finish()
+
+
+@pic
+def horse_sleep():
+    # the library horse lying down asleep, eyes closed, with a little "z z"
+    img = strip_outline(library('horse').copy())
+    lying = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
+    lying.alpha_composite(img.crop((0, 0, SIZE, 24)), (0, 8))       # cut the legs off: lying in the straw
+    p = Pic(lying)
+    p.rect((1, 28, 30, 31), '#e8c85a')                                # straw
+    p.px([(4, 29), (9, 30), (15, 29), (22, 30), (27, 29)], '#c8a03a')
+    p.line([(22, 3), (25, 3), (22, 6), (25, 6)], '#3f6fd0')
+    p.line([(27, 0), (29, 0), (27, 2), (29, 2)], '#3f6fd0')
+    return p.finish()
+
 def main():
     names = sys.argv[1:] or [n for n in DRAW if not (ART / f'{n}.png').exists()]
     for n in names:

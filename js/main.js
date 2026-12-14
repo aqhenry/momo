@@ -1,6 +1,6 @@
 import { h, wait, stageItems, fitItem, autoFit } from './ui.js';
 import { store } from './store.js';
-import { speak, stopSpeaking, preload, warmCache, clipIds, voiceMap, sfx, praise, retry } from './audio.js';
+import { speak, speakSlow, stopSpeaking, preload, warmCache, clipIds, voiceMap, sfx, praise, retry } from './audio.js';
 import { buildDaily, battleUI, finishDaily, showBattleReward, doneToday, weekDots, today, BOSS, buildBoss, finishBoss, hasBoss, bossArt, bossName, bossUnlocked } from './battle.js';
 import { S, PRAISE, FIXED, stageDone, fixedSummary } from './phrases.js';
 import { brickEl } from './growth.js';
@@ -24,6 +24,10 @@ import { renderPointRead } from './items/english.js';
 import { renderCalc, renderCraft, renderPattern, renderFour } from './items/math.js';
 import { render as renderMathExplore } from './items/math-explore.js';
 import { renderBridge, renderTeacher, renderCreate, renderMine } from './items/play.js';
+import { renderShadow, renderListenPick, renderOddWord } from './items/listen.js';
+import { screenListen, listenedToday, listenDoneToday, listenState, listenDots, GOAL } from './listen.js';
+import { listTakes, takeBuffer, micAvailable, micDenied } from './mic.js';
+import { playAudioBuffer } from './audio.js';
 import { renderHunt, renderLab, renderDictation, mountPaper } from './items/pinyin-challenge.js';
 
 const ITEM_TYPES = {
@@ -48,6 +52,9 @@ const ITEM_TYPES = {
   teacher: renderTeacher,
   create: renderCreate,
   mine: renderMine,
+  shadow: renderShadow,
+  listenPick: renderListenPick,
+  oddWord: renderOddWord,
 };
 
 const app = document.getElementById('app');
@@ -111,6 +118,7 @@ async function route() {
   try {
     if (name === 'level') await screenLevel(a);
     else if (name === 'battle') await screenBattle();
+    else if (name === 'listen') await screenListen(app, { loadIndex, loadLevel, go, topBar, backBtn });
     else if (name === 'boss') await screenBoss(a);
     else if (name === 'play') await screenPlay(a, b);
     else if (name === 'build') await screenBuild();
@@ -187,6 +195,12 @@ async function screenHome() {
               h('div.daily-sub', spriteEl('flame'), doneToday() ? `今天完成了 · 连续 ${store.state.daily.streak} 天` : `连续 ${store.state.daily?.streak || 0} 天`),
               h('div.week-dots', weekDots())),
             doneToday() ? h('span.daily-check', spriteEl('check')) : h('span.alert-dot', '!')),
+          h(`button.mc-btn.daily-btn.listen-btn${listenDoneToday() ? '.done' : ''}`, { onclick: () => { sfx.tap(); go(`#/listen/${Date.now()}`); } },
+            h('div.listen-ear', spriteEl('ear')),
+            h('div.daily-text', h('div.daily-title', '每日磨耳朵'),
+              h('div.daily-sub', spriteEl('ear'), listenDoneToday() ? `完成 · 连续 ${listenState().streak} 天` : `今天 ${Math.floor(listenedToday() / 60)}/${GOAL / 60} 分钟`),
+              h('div.week-dots', listenDots())),
+            listenDoneToday() ? h('span.daily-check', spriteEl('check')) : h('span.alert-dot', '!')),
           latest ? h('button.mc-btn.big.go', { onclick: () => { sfx.tap(); go(`#/level/${latest.id}`); } }, '开始冒险') : null,
           h('div.mc-panel',
             h('div.build-preview', preview.map(t => iconEl(t))),
@@ -402,7 +416,7 @@ async function screenPlay(levelId, stageId, opts = {}) {
     const speech = { ...level.speech, ...src.speech };
     const snd = src.toneSounds && current.sound ? `♪${current.sound}` : null;
     const pre = ui?.show(i);            // a new monster (or the boss) arriving
-    current._ask = [current.say, snd, snd];
+    current._ask = [current.say, snd, snd].flat(3);
     const ctx = {
       practice,
       challenge,
@@ -412,6 +426,9 @@ async function screenPlay(levelId, stageId, opts = {}) {
       toneSounds: !!src.toneSounds,
       speech,
       say: (t, fallback) => say(t, { fallback }),
+      slow: t => speakSlow(t, { profile: level.audioProfile }),
+      profile: level.audioProfile,
+      levelId: current._key ? current._key.split('/').slice(0, 2).join('/') : levelId,
       // a slip that is not an answer (tapping ahead while point-reading, repeating an equation): a gentle hint, no heart
       nudge(hint) {
         if (solved) return;
@@ -422,7 +439,7 @@ async function screenPlay(levelId, stageId, opts = {}) {
         if (solved) return;
         attempts++; since++;
         q.attempts = attempts;
-        mistakes.push({ q: current.q || current.say, got: String(got ?? '') });
+        mistakes.push({ q: current.q || [current.say].flat(3).join(' '), got: String(got ?? '') });
         if (growth) {
           // the block cracks a little more; no buzzer, no hearts, a short visible pause
           bricks[i] = { s: 'crack', c: Math.min(3, attempts) };
@@ -634,7 +651,7 @@ function itemTexts(it) {
   const opts = (it.options || []).map(o => (typeof o === 'string' ? o : o.say || o.text));
   // the new play types' own lines (js/items/play.js): bridge planks, homework lines to correct, words to make
   const parts = [...(it.steps || []), ...(it.lines || []).filter(l => typeof l === 'object'), ...(it.blocks || [])].flatMap(p => [p.say, p.after, p.hint, p.ask]);
-  return [it.say, it.after, it.hint, it.prompt?.picSay, it.read, it.sound && `♪${it.sound}`, ...(it.strokes || []), ...(it.pieces || []), ...opts, ...parts, ...(it.words || []), ...PRAISE, ...FIXED];
+  return [it.say, it.after, it.hint, it.text, it.heard, ...(it.build || []), it.prompt?.picSay, it.read, it.sound && `♪${it.sound}`, ...(it.strokes || []), ...(it.pieces || []), ...opts, ...parts, ...(it.words || []), ...PRAISE, ...FIXED];
 }
 
 // How many wrong tries a question gets in challenge mode before its answer is shown. A choice never gets
@@ -642,7 +659,9 @@ function itemTexts(it) {
 // In growth mode the answer is shown and the question done again, so a choice may use its second try.
 // A bridge never shows its answer: each plank's wrong options simply grey out.
 function triesFor(it, growth = false) {
-  if (it.type === 'bridge') return Infinity;
+  if (it.type === 'bridge' || it.type === 'shadow') return Infinity;
+  if (it.type === 'listenPick') return growth ? Math.min(2, it.options.length - 1) : Math.max(1, Math.min(2, it.options.length - 2));
+  if (it.type === 'oddWord') return 3;
   if (it.type === 'choice') return growth ? Math.min(2, it.options.length - 1) : Math.max(1, Math.min(2, it.options.length - 2));
   if (it.type === 'teacher') return 4;
   if (['letterHunt', 'dictation', 'pointRead', 'order', 'four', 'mine', 'create'].includes(it.type)) return 3;
@@ -797,6 +816,7 @@ async function screenParent() {
       rows,
       h('button.mc-btn.small', { onclick: () => { if (confirm('清空这个任务的进度？')) { store.resetLevel(lv.id); route(); } } }, '重置这个任务')));
   }
+  box.append(await listenReport());
   box.append(h('div.mc-panel',
     h('h2', '方块'),
     h('div', `背包 ${invCount()} 个，累计获得 ${store.state.totalBlocks} 个；经验等级 ${levelOf(store.state.xp || 0).level}（共 ${store.state.xp || 0} 点经验）`),
@@ -809,6 +829,36 @@ async function screenParent() {
       h('button.mc-btn.small', { onclick: () => go('#/level/demo-growth') }, '新玩法试玩'),
       h('button.mc-btn.small.danger', { onclick: () => { if (confirm('清空所有进度、方块和建造？不能恢复。')) { store.resetAll(); route(); } } }, '清空全部数据'))));
   app.append(h('div.screen', topBar(backBtn('#/'), h('div.plate', '家长页面'), ''), box));
+}
+
+// 每日磨耳朵 for the parent: minutes and picture checks per day, and his 跟读 recordings (kept 14 days on this iPad)
+async function listenReport() {
+  const d = listenState(), t = today();
+  const days = Array.from({ length: 7 }, (_, k) => {
+    const dt = new Date((t - k) * 864e5);
+    const key = `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+    const c = d.checks[key];
+    return h('div.p-listen-day', h('span', `${dt.getUTCMonth() + 1}/${dt.getUTCDate()}`),
+      h('div.p-listen-bar', h('div', { style: { width: `${Math.min(100, ((d.days[key] || 0) / GOAL) * 100)}%` } })),
+      h('span', `${Math.round((d.days[key] || 0) / 60)} 分钟${d.done[key] ? ' ✓' : ''}`),
+      h('span.p-stat', c ? `听句选图 ${c.right}/${c.n} 一次选对` : ''));
+  });
+  const takes = (await listTakes()).slice(0, 60);
+  const byDay = {};
+  for (const tk of takes) (byDay[new Date(tk.at).toLocaleDateString('zh-CN')] ||= []).push(tk);
+  const rec = Object.entries(byDay).map(([day, list]) => h('div.p-takes', h('div.p-head', day),
+    list.map(tk => h('div.p-take',
+      h('button.mc-btn.small', { onclick: async () => { const b = await takeBuffer(tk).catch(() => null); if (b) playAudioBuffer(b); } }, '▶'),
+      h('button.mc-btn.small', { onclick: () => speak(tk.text, { profile: 'jqx-b' }) }, '原声'),
+      h('span.p-take-text', tk.text),
+      h('span.p-stat', '★'.repeat(tk.tier) + '☆'.repeat(3 - tk.tier))))));
+  return h('div.mc-panel.p-level',
+    h('h2', '每日磨耳朵'),
+    h('div.p-note', `每天 10 分钟：听故事（每个词读到时亮起）→ 再听一遍，每页选出对的图（看他是否在听）→ 长句子跟读（从句尾一段段加长，录下他的声音）。只有屏幕开着、并且他在回应时才计时：一句话之后 25 秒没有选图，就暂停计时。累计 ${Math.round(d.total / 60)} 分钟，连续打卡 ${d.streak} 天（最长 ${d.best} 天）。`),
+    h('div.p-note', `跟读检测只看他有没有开口、说了多长、音节和节奏像不像原声，用来鼓励（一到三颗星），不判对错、不打发音分。录音只存在这台 iPad 上，14 天后自动删除。麦克风：${micAvailable() ? (micDenied() ? '被拒绝了，请在 设置 → Safari / 网站设置 里允许麦克风' : '可以使用（第一次会询问是否允许）') : '这个地址不能用麦克风（需要正式的 https 网址），跟读时改为跟着说再点勾'}。`),
+    days,
+    takes.length ? h('h3', '跟读录音') : null,
+    rec);
 }
 
 // ---------- boot ----------
