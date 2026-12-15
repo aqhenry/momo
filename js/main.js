@@ -23,6 +23,7 @@ import { renderRead, renderTap, renderRecite } from './items/text.js';
 import { renderPointRead } from './items/english.js';
 import { renderCalc, renderCraft, renderPattern, renderFour } from './items/math.js';
 import { render as renderMathExplore } from './items/math-explore.js';
+import { renderClock } from './items/clock.js';
 import { renderBridge, renderTeacher, renderCreate, renderMine } from './items/play.js';
 import { renderShadow, renderListenPick, renderOddWord } from './items/listen.js';
 import { screenListen, listenedToday, listenDoneToday, listenState, listenDots, listenPacks, packProgress, KNOW, GOAL } from './listen.js';
@@ -55,6 +56,7 @@ const ITEM_TYPES = {
   shadow: renderShadow,
   listenPick: renderListenPick,
   oddWord: renderOddWord,
+  clock: renderClock,
 };
 
 const app = document.getElementById('app');
@@ -594,9 +596,13 @@ async function screenPlay(levelId, stageId, opts = {}) {
       if (explainGrowth && i === 0) { say([S.growIntro, ...current._ask]); return; }
       if (run && i === startAt) { say([S.growResume, pre, ...current._ask]); return; }
       if (current._redo && !items[i - 1]?._redo) { say([S.redo, ...current._ask]); return; }
-      const guide = kid && (i === 0 || items[i - 1].type !== current.type)
+      const prev = items[i - 1];
+      const guide = kid && (i === 0 || prev.type !== current.type || (current.type === 'clock' && prev.mode !== current.mode))
         ? current.type === 'dictation' ? speech.letters : current.type === 'pinyinLab' ? speech.labGuide
-          : src.inputMode === 'write' && (i === 0 || items[i - 1]._src !== src) && ['calc', 'craft'].includes(current.type) ? speech.write : null
+          : current.type === 'clock' && current.mode === 'set' ? S.clockSetGuide
+          : current.type === 'clock' && current.mode === 'turn' ? S.clockTurnGuide
+          : src.inputMode === 'write' && current.type === 'clock' && current.mode === 'write' ? speech.write
+          : src.inputMode === 'write' && (i === 0 || prev._src !== src) && ['calc', 'craft'].includes(current.type) ? speech.write : null
         : null;
       say([pre, ...current._ask, guide]);
     }, 350);
@@ -659,7 +665,8 @@ function itemTexts(it) {
 // In growth mode the answer is shown and the question done again, so a choice may use its second try.
 // A bridge never shows its answer: each plank's wrong options simply grey out.
 function triesFor(it, growth = false) {
-  if (it.type === 'bridge' || it.type === 'shadow') return Infinity;
+  if (it.type === 'bridge' || it.type === 'shadow' || (it.type === 'clock' && it.mode === 'turn')) return Infinity;
+  if (it.type === 'clock' && it.mode === 'hand') return 1;      // two hands: a second try would be a giveaway
   if (it.type === 'listenPick') return growth ? Math.min(2, it.options.length - 1) : Math.max(1, Math.min(2, it.options.length - 2));
   if (it.type === 'oddWord') return 3;
   if (it.type === 'choice') return growth ? Math.min(2, it.options.length - 1) : Math.max(1, Math.min(2, it.options.length - 2));

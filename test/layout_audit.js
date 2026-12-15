@@ -36,6 +36,7 @@ export function measure(panel = document.querySelector('.play-panel')) {
   if (vert > 2) out.push({ what: 'needs scrolling (bottom hidden)', px: vert });
   let worst = null;
   for (const el of body.querySelectorAll('*')) {
+    if (el.ownerSVGElement?.dataset.crop) continue;      // a close-up picture shows only part of its drawing on purpose
     const r = el.getBoundingClientRect();
     if (r.width < 2 || r.height < 2 || getComputedStyle(el).visibility === 'hidden') continue;
     const box = clipBox(el, panel);

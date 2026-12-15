@@ -22,9 +22,9 @@ export const MOBS = ['mob_slime', 'mob_mushroom', 'mob_ghost', 'mob_bat', 'mob_g
 const MOB_NAMES = { mob_slime: '史莱姆', mob_mushroom: '蘑菇怪', mob_ghost: '小幽灵', mob_bat: '蝙蝠', mob_golem: '石头人', boss_slime_king: '史莱姆国王', boss_golem_king: '石头巨人王', boss_ink_squid: '墨水乌贼王', giant: '饥饿的巨人', boss_zombie_king: '僵尸王' };
 export const BOSS = 'boss_slime_king';
 const PROFILE = 'jqx-b';
-const QUIZ = new Set(['choice', 'calc', 'dictation', 'stroke', 'pinyinLab', 'letterHunt', 'order', 'blend', 'spell', 'craft', 'pattern', 'mathExplore', 'tapText', 'teacher', 'create', 'mine', 'listenPick', 'oddWord']);
-const CAPS = { stroke: 1, dictation: 2, letterHunt: 1, order: 1, mathExplore: 1, tapText: 1, pinyinLab: 2, teacher: 1, create: 1, mine: 1, listenPick: 2, oddWord: 1 };
-const HARD = new Set(['dictation', 'stroke', 'pinyinLab', 'order', 'spell', 'mathExplore', 'teacher', 'create', 'oddWord']);
+const QUIZ = new Set(['choice', 'calc', 'dictation', 'stroke', 'pinyinLab', 'letterHunt', 'order', 'blend', 'spell', 'craft', 'pattern', 'mathExplore', 'tapText', 'teacher', 'create', 'mine', 'listenPick', 'oddWord', 'clock']);
+const CAPS = { clock: 2, stroke: 1, dictation: 2, letterHunt: 1, order: 1, mathExplore: 1, tapText: 1, pinyinLab: 2, teacher: 1, create: 1, mine: 1, listenPick: 2, oddWord: 1 };
+const HARD = new Set(['clock', 'dictation', 'stroke', 'pinyinLab', 'order', 'spell', 'mathExplore', 'teacher', 'create', 'oddWord']);
 const PLAN = { 语文: 2, 数学: 2, 英语: 2 };   // regular questions per subject (one maths question is freshly generated)
 const BOSS_HP = 3, MOB_HP = 2;
 const STREAK_BLOCKS = [[3, 'streak-3', 'campfire_block'], [7, 'streak-7', 'lantern_block'], [14, 'streak-14', 'meteor_block'], [30, 'streak-30', 'aurora_block']];
@@ -55,6 +55,7 @@ function questionsOf(level, meta, profile, recency = 1) {
   const out = [];
   level.stages.forEach(stage => stage.items.forEach((it, i) => {
     if (!QUIZ.has(it.type) || !has(it.say) || !has(it.after)) return;
+    if (it.type === 'clock' && it.mode === 'turn') return;     // a demonstration, not a question
     out.push({ it, key: `${level.id}/${stage.id}/${i}`, stage: stage.id, subject: subjectOf(meta, stage), recency, src });
   }));
   return out;

@@ -550,5 +550,9 @@
   "pond": {
     "zh": "池塘",
     "prompt": "池塘 (drawn in tools/art_draw.py)"
+  },
+  "bed": {
+    "zh": "睡觉",
+    "prompt": "睡觉 (drawn in tools/art_draw.py)"
   }
 }

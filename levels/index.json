@@ -1,5 +1,16 @@
 [
   {
+    "id": "math-clock",
+    "chapter": 15,
+    "subject": "数学",
+    "title": "钟楼修理师",
+    "subtitle": "认识钟表 · 整时和半时 · 我说你拨、我拨你说、记录时间",
+    "date": "2026-12-15",
+    "block": "tower_clock",
+    "path": "levels/math-clock/level.json",
+    "audioProfile": "jqx-b"
+  },
+  {
     "id": "english-mc",
     "chapter": 14,
     "subject": "英语",

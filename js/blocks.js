@@ -169,6 +169,12 @@ export const BLOCKS = {
   night_sky_block:  { name: '夜空方块', rarity: 2, set: 'night' },
   moon_lamp:        { name: '月光灯', rarity: 2, set: 'night', glow: true },
   horseshoe_block:  { name: '马蹄铁方块', rarity: 3, obtain: 'achieve' },
+  // 钟楼修理师 (数学: 认识钟表 整时和半时)
+  gear_block:       { name: '齿轮方块', rarity: 1, set: 'clock' },
+  bell_block:       { name: '铜钟方块', rarity: 1, set: 'clock' },
+  hourglass_block:  { name: '沙漏方块', rarity: 2, set: 'clock' },
+  sundial_block:    { name: '日晷方块', rarity: 2, set: 'clock' },
+  tower_clock:      { name: '钟楼大钟', rarity: 3, obtain: 'achieve', glow: true },
   // daily dungeon check-in streaks (js/battle.js)
   campfire_block:   { name: '篝火方块', rarity: 2, obtain: 'achieve', glow: true },
   lantern_block:    { name: '灯笼方块', rarity: 3, obtain: 'achieve', glow: true },
@@ -192,6 +198,7 @@ export const BLOCKS = {
   trophy_giant:     { name: '巨人旗帜', rarity: 3, obtain: 'achieve' },
   trophy_sports:    { name: '运动会旗帜', rarity: 3, obtain: 'achieve' },
   trophy_night:     { name: '夜晚旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_clock:     { name: '钟楼旗帜', rarity: 3, obtain: 'achieve' },
 };
 
 // blocks of a rarity that can drop in an adventure using `set` (base blocks always can)
@@ -223,6 +230,7 @@ function bannerOf(px, bg, fg, emblem) {
     crown: (x, y) => (y >= 8 && y <= 9 && x >= 4 && x <= 11) || (y >= 5 && y < 8 && [4, 7, 8, 11].includes(x)) || (y === 4 && (x === 7 || x === 8)),
     dots: (x, y) => [[5, 5], [10, 6], [6, 10], [10, 10]].some(([cx, cy]) => Math.hypot(x - cx, y - cy) < 1.5),
     hive: (x, y) => y >= 3 && y <= 11 && Math.abs(x - 7.5) < 4.5 - Math.abs(y - 8) * 0.45 && y % 2 === 1,
+    clock: (x, y) => Math.abs(Math.hypot(x - 7.5, y - 7) - 3.6) < 0.7 || (x === 7 && y >= 4 && y <= 7) || (y === 7 && x >= 7 && x <= 9),
   }[emblem];
   const rgb = [1, 3, 5].map(i => parseInt(bg.slice(i, i + 2), 16));
   each((x, y) => {
@@ -783,6 +791,38 @@ Object.assign(PAINT, {
   trophy_giant: px => bannerOf(px, '#2f62b0', '#ffc030', 'hive'),
   trophy_sports: px => bannerOf(px, '#d6343a', '#ffffff', 'star'),
   trophy_night: px => bannerOf(px, '#1f2a5a', '#ffe680', 'circle'),
+  trophy_clock: px => bannerOf(px, '#2a5aa0', '#ffd23a', 'clock'),
+  gear_block: (px, r) => each((x, y) => {
+    const d = Math.hypot(x - 7.5, y - 7.5), a = Math.atan2(y - 7.5, x - 7.5);
+    const gear = d < 7.2 && (d < 5.4 || Math.cos(a * 8) > 0.2), hole = d < 2;
+    px(x, y, hole ? '#2a2218' : gear ? shade([201, 140, 58], (d < 4 ? 1.08 : 0.92) * (0.92 + r() * 0.12)) : shade([74, 79, 88], 0.9 + r() * 0.15));
+  }),
+  bell_block: (px, r) => each((x, y) => {
+    const w = y >= 3 && y <= 11 ? 2 + (y - 3) * 0.55 : 0;
+    const bell = Math.abs(x - 7.5) < w, lip = y === 12 && x >= 2 && x <= 13, clapper = y === 13 && x >= 7 && x <= 8, hook = y <= 2 && x >= 7 && x <= 8;
+    px(x, y, clapper ? '#5a3a1e' : bell || lip ? shade([214, 150, 60], (x < 7 ? 1.15 : 0.92) * (0.95 + r() * 0.08)) : hook ? '#5a5f68' : shade([58, 72, 96], 0.9 + r() * 0.12));
+  }),
+  hourglass_block: (px, r) => each((x, y) => {
+    const wood = y <= 1 || y >= 14, post = x <= 1 || x >= 14;
+    const half = Math.abs(y - 7.5), glass = !wood && !post && Math.abs(x - 7.5) <= 0.8 + half * 0.8;
+    const sand = glass && ((y < 7 && y >= 4) || (y > 10) || (y >= 7 && x >= 7 && x <= 8));
+    px(x, y, wood ? shade([138, 90, 46], 0.9 + r() * 0.15) : post ? '#5a3a1e' : sand ? '#f2c45a' : glass ? '#d8f0f8' : '#2a3448');
+  }),
+  sundial_block: (px, r) => each((x, y) => {
+    // a stone dial seen from above: hour lines round the top half, a brass pointer and its shadow
+    const d = Math.hypot(x - 7.5, y - 8.5), a = Math.atan2(x - 7.5, -(y - 8.5)) * 180 / Math.PI;
+    const ring = d >= 5.8 && d < 6.8, face = d < 5.8;
+    const line = face && d > 2.5 && Math.abs(a) <= 95 && Math.abs(((a + 300) % 30) - 15) > 12.5;
+    const pointer = x >= 7 && x <= 8 && y >= 3 && y <= 8, shadow = face && Math.abs(x - y + 1) < 0.8 && x > 8;
+    px(x, y, pointer ? '#d8a030' : shadow ? '#6a6a62' : line ? '#3a3a42' : ring ? '#8a8a84' : face ? shade([226, 220, 200], 0.95 + r() * 0.08) : shade([150, 146, 138], edgeK(x, y) * (0.9 + r() * 0.12)));
+  }),
+  tower_clock: (px, r) => each((x, y) => {
+    const d = Math.hypot(x - 7.5, y - 7.5);
+    const hand = (x === 7 && y >= 4 && y <= 7) || (y === 8 && x >= 8 && x <= 10);
+    const mark = d > 4.2 && d < 5.2 && ((x === 7 || x === 8) || (y === 7 || y === 8));
+    const brick = (y % 4 === 0) || ((x + (y >> 2) * 4) % 8 === 0);
+    px(x, y, d < 5.8 ? (hand ? '#26303a' : mark ? '#5a5a62' : d > 5 ? '#c98a18' : '#fff6d0') : brick ? '#6a6a72' : shade([150, 150, 158], 0.9 + r() * 0.15));
+  }),
   crown_block: px => each((x, y) => {
     const edge = x === 0 || y === 0 || x === 15 || y === 15;
     const band = y >= 9 && y <= 12 && x >= 2 && x <= 13;

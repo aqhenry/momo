@@ -15,6 +15,7 @@
     "english-giant",
     "math-u4",
     "english-mc",
+    "math-clock",
     "demo-growth",
     "battle"
   ],
@@ -57,7 +58,24 @@
     "雪地里的小画家。下雪啦，下雪啦！雪地里来了一群小画家。小鸡画竹叶，小狗画梅花，小鸭画枫叶，小马画月牙。不用颜料不用笔，几步就成一幅画。青蛙为什么没参加？他在洞里睡着啦。": "雪地里的小画家。下雪啦，下雪啦！雪地里来了一群小画家。小鸡画竹叶，小狗画梅花，小鸭画枫叶，小马画月牙。不用颜料不用笔，几步就成一幅画。青蛙为什么没参加？他在洞里睡<|phoneme_start|>zhao2<|phoneme_end|>啦。",
     "下雪啦，下雪啦！雪地里来了一群小画家。小鸡画竹叶，小狗画梅花，小鸭画枫叶，小马画月牙。不用颜料不用笔，几步就成一幅画。青蛙为什么没参加？他在洞里睡着啦。": "下雪啦，下雪啦！雪地里来了一群小画家。小鸡画竹叶，小狗画梅花，小鸭画枫叶，小马画月牙。不用颜料不用笔，几步就成一幅画。青蛙为什么没参加？他在洞里睡<|phoneme_start|>zhao2<|phoneme_end|>啦。",
     "背得真好！下雪啦，下雪啦！雪地里来了一群小画家。小鸡画竹叶，小狗画梅花，小鸭画枫叶，小马画月牙。不用颜料不用笔，几步就成一幅画。青蛙为什么没参加？他在洞里睡着啦。": "背得真好！下雪啦，下雪啦！雪地里来了一群小画家。小鸡画竹叶，小狗画梅花，小鸭画枫叶，小马画月牙。不用颜料不用笔，几步就成一幅画。青蛙为什么没参加？他在洞里睡<|phoneme_start|>zhao2<|phoneme_end|>啦。",
-    "青蛙为什么没参加？他在洞里睡着啦。": "青蛙为什么没参加？他在洞里睡<|phoneme_start|>zhao2<|phoneme_end|>啦。"
+    "青蛙为什么没参加？他在洞里睡着啦。": "青蛙为什么没参加？他在洞里睡<|phoneme_start|>zhao2<|phoneme_end|>啦。",
+    "墨然，村庄的大钟楼坏了，钟上的针乱转！我们要认识钟面，学会看整时和半时，帮村民把钟拨对，修好大钟楼！": "墨然，村庄的大钟楼坏了，钟上的针乱<|phoneme_start|>zhuan4<|phoneme_end|>！我们要认识钟面，学会看整时和半时，帮村民把钟拨对，修好大钟楼！",
+    "从一数到十二，数一数。": "从一<|phoneme_start|>shu3<|phoneme_end|>到十二，<|phoneme_start|>shu3<|phoneme_end|>一<|phoneme_start|>shu3<|phoneme_end|>。",
+    "一个大格里，有几个小格？数一数黄色里面的小格子。": "一个大格里，有几个小格？<|phoneme_start|>shu3<|phoneme_end|>一<|phoneme_start|>shu3<|phoneme_end|>黄色里面的小格子。",
+    "数格子，不是数线哦。两条线中间，才是一个小格。": "<|phoneme_start|>shu3<|phoneme_end|>格子，不是<|phoneme_start|>shu3<|phoneme_end|>线哦。两条线中间，才是一个小格。",
+    "时针和分针都是顺时针转的，就是按一、二、三、四的方向走。哪个箭头是顺时针？": "时针和分针都是顺时针<|phoneme_start|>zhuan4<|phoneme_end|>的，就是按一、二、三、四的方向走。哪个箭头是顺时针？",
+    "现在是三时。按住长长的分针，顺着箭头转一整圈，看看短短的时针走到了哪里。": "现在是三时。按住长长的分针，顺着箭头<|phoneme_start|>zhuan4<|phoneme_end|>一整圈，看看短短的时针走到了哪里。",
+    "刚才分针转了一整圈，时针才走了一个大格。": "刚才分针<|phoneme_start|>zhuan4<|phoneme_end|>了一整圈，时针才走了一个大格。",
+    "时针和分针重合在一起了，是几时？": "时针和分针<|phoneme_start|>chong2<|phoneme_end|>合在一起了，是几时？",
+    "时针和分针重合，是十二时。": "时针和分针<|phoneme_start|>chong2<|phoneme_end|>合，是十二时。",
+    "拨对了！两根针都指着十二，重合在一起，是十二时。": "拨对了！两根针都指着十二，<|phoneme_start|>chong2<|phoneme_end|>合在一起，是十二时。",
+    "分针和时针都指着十二，重合在一起，是十二时。": "分针和时针都指着十二，<|phoneme_start|>chong2<|phoneme_end|>合在一起，是十二时。",
+    "两根针重合在一起。": "两根针<|phoneme_start|>chong2<|phoneme_end|>合在一起。",
+    "哪个钟，时针和分针重合在一起？": "哪个钟，时针和分针<|phoneme_start|>chong2<|phoneme_end|>合在一起？",
+    "十二时，两根针重合在一起。": "十二时，两根针<|phoneme_start|>chong2<|phoneme_end|>合在一起。",
+    "按住一根针，拖着它转。拨好了，点绿色的勾。": "按住一根针，拖着它<|phoneme_start|>zhuan4<|phoneme_end|>。拨好了，点绿色的勾。",
+    "按住长长的分针，顺着绿色箭头转。": "按住长长的分针，顺着绿色箭头<|phoneme_start|>zhuan4<|phoneme_end|>。",
+    "要顺着箭头转，按一、二、三的方向拨。": "要顺着箭头<|phoneme_start|>zhuan4<|phoneme_end|>，按一、二、三的方向拨。"
   },
   "english": {
     "model": "elevenlabs/eleven-v3",

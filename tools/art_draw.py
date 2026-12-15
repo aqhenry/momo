@@ -1094,6 +1094,25 @@ def pond():
     return p.finish()
 
 
+# ---------- 钟楼修理师 (math-clock): a day's routine ----------
+@pic
+def bed():
+    # a kid asleep in a wooden bed under a blue blanket, with a little "z z"
+    p = Pic()
+    p.rect((2, 12, 5, 28), '#8a5a2e')                                  # headboard
+    p.rect((26, 18, 29, 28), '#8a5a2e')                                # footboard
+    p.rect((5, 20, 26, 25), '#c8925a')                                 # frame
+    p.rect((6, 15, 12, 19), '#f4f4f4')                                 # pillow
+    p.ellipse((8, 11, 15, 18), '#f2c89a')                              # head
+    p.rect((8, 11, 15, 13), '#5a3a22', bevel=False)                    # hair
+    p.px([(10, 15), (13, 15)], '#3a2a20')                              # closed eyes
+    p.rect((12, 16, 26, 21), '#3f7fd0')                                # blanket
+    p.rect((12, 16, 26, 16), '#6aa0e8', bevel=False)
+    p.line([(19, 3), (22, 3), (19, 6), (22, 6)], '#3f6fd0')
+    p.line([(24, 0), (26, 0), (24, 2), (26, 2)], '#3f6fd0')
+    return p.finish()
+
+
 def main():
     names = sys.argv[1:] or [n for n in DRAW if not (ART / f'{n}.png').exists()]
     for n in names:

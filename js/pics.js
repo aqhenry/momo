@@ -4,11 +4,21 @@
 //   "sprite:book"   a pixel icon from js/sprites.js
 //   "art:apple"     a picture from the pixel-art library (art/*.png, see tools/art_build.py)
 //   "text:8"        big pixel-font text (numbers, signs)
+//   "clock:4:30"    an analogue clock (js/clock.js); options after ";": h=4 (hour hand at 4, e.g. a wrong clock),
+//                   m=20, sector=12 (big grid 12→1 lit), zoom=12 (close-up of that big grid), ticks, arrow=cw|ccw,
+//                   hands=0, glow=hour|minute
 import { blockEl } from './blocks.js';
 import { spriteEl } from './sprites.js';
+import { clockFromSpec } from './clock.js';
 
 export function picEl(spec, cls = '') {
   if (!spec) return document.createElement('span');
+  if (spec.startsWith('clock:')) {
+    const el = document.createElement('div');
+    el.className = `pic pic-clock ${cls}`;
+    el.append(clockFromSpec(spec.slice(6)).svg);
+    return el;
+  }
   if (spec.startsWith('block:')) {
     const el = blockEl(spec.slice(6), `pic ${cls}`);
     return el;

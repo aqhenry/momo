@@ -119,6 +119,8 @@ export const ACHIEVEMENTS = [
   { id: 'boss-math-u4', block: 'trophy_sports', title: '打败森林运动会的大怪物' },
   { id: 'boss-english-mc', block: 'trophy_night', title: '打败方块之夜的僵尸王' },
   { id: 'mc-all', block: 'horseshoe_block', title: '方块之夜：完成全部关卡' },
+  { id: 'boss-math-clock', block: 'trophy_clock', title: '打败钟楼修理师的大怪物' },
+  { id: 'clock-all', block: 'tower_clock', title: '修好大钟楼' },
   { id: 'listen-3', block: 'music_box_block', title: '每日磨耳朵连续打卡 3 天' },
   { id: 'listen-7', block: 'echo_shell_block', title: '每日磨耳朵连续打卡 7 天' },
   { id: 'listen-14', block: 'gramophone_block', title: '每日磨耳朵连续打卡 14 天' },

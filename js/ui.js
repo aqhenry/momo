@@ -102,6 +102,7 @@ function overflowRatio(body, target) {
   if (t.width < 1) return 1;
   let minL = t.left, maxR = t.right;
   for (const el of target.querySelectorAll('*')) {
+    if (el.ownerSVGElement) continue;     // shapes inside a picture: the <svg> clips them (e.g. a clock close-up)
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) continue;
     const pos = getComputedStyle(el).position;
@@ -126,6 +127,8 @@ export function fitTarget(body) {
   if (left) return left;
   // handwriting: the character grid keeps its size (it maps touches itself); only the prompt above it may shrink
   if (body.querySelector('.tzg-writer')) return body.querySelector(':scope > .prompt');
+  // a clock whose hands are dragged keeps its size too (touches are mapped onto it); its side column may shrink
+  if (body.querySelector('.clk-live')) return body.querySelector('.clk-side');
   return body;
 }
 

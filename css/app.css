@@ -1252,3 +1252,35 @@ img.ow-art { width: 170px; height: 170px; padding: 0; animation: bob 2.4s ease-i
 .p-pack-en { font-family: var(--en, Andika), sans-serif; font-size: 14px; color: #555; }
 .p-pack.now .p-pack-name { color: #2e7d32; }
 .p-pack.later { opacity: .55; }
+
+/* ---------- 认识钟表: clock pictures and clock questions (js/clock.js, js/items/clock.js) ---------- */
+.clock-svg { display: block; }
+.clock-svg .clk-num { font-family: var(--ui); font-size: 21px; fill: #26303a; }
+.clock-svg .clk-halo { stroke: transparent; transition: stroke .15s; }
+.clock-svg .glow .clk-halo, .clock-svg .active .clk-halo { stroke: rgba(255, 214, 60, .85); }
+.clock-svg .miss .clk-halo { stroke: rgba(230, 60, 50, .7); }
+.pic-clock .clock-svg { width: 150px; height: 150px; }
+.pic-clock.big .clock-svg { width: clamp(220px, 40vh, 330px); height: clamp(220px, 40vh, 330px); }
+.option .pic-clock .clock-svg { width: clamp(150px, 29vh, 245px); height: clamp(150px, 29vh, 245px); }
+.frame:has(> .pic-clock) { padding: 8px; }
+.clk-play { display: flex; align-items: center; justify-content: center; gap: 36px; width: 100%; }
+.clk-side { display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 340px; min-width: 0; }
+.clk-side .ptext.big { font-size: clamp(56px, 9vh, 80px); }
+.clk-face { width: min(410px, 52vh); aspect-ratio: 1; touch-action: none; flex: 0 0 auto; -webkit-user-select: none; user-select: none; }
+.clk-face .clock-svg { width: 100%; height: 100%; }
+.clk-check { min-width: 150px; min-height: 84px; }
+.clk-check .sprite { width: 48px; height: 48px; }
+.clk-write-row { display: flex; align-items: center; justify-content: center; gap: 28px; }
+.clk-write-row .clk-face { width: min(330px, 42vh); }
+.clk-side .card { font-size: 30px; padding: 12px 18px; }
+.clk-answer { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.clk-format { font-family: var(--ui); font-size: 22px; color: #fff; text-shadow: 2px 2px 0 #3f3f3f; }
+.clk-row { flex-wrap: nowrap; gap: 6px; }
+.clk-colon { font-size: 64px; }
+.m-box.blank.sign.clk-suffix { min-width: 110px; font-family: var(--kai); }
+.clk-signs .m-key.sign { width: auto; min-width: 110px; padding: 0 14px; font-family: var(--kai); font-size: 40px; }
+.clk-row .m-box.sign { font-family: var(--kai); font-size: 44px; }
+.plate .pic-clock .clock-svg { width: 40px; height: 40px; }
+.node-block .pic-clock .clock-svg { width: 56px; height: 56px; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.4)); }
+.br-q .pic-clock .clock-svg { width: clamp(180px, 31vh, 260px); height: clamp(180px, 31vh, 260px); }
+.br-q > .pic-clock { padding: 6px; }
