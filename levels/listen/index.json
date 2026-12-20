@@ -6,6 +6,48 @@
   "path": "levels/listen/giant.json"
  },
  {
+  "id": "newworld",
+  "title": "A New World",
+  "zh": "方块新世界",
+  "path": "levels/listen/newworld.json"
+ },
+ {
+  "id": "deepmine",
+  "title": "Deep in the Mine",
+  "zh": "矿洞深处",
+  "path": "levels/listen/deepmine.json"
+ },
+ {
+  "id": "village",
+  "title": "The Village",
+  "zh": "村庄里",
+  "path": "levels/listen/village.json"
+ },
+ {
+  "id": "snowy",
+  "title": "Snowy Mountain",
+  "zh": "雪山",
+  "path": "levels/listen/snowy.json"
+ },
+ {
+  "id": "treasure",
+  "title": "Treasure Island",
+  "zh": "宝藏岛",
+  "path": "levels/listen/treasure.json"
+ },
+ {
+  "id": "myfarm",
+  "title": "My Little Farm",
+  "zh": "我的小农场",
+  "path": "levels/listen/myfarm.json"
+ },
+ {
+  "id": "castle",
+  "title": "The Big Build",
+  "zh": "城堡和小龙",
+  "path": "levels/listen/castle.json"
+ },
+ {
   "id": "family",
   "title": "My Family",
   "zh": "我的家",

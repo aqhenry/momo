@@ -3,6 +3,7 @@
  "title": "Count with Me",
  "zh": "数一数",
  "source": "数字 1–10",
+ "easy": true,
  "stories": [
   {
    "id": "balloons",
@@ -174,7 +175,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   },
   {
    "id": "count",
@@ -314,7 +316,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   }
  ],
  "shadow": [

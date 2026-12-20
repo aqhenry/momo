@@ -22,6 +22,7 @@ import * as order from './items/order.js';
 import { renderRead, renderTap, renderRecite } from './items/text.js';
 import { renderPointRead } from './items/english.js';
 import { renderCalc, renderCraft, renderPattern, renderFour } from './items/math.js';
+import { renderZiCraft } from './items/hanzi.js';
 import { render as renderMathExplore } from './items/math-explore.js';
 import { renderClock } from './items/clock.js';
 import { renderBridge, renderTeacher, renderCreate, renderMine } from './items/play.js';
@@ -57,6 +58,7 @@ const ITEM_TYPES = {
   listenPick: renderListenPick,
   oddWord: renderOddWord,
   clock: renderClock,
+  zicraft: renderZiCraft,
 };
 
 const app = document.getElementById('app');
@@ -851,11 +853,11 @@ async function listenReport() {
       h('span.p-stat', c ? `听句选图 ${c.right}/${c.n} 一次选对` : ''));
   });
   const packs = await listenPacks(loadIndex, loadLevel).catch(() => []);
-  const STATE = { known: '听熟了', part: '听过一些', now: '正在听', later: '还没开始' };
+  const STATE = { known: '听熟了', part: '听过一些', now: '正在听', later: '还没开始', easy: '简单包，只做复习' };
   const packRows = packProgress(packs).map(({ pack, days, state }) => h(`div.p-pack.${state}`,
     h('span.p-pack-name', pack.zh || pack.title),
     h('span.p-pack-en', pack.stories.map(s => s.title).join(' · ')),
-    h('span.p-stat', state === 'later' ? STATE.later : `${STATE[state]}${state === 'known' ? ' ✓' : `（${days.join(' / ')} 天，听满 ${KNOW} 天算听熟）`}`)));
+    h('span.p-stat', state === 'later' ? STATE.later : state === 'easy' ? `${STATE.easy}（听过 ${days.join(' / ')} 天）` : `${STATE[state]}${state === 'known' ? ' ✓' : `（${days.join(' / ')} 天，听满 ${KNOW} 天算听熟）`}`)));
   const takes = (await listTakes()).slice(0, 60);
   const byDay = {};
   for (const tk of takes) (byDay[new Date(tk.at).toLocaleDateString('zh-CN')] ||= []).push(tk);
@@ -878,7 +880,7 @@ async function listenReport() {
 }
 
 // ---------- boot ----------
-for (const t of ['stone', 'cobble', 'planks', 'dirt', 'grass']) {
+for (const t of ['stone', 'cobble', 'planks', 'dirt', 'grass', 'snow']) {
   document.documentElement.style.setProperty(`--tex-${t}`, `url(${blockURL(t)})`);
 }
 initScene();

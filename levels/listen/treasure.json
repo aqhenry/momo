@@ -1,0 +1,599 @@
+{
+ "id": "treasure",
+ "title": "Treasure Island",
+ "zh": "宝藏岛",
+ "source": "MC 主题 · 藏宝图、坐船、钓鱼",
+ "stories": [
+  {
+   "id": "map",
+   "title": "The Treasure Map",
+   "pages": [
+    {
+     "text": "Sam opens an old chest. He finds a map inside!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:chest_open",
+        1
+       ],
+       [
+        "art:map",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:chest_open",
+        1
+       ],
+       [
+        "art:compass",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "There is a red X on the map. The treasure is on an island.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:map",
+        1
+       ],
+       [
+        "art:island",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:map",
+        1
+       ],
+       [
+        "art:castle",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Sam makes a boat with five wooden planks.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "block:planks",
+        5
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "block:planks",
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "text": "He sails across the big blue sea.",
+     "scene": {
+      "bg": "sea",
+      "items": [
+       [
+        "art:boat",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:tricycle",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Look! Three fish are jumping out of the water.",
+     "scene": {
+      "bg": "sea",
+      "items": [
+       [
+        "art:fish",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "sea",
+      "items": [
+       [
+        "art:fish",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "A big turtle swims next to the boat.",
+     "scene": {
+      "bg": "sea",
+      "items": [
+       [
+        "art:boat",
+        1
+       ],
+       [
+        "art:turtle",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "sea",
+      "items": [
+       [
+        "art:boat",
+        1
+       ],
+       [
+        "art:dolphin",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Now Sam is on the island. A monkey says hello.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:island",
+        1
+       ],
+       [
+        "art:monkey_happy",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:island",
+        1
+       ],
+       [
+        "art:bird",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Sam walks ten steps. Then he digs in the sand.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "block:sand",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "block:snow",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Dig, dig, dig! He finds a treasure chest!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:chest",
+        1
+       ],
+       [
+        "block:sand",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pumpkin",
+        1
+       ],
+       [
+        "block:sand",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "He opens the chest. Gold and two diamonds!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:chest_open",
+        1
+       ],
+       [
+        "block:gold",
+        1
+       ],
+       [
+        "art:diamond",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:chest_open",
+        1
+       ],
+       [
+        "block:gold",
+        1
+       ],
+       [
+        "art:diamond",
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "grandpa",
+   "title": "Fishing with Grandpa",
+   "pages": [
+    {
+     "text": "Grandpa and Amy go fishing in a little boat.",
+     "scene": {
+      "bg": "sea",
+      "items": [
+       [
+        "art:grandpa",
+        1
+       ],
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:boat",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "sea",
+      "items": [
+       [
+        "art:grandma",
+        1
+       ],
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:boat",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Grandpa has a fishing rod. Amy has one too.",
+     "scene": {
+      "bg": "sea",
+      "items": [
+       [
+        "sprite:rod",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "sea",
+      "items": [
+       [
+        "sprite:rod",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Amy catches a big fish. Hooray!",
+     "scene": {
+      "bg": "sea",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:fish",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "sea",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "sprite:bone",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Grandpa catches an old bone! Ha, ha, ha!",
+     "scene": {
+      "bg": "sea",
+      "items": [
+       [
+        "art:grandpa",
+        1
+       ],
+       [
+        "sprite:bone",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "sea",
+      "items": [
+       [
+        "art:grandpa",
+        1
+       ],
+       [
+        "art:fish",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Now there are four fish in the bucket.",
+     "scene": {
+      "bg": "sea",
+      "items": [
+       [
+        "art:bucket",
+        1
+       ],
+       [
+        "art:fish",
+        4
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "sea",
+      "items": [
+       [
+        "art:bucket",
+        1
+       ],
+       [
+        "art:fish",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Oh, it is raining! Open your umbrella, Amy.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:umbrella",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:umbrella_closed",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The rain stops, and the sun comes out.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "night",
+      "items": [
+       [
+        "art:crescent",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "At home, Grandma cooks the fish. Yum, yum!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:grandma",
+        1
+       ],
+       [
+        "art:fish",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:grandpa",
+        1
+       ],
+       [
+        "art:fish",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "Sam opens an old chest. He finds a map inside!",
+   "build": [
+    "a map inside",
+    "He finds a map inside!",
+    "Sam opens an old chest. He finds a map inside!"
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "sprite:chest_open",
+      1
+     ],
+     [
+      "art:map",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "A big turtle swims next to the boat.",
+   "build": [
+    "next to the boat",
+    "swims next to the boat",
+    "A big turtle swims next to the boat."
+   ],
+   "scene": {
+    "bg": "sea",
+    "items": [
+     [
+      "art:boat",
+      1
+     ],
+     [
+      "art:turtle",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Grandpa has a fishing rod. Amy has one too.",
+   "build": [
+    "Amy has one too.",
+    "Grandpa has a fishing rod. Amy has one too."
+   ],
+   "scene": {
+    "bg": "sea",
+    "items": [
+     [
+      "sprite:rod",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Now there are four fish in the bucket.",
+   "build": [
+    "in the bucket",
+    "four fish in the bucket",
+    "Now there are four fish in the bucket."
+   ],
+   "scene": {
+    "bg": "sea",
+    "items": [
+     [
+      "art:bucket",
+      1
+     ],
+     [
+      "art:fish",
+      4
+     ]
+    ]
+   }
+  }
+ ]
+}

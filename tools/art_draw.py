@@ -1113,6 +1113,254 @@ def bed():
     return p.finish()
 
 
+# ---------- 磨耳朵 MC story packs (2026-12-20) ----------
+@pic
+def cabin():
+    # a little block house: plank walls, log corners, a stepped roof, a door and two glass windows
+    p = Pic()
+    p.rect((0, 29, 31, 31), '#5aaa3a')
+    p.rect((4, 13, 27, 29), '#b8874a')
+    for y in (16, 19, 22, 25, 28):
+        p.rect((5, y, 26, y), '#9a6e3a', bevel=False)
+    p.rect((3, 12, 5, 29), '#6b4a2a'); p.rect((26, 12, 28, 29), '#6b4a2a')
+    p.rect((1, 9, 30, 12), '#5a3a22'); p.rect((5, 6, 26, 9), '#5a3a22'); p.rect((10, 3, 21, 6), '#5a3a22')
+    p.rect((13, 20, 18, 29), '#7a5230'); p.px([(17, 25)], '#e8c050')
+    for x0 in (7, 21):
+        p.rect((x0, 15, x0 + 3, 18), '#bfe6f5')
+    return p.finish()
+
+
+def bucket_of(inside):
+    p = Pic()
+    p.line([(6, 13), (8, 5), (23, 5), (25, 13)], '#5a5f68', width=2)
+    p.poly([(6, 13), (25, 13), (23, 29), (8, 29)], '#a8adb5')
+    p.rect((8, 18, 23, 19), '#8a8f98', bevel=False)
+    p.ellipse((5, 10, 26, 16), '#c8ccd2')
+    p.ellipse((7, 11, 24, 15), inside, bevel=False)
+    return p.finish()
+
+
+@pic
+def milk():
+    return bucket_of('#ffffff')
+
+
+@pic
+def bucket():
+    return bucket_of('#3a8ad8')
+
+
+def canine(p, fur, light, tail, ears_tall=True):
+    p.poly(tail, fur)
+    p.ellipse((9, 13, 26, 24), fur)
+    p.ellipse((9, 16, 15, 24), light, bevel=False)
+    for x in (11, 15, 20, 23):
+        p.rect((x, 22, x + 2, 29), '#%02x%02x%02x' % shade(hexc(fur), 0.55)[:3])
+    p.ellipse((2, 8, 14, 19), fur)
+    p.poly([(0, 14), (6, 12), (8, 18), (1, 17)], light)
+    top = 2 if ears_tall else 4
+    p.poly([(3, 10), (5, top), (8, 9)], fur); p.poly([(9, 9), (11, top), (13, 10)], fur)
+    p.px([(5, top + 3), (11, top + 3)], '#3a2a22')
+    p.px([(6, 12)], '#1d1a22'); p.px([(0, 15), (1, 15)], '#1d1a22')
+
+
+@pic
+def fox():
+    p = Pic()
+    canine(p, '#e8762a', '#f6efe4', [(23, 15), (30, 10), (31, 17), (26, 23)])
+    p.poly([(28, 10), (31, 10), (31, 14)], '#f6efe4')                 # white tail tip
+    return p.finish()
+
+
+@pic
+def wolf():
+    p = Pic()
+    canine(p, '#9a9ea6', '#dfe1e4', [(24, 15), (30, 19), (29, 25), (24, 20)], ears_tall=False)
+    return p.finish()
+
+
+@pic
+def snowman():
+    # two snowballs, a carved pumpkin head, stick arms
+    p = Pic()
+    p.line([(10, 16), (3, 10)], '#7a5230', width=1); p.line([(21, 16), (28, 10)], '#7a5230', width=1)
+    p.ellipse((6, 19, 25, 31), '#f4f8fc')
+    p.ellipse((9, 11, 22, 22), '#f4f8fc')
+    p.rect((10, 2, 21, 12), '#e8892a')
+    p.rect((15, 0, 16, 2), '#5a8a2a')
+    p.rect((12, 5, 13, 6), '#5a2a10', bevel=False); p.rect((18, 5, 19, 6), '#5a2a10', bevel=False)
+    p.rect((13, 9, 18, 9), '#5a2a10', bevel=False)
+    p.px([(15, 15), (15, 18), (15, 24)], '#3a3a42')
+    return p.finish()
+
+
+@pic
+def igloo():
+    p = Pic()
+    p.rect((0, 24, 31, 27), '#dfeef8')
+    p.layer(lambda d, c: d.chord((3, 6, 28, 42), 180, 360, fill=c), '#f4f9fd')
+    for y in (11, 16, 20):
+        p.rect((5, y, 26, y), '#b8d4e8', bevel=False)
+    for x, y0 in ((10, 7), (20, 7), (7, 12), (15, 12), (23, 12), (11, 17), (19, 17)):
+        p.rect((x, y0, x, y0 + 3), '#b8d4e8', bevel=False)
+    p.layer(lambda d, c: d.chord((11, 15, 20, 30), 180, 360, fill=c), '#2a3448', bevel=False)
+    p.rect((11, 22, 20, 24), '#2a3448', bevel=False)
+    return p.finish()
+
+
+@pic
+def boat():
+    p = Pic()
+    p.rect((0, 23, 31, 31), '#3a8ad8')
+    for x, y in ((3, 27), (14, 29), (24, 26)):
+        p.rect((x, y, x + 4, y), '#bfe2ff', bevel=False)
+    p.poly([(2, 14), (29, 14), (25, 25), (6, 25)], '#9a6a3a')
+    p.rect((4, 19, 27, 19), '#7a5230', bevel=False)
+    p.rect((2, 13, 29, 15), '#c8925a')
+    p.line([(20, 8), (27, 22)], '#7a5230', width=2)                          # an oar
+    return p.finish()
+
+
+@pic
+def island():
+    # a little sand island with a palm tree and a red X, in the sea
+    p = Pic()
+    p.ellipse((0, 15, 31, 31), '#3a8ad8')
+    p.ellipse((5, 18, 27, 28), '#f2d58a')
+    p.line([(15, 23), (14, 16), (16, 8)], '#8a5a2e', width=2)
+    for pts in ([(16, 8), (6, 7), (10, 4)], [(16, 8), (26, 6), (22, 3)], [(16, 8), (8, 13), (10, 9)],
+                [(16, 8), (25, 12), (23, 9)], [(16, 8), (14, 1), (18, 2)]):
+        p.poly(pts, '#3aa04a')
+    p.line([(20, 21), (23, 24)], '#e0303a', width=1); p.line([(23, 21), (20, 24)], '#e0303a', width=1)
+    return p.finish()
+
+
+def tower_at(p, x0, x1, y0, stone='#9a9aa2'):
+    p.rect((x0, y0 + 4, x1, 31), stone)
+    w = x1 - x0
+    for k in range(0, w + 1, 4):
+        p.rect((x0 + k, y0, min(x1, x0 + k + 2), y0 + 4), stone)
+    for y in range(y0 + 8, 31, 4):
+        p.rect((x0 + 1, y, x1 - 1, y), '#7a7a82', bevel=False)
+
+
+@pic
+def tower():
+    p = Pic()
+    tower_at(p, 9, 22, 2)
+    p.layer(lambda d, c: d.chord((13, 11, 18, 17), 180, 360, fill=c), '#2a3448', bevel=False)
+    p.rect((13, 14, 18, 19), '#2a3448', bevel=False)
+    return p.finish()
+
+
+@pic
+def castle():
+    p = Pic()
+    tower_at(p, 9, 22, 12)
+    tower_at(p, 0, 9, 5); tower_at(p, 22, 31, 5)
+    p.layer(lambda d, c: d.chord((12, 20, 19, 28), 180, 360, fill=c), '#7a5230')
+    p.rect((12, 24, 19, 31), '#7a5230')
+    for x in (4, 26):
+        p.line([(x, 5), (x, 0)], '#5a3a22', width=1)
+        p.poly([(x + 1, 0), (x + 5, 1), (x + 1, 3)], '#e0303a')
+        p.rect((x - 1, 13, x + 1, 16), '#2a3448', bevel=False)
+    return p.finish()
+
+
+@pic
+def wheat_gold():
+    # ripe wheat: tall golden stalks with heavy ears, on farmland
+    p = Pic()
+    p.rect((0, 28, 31, 31), '#6a4a2a')
+    for x, top in ((5, 7), (11, 4), (17, 6), (23, 3), (28, 8)):
+        p.line([(x, 28), (x, top + 8)], '#b89030', width=1)
+        p.ellipse((x - 2, top, x + 2, top + 9), '#e8c050')
+        p.px([(x - 1, top + 2), (x + 1, top + 4), (x - 1, top + 6)], '#c99a30')
+    return p.finish()
+
+
+@pic
+def dragon():
+    # a friendly little green dragon with orange wings and a yellow belly
+    p = Pic()
+    p.line([(11, 23), (4, 21), (2, 15)], '#3e9a3c', width=3)
+    p.poly([(0, 14), (4, 12), (3, 17)], '#f0a040')
+    p.poly([(14, 15), (9, 3), (21, 11)], '#f0a040')
+    p.ellipse((9, 13, 24, 28), '#4cb04a')
+    p.ellipse((14, 18, 23, 28), '#f2d86a', bevel=False)
+    p.rect((11, 25, 14, 30), '#3e9a3c'); p.rect((19, 25, 22, 30), '#3e9a3c')
+    p.ellipse((18, 5, 28, 16), '#4cb04a')
+    p.ellipse((23, 9, 31, 16), '#4cb04a')
+    p.poly([(20, 6), (19, 1), (22, 5)], '#f6efe4'); p.poly([(24, 6), (25, 1), (26, 6)], '#f6efe4')
+    p.rect((22, 8, 23, 9), '#ffffff', bevel=False); p.px([(23, 9)], '#1d1a22')
+    p.px([(30, 12)], '#1d3a1a')
+    p.rect((25, 14, 29, 14), '#2a6a2a', bevel=False)                      # smile
+    return p.finish()
+
+
+@pic
+def dragon_egg():
+    p = Pic()
+    p.rect((4, 27, 27, 30), '#7a7a82')
+    p.ellipse((8, 3, 23, 29), '#7a3ac0')
+    for box in ((11, 8, 14, 11), (17, 13, 20, 16), (12, 19, 15, 22), (18, 22, 20, 24)):
+        p.ellipse(box, '#c08af0', bevel=False)
+    p.px([(11, 6), (12, 5)], '#e8d0ff')
+    return p.finish()
+
+
+# ---------- 汉字工坊 (yuwen-u6): 小书包, 升国旗 ----------
+@pic
+def notebook():
+    # 作业本: an exercise book with a label
+    p = Pic()
+    p.rect((6, 3, 26, 29), '#5aa0e0')
+    p.rect((6, 3, 8, 29), '#3a7ac0', bevel=False)
+    p.rect((11, 7, 23, 14), '#f8f4e8')
+    for y in (9, 12):
+        p.rect((13, y, 21, y), '#9a9aa2', bevel=False)
+    p.rect((11, 20, 23, 25), '#f8f4e8')
+    for x in (14, 17, 20):
+        p.rect((x, 20, x, 25), '#e08a8a', bevel=False)
+    return p.finish()
+
+
+@pic
+def sharpener():
+    # 转笔刀: a little red sharpener with a pencil in it and a curl of shaving
+    p = Pic()
+    p.layer(lambda d, c: d.rounded_rectangle((12, 10, 28, 25), radius=3, fill=c), '#e0503a')
+    p.rect((14, 12, 25, 18), '#c8ccd2')
+    p.ellipse((15, 13, 19, 17), '#2a2a32', bevel=False)
+    p.line([(2, 25), (14, 16)], '#f2c230', width=4)
+    p.poly([(13, 14), (17, 15), (14, 18)], '#e9c79a')
+    p.line([(4, 29), (7, 27), (9, 29), (11, 27)], '#c9844a', width=1)
+    return p.finish()
+
+
+@pic
+def flag():
+    # 五星红旗 on a flagpole: red field, one big star and four small stars in an arc (positions from the 30x20 grid)
+    p = Pic()
+    p.line([(3, 2), (3, 31)], '#c8ccd2', width=2)
+    p.ellipse((2, 0, 5, 3), '#ffd23a')
+    x0, y0, w, hgt = 5, 3, 27, 18
+    p.rect((x0, y0, x0 + w - 1, y0 + hgt - 1), '#de2910')
+    import math
+    def star(cx, cy, r, rot=0.0):
+        pts = []
+        for k in range(10):
+            a = -math.pi / 2 + rot + k * math.pi / 5
+            rr = r if k % 2 == 0 else r * 0.42
+            pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+        p.layer(lambda d, c: d.polygon(pts, fill=c), '#ffde00', bevel=False)
+    gx, gy = w / 30, hgt / 20
+    star(x0 + 5 * gx, y0 + 5 * gy, 3 * gx + 0.4)
+    for sx, sy in ((10, 2), (12, 4), (12, 7), (10, 9)):
+        p.px([(round(x0 + sx * gx), round(y0 + sy * gy))], '#ffde00')
+    return p.finish()
+
+
 def main():
     names = sys.argv[1:] or [n for n in DRAW if not (ART / f'{n}.png').exists()]
     for n in names:

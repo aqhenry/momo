@@ -3,6 +3,7 @@
  "title": "In the Garden",
  "zh": "花园和王宫",
  "source": "1A Unit 5 · garden, king and queen",
+ "easy": true,
  "stories": [
   {
    "id": "garden",
@@ -174,7 +175,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   },
   {
    "id": "king",
@@ -334,7 +336,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   }
  ],
  "shadow": [

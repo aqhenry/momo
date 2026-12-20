@@ -17,7 +17,8 @@
     "english-mc",
     "math-clock",
     "demo-growth",
-    "battle"
+    "battle",
+    "yuwen-u6"
   ],
   "check_models": [
     "qwen/qwen3.8-omni-flash",
@@ -75,7 +76,18 @@
     "十二时，两根针重合在一起。": "十二时，两根针<|phoneme_start|>chong2<|phoneme_end|>合在一起。",
     "按住一根针，拖着它转。拨好了，点绿色的勾。": "按住一根针，拖着它<|phoneme_start|>zhuan4<|phoneme_end|>。拨好了，点绿色的勾。",
     "按住长长的分针，顺着绿色箭头转。": "按住长长的分针，顺着绿色箭头<|phoneme_start|>zhuan4<|phoneme_end|>。",
-    "要顺着箭头转，按一、二、三的方向拨。": "要顺着箭头<|phoneme_start|>zhuan4<|phoneme_end|>，按一、二、三的方向拨。"
+    "要顺着箭头转，按一、二、三的方向拨。": "要顺着箭头<|phoneme_start|>zhuan4<|phoneme_end|>，按一、二、三的方向拨。",
+    "小书包。我的小书包，宝贝真不少。课本作业本，铅笔转笔刀。天天起得早，陪我去学校。": "小书包。我的小书包，宝贝真不少。课本作业本，铅笔<|phoneme_start|>zhuan4<|phoneme_end|>笔刀。天天起<|phoneme_start|>de5<|phoneme_end|>早，陪我去学校。",
+    "转笔刀，用来削铅笔。": "<|phoneme_start|>zhuan4<|phoneme_end|>笔刀，用来削铅笔。",
+    "课本作业本，铅笔转笔刀。": "课本作业本，铅笔<|phoneme_start|>zhuan4<|phoneme_end|>笔刀。",
+    "天天起得早，陪我去学校。": "天天起<|phoneme_start|>de5<|phoneme_end|>早，陪我去学校。",
+    "课本、作业本、铅笔、橡皮、尺子、转笔刀，都放好啦！书包整理好了。": "课本、作业本、铅笔、橡皮、尺子、<|phoneme_start|>zhuan4<|phoneme_end|>笔刀，都放好啦！书包整理好了。",
+    "古朗月行，唐，李白。小时不识月，呼作白玉盘。又疑瑶台镜，飞在青云端。": "古朗月<|phoneme_start|>xing2<|phoneme_end|>，唐，李白。小时不<|phoneme_start|>shi2<|phoneme_end|>月，呼作白玉盘。又疑瑶台镜，飞在青云端。",
+    "小时不识月，呼作白玉盘。又疑瑶台镜，飞在青云端。": "小时不<|phoneme_start|>shi2<|phoneme_end|>月，呼作白玉盘。又疑瑶台镜，飞在青云端。",
+    "小时不识月，": "小时不<|phoneme_start|>shi2<|phoneme_end|>月，",
+    "背得真好！小时不识月，呼作白玉盘。又疑瑶台镜，飞在青云端。": "背得真好！小时不<|phoneme_start|>shi2<|phoneme_end|>月，呼作白玉盘。又疑瑶台镜，飞在青云端。",
+    "日积月累：唐朝诗人李白写的《古朗月行》。先听一听，再跟着读。读完点我读好了。": "日积月累：唐朝诗人李白写的《古朗月<|phoneme_start|>xing2<|phoneme_end|>》。先听一听，再跟着读。读完点我读好了。",
+    "现在不看书，大声背一背《古朗月行》！想不起来，就点方块挖开看一看。背完点我背好了。": "现在不看书，大声背一背《古朗月<|phoneme_start|>xing2<|phoneme_end|>》！想不起来，就点方块挖开看一看。背完点我背好了。"
   },
   "english": {
     "model": "elevenlabs/eleven-v3",

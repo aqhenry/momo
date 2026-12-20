@@ -1,0 +1,676 @@
+{
+ "id": "village",
+ "title": "The Village",
+ "zh": "村庄里",
+ "source": "MC 主题 · 村庄、找小羊",
+ "stories": [
+  {
+   "id": "visit",
+   "title": "A Visit to the Village",
+   "pages": [
+    {
+     "text": "Sam and Amy walk to a village. They see four houses.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:home",
+        4
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:home",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "A farmer is working in the field.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:farmer",
+        1
+       ],
+       [
+        "art:wheat_gold",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:king",
+        1
+       ],
+       [
+        "art:wheat_gold",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Hello! Can we have some bread, please?",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:farmer",
+        1
+       ],
+       [
+        "art:bread",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:farmer",
+        1
+       ],
+       [
+        "art:cake",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Sure! Do you have any carrots?",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:farmer",
+        1
+       ],
+       [
+        "art:carrot",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:farmer",
+        1
+       ],
+       [
+        "art:apple",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Amy gives the farmer five carrots.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:farmer",
+        1
+       ],
+       [
+        "art:carrot",
+        5
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:farmer",
+        1
+       ],
+       [
+        "art:carrot",
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The farmer gives them bread and two apples. Thank you!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bread",
+        1
+       ],
+       [
+        "art:apple",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bread",
+        1
+       ],
+       [
+        "art:apple",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Look! A big stone golem is walking in the village.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:mob_golem",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:zombie",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "At night, a zombie comes to the village.",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:zombie",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:zombie",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The golem is strong. It chases the zombie away!",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:mob_golem",
+        1
+       ],
+       [
+        "art:zombie",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "night",
+      "items": [
+       [
+        "art:mob_golem",
+        1
+       ],
+       [
+        "art:spider",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Thank you, golem! Now everyone can sleep.",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:home",
+        3
+       ],
+       [
+        "art:crescent",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:home",
+        3
+       ],
+       [
+        "art:sun",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "lostsheep",
+   "title": "The Lost Sheep",
+   "pages": [
+    {
+     "text": "The farmer has five white sheep.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:farmer",
+        1
+       ],
+       [
+        "art:sheep",
+        5
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:farmer",
+        1
+       ],
+       [
+        "art:sheep",
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "text": "But today, one little sheep is missing!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:farmer",
+        1
+       ],
+       [
+        "art:sheep",
+        4
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:farmer",
+        1
+       ],
+       [
+        "art:sheep",
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Sam and his dog look for the little sheep.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:dog",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:cat",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Is it behind the tree? No, it is a rabbit.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:tree",
+        1
+       ],
+       [
+        "art:rabbit",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:tree",
+        1
+       ],
+       [
+        "art:sheep",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Is it in the cave? No, it is a bat!",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:mob_bat",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:spider",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Is it next to the river? Yes, there it is!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pond",
+        1
+       ],
+       [
+        "art:sheep",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pond",
+        1
+       ],
+       [
+        "art:duck",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The little sheep is hungry. Sam gives it some wheat.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sheep",
+        1
+       ],
+       [
+        "art:wheat_gold",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sheep",
+        1
+       ],
+       [
+        "art:carrot",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "They walk back to the farm together.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:dog",
+        1
+       ],
+       [
+        "art:sheep",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:dog",
+        1
+       ],
+       [
+        "art:pig",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Now the farmer has five sheep again. Thank you, Sam!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:farmer",
+        1
+       ],
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:sheep",
+        5
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:farmer",
+        1
+       ],
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:sheep",
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "Hello! Can we have some bread, please?",
+   "build": [
+    "some bread, please",
+    "Can we have some bread, please?",
+    "Hello! Can we have some bread, please?"
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:farmer",
+      1
+     ],
+     [
+      "art:bread",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "It chases the zombie away!",
+   "build": [
+    "the zombie away",
+    "It chases the zombie away!"
+   ],
+   "scene": {
+    "bg": "night",
+    "items": [
+     [
+      "art:mob_golem",
+      1
+     ],
+     [
+      "art:zombie",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "But today, one little sheep is missing!",
+   "build": [
+    "is missing",
+    "one little sheep is missing",
+    "But today, one little sheep is missing!"
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:farmer",
+      1
+     ],
+     [
+      "art:sheep",
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "text": "They walk back to the farm together.",
+   "build": [
+    "to the farm together",
+    "walk back to the farm together",
+    "They walk back to the farm together."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:kid",
+      1
+     ],
+     [
+      "art:dog",
+      1
+     ],
+     [
+      "art:sheep",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

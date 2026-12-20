@@ -3,6 +3,7 @@
  "title": "My Family",
  "zh": "我的家",
  "source": "1A Unit 1 · This is my ...",
+ "easy": true,
  "stories": [
   {
    "id": "family",
@@ -162,7 +163,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   },
   {
    "id": "day",
@@ -358,7 +360,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   }
  ],
  "shadow": [

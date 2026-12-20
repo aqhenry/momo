@@ -3,6 +3,7 @@
  "title": "On the Farm",
  "zh": "农场的动物",
  "source": "农场动物 · 小马睡觉",
+ "easy": true,
  "stories": [
   {
    "id": "farm2",
@@ -166,7 +167,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   },
   {
    "id": "sleepy",
@@ -306,7 +308,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   }
  ],
  "shadow": [

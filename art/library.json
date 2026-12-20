@@ -554,5 +554,73 @@
   "bed": {
     "zh": "睡觉",
     "prompt": "睡觉 (drawn in tools/art_draw.py)"
+  },
+  "cabin": {
+    "zh": "小木屋",
+    "prompt": "小木屋 (drawn in tools/art_draw.py)"
+  },
+  "milk": {
+    "zh": "一桶牛奶",
+    "prompt": "一桶牛奶 (drawn in tools/art_draw.py)"
+  },
+  "bucket": {
+    "zh": "一桶水",
+    "prompt": "一桶水 (drawn in tools/art_draw.py)"
+  },
+  "fox": {
+    "zh": "狐狸",
+    "prompt": "狐狸 (drawn in tools/art_draw.py)"
+  },
+  "wolf": {
+    "zh": "狼",
+    "prompt": "狼 (drawn in tools/art_draw.py)"
+  },
+  "snowman": {
+    "zh": "雪人",
+    "prompt": "雪人 (drawn in tools/art_draw.py)"
+  },
+  "igloo": {
+    "zh": "冰屋",
+    "prompt": "冰屋 (drawn in tools/art_draw.py)"
+  },
+  "boat": {
+    "zh": "小船",
+    "prompt": "小船 (drawn in tools/art_draw.py)"
+  },
+  "island": {
+    "zh": "小岛",
+    "prompt": "小岛 (drawn in tools/art_draw.py)"
+  },
+  "tower": {
+    "zh": "塔楼",
+    "prompt": "塔楼 (drawn in tools/art_draw.py)"
+  },
+  "castle": {
+    "zh": "城堡",
+    "prompt": "城堡 (drawn in tools/art_draw.py)"
+  },
+  "wheat_gold": {
+    "zh": "成熟的小麦",
+    "prompt": "成熟的小麦 (drawn in tools/art_draw.py)"
+  },
+  "dragon": {
+    "zh": "小龙",
+    "prompt": "小龙 (drawn in tools/art_draw.py)"
+  },
+  "dragon_egg": {
+    "zh": "龙蛋",
+    "prompt": "龙蛋 (drawn in tools/art_draw.py)"
+  },
+  "notebook": {
+    "zh": "作业本",
+    "prompt": "作业本 (drawn in tools/art_draw.py)"
+  },
+  "sharpener": {
+    "zh": "转笔刀",
+    "prompt": "转笔刀 (drawn in tools/art_draw.py)"
+  },
+  "flag": {
+    "zh": "五星红旗",
+    "prompt": "五星红旗 (drawn in tools/art_draw.py)"
   }
 }

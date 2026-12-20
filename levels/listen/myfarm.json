@@ -1,0 +1,603 @@
+{
+ "id": "myfarm",
+ "title": "My Little Farm",
+ "zh": "我的小农场",
+ "source": "MC 主题 · 种小麦、养蜜蜂",
+ "stories": [
+  {
+   "id": "seeds",
+   "title": "Amy's Seeds",
+   "pages": [
+    {
+     "text": "Amy has some seeds. She wants to grow food.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "sprite:seeds",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "sprite:carrot",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "She puts the seeds in the dirt.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:seeds",
+        1
+       ],
+       [
+        "block:dirt",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:seeds",
+        1
+       ],
+       [
+        "block:sand",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Then she gives them some water every day.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bucket",
+        1
+       ],
+       [
+        "block:dirt",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:milk",
+        1
+       ],
+       [
+        "block:dirt",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The sun is warm, and the seeds start to grow.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ],
+       [
+        "art:wheat",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "night",
+      "items": [
+       [
+        "art:crescent",
+        1
+       ],
+       [
+        "art:wheat",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Oh no! A rabbit wants to eat her carrots!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:rabbit",
+        1
+       ],
+       [
+        "art:carrot",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pig",
+        1
+       ],
+       [
+        "art:carrot",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Amy's dog runs to the rabbit. Go away, rabbit!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dog",
+        1
+       ],
+       [
+        "art:rabbit",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cat",
+        1
+       ],
+       [
+        "art:rabbit",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Many days later, the wheat is tall and yellow.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:wheat_gold",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:wheat",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "She makes some bread for her family.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bread",
+        1
+       ],
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:dad",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cake",
+        1
+       ],
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:dad",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Mum and Dad love the bread. Well done, Amy!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:girl",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:grandma",
+        1
+       ],
+       [
+        "art:grandpa",
+        1
+       ],
+       [
+        "art:girl",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bees",
+   "title": "The Busy Bees",
+   "pages": [
+    {
+     "text": "There are lots of flowers in the garden.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:flower",
+        5
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:mushroom",
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Buzz, buzz! Four bees fly to the flowers.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bee",
+        4
+       ],
+       [
+        "art:flower",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bee",
+        3
+       ],
+       [
+        "art:flower",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The bees live in a nest in the tree.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:tree",
+        1
+       ],
+       [
+        "block:bee_nest",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:tree",
+        1
+       ],
+       [
+        "art:nest",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "They make sweet, yellow honey.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:honey",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:butter",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Sam makes a campfire under the nest. Now the bees are calm.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "block:campfire_block",
+        1
+       ],
+       [
+        "block:bee_nest",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:torch",
+        1
+       ],
+       [
+        "block:bee_nest",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "He takes a jar of honey. Thank you, bees!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:honey",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:milk",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Amy uses the honey to make cookies.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:honey",
+        1
+       ],
+       [
+        "art:cookie",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:honey",
+        1
+       ],
+       [
+        "art:cake",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Everyone eats a cookie. The dog wants one too!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dog",
+        1
+       ],
+       [
+        "art:cookie",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cat",
+        1
+       ],
+       [
+        "art:cookie",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "Amy has some seeds. She wants to grow food.",
+   "build": [
+    "grow food",
+    "She wants to grow food.",
+    "Amy has some seeds. She wants to grow food."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:girl",
+      1
+     ],
+     [
+      "sprite:seeds",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "The sun is warm, and the seeds start to grow.",
+   "build": [
+    "start to grow",
+    "the seeds start to grow",
+    "The sun is warm, and the seeds start to grow."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:sun",
+      1
+     ],
+     [
+      "art:wheat",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "text": "The bees live in a nest in the tree.",
+   "build": [
+    "in the tree",
+    "in a nest in the tree",
+    "The bees live in a nest in the tree."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:tree",
+      1
+     ],
+     [
+      "block:bee_nest",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Amy uses the honey to make cookies.",
+   "build": [
+    "to make cookies",
+    "uses the honey to make cookies",
+    "Amy uses the honey to make cookies."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:girl",
+      1
+     ],
+     [
+      "art:honey",
+      1
+     ],
+     [
+      "art:cookie",
+      2
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,598 @@
+{
+ "id": "castle",
+ "title": "The Big Build",
+ "zh": "城堡和小龙",
+ "source": "MC 主题 · 造城堡、龙蛋",
+ "stories": [
+  {
+   "id": "castle",
+   "title": "Build a Castle",
+   "pages": [
+    {
+     "text": "Sam and Amy want to build a big castle.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:castle",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "They need lots and lots of stone blocks.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "block:cobble",
+        4
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "block:planks",
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "text": "First, Sam puts six blocks in a row.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "block:cobble",
+        6
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "block:cobble",
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Then Amy builds two tall towers.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:tower",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:tower",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "They put flags on the towers.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:tower",
+        1
+       ],
+       [
+        "block:bunting_block",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:tower",
+        1
+       ],
+       [
+        "art:torch",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "It is getting dark. Light the torches!",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:torch",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:torch",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The castle is finished! It is big and beautiful.",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:castle",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:cabin",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Mum and Dad come to see it. Wow!",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:castle",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:grandma",
+        1
+       ],
+       [
+        "art:grandpa",
+        1
+       ],
+       [
+        "art:castle",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Tonight, they are the king and the queen of the castle!",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:king",
+        1
+       ],
+       [
+        "art:queen",
+        1
+       ],
+       [
+        "art:castle",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:king",
+        1
+       ],
+       [
+        "art:queen",
+        1
+       ],
+       [
+        "art:castle",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "dragon",
+   "title": "The Dragon Egg",
+   "pages": [
+    {
+     "text": "Amy finds a big purple egg in the cave.",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:dragon_egg",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:egg",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The egg is warm. She takes it home.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:dragon_egg",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:egg",
+        1
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Crack, crack! A baby dragon comes out!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dragon",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:chicken",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Is it hungry? Does it like carrots? No!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dragon",
+        1
+       ],
+       [
+        "art:carrot",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dragon",
+        1
+       ],
+       [
+        "art:apple",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Does it like fish? Yes! It eats six fish.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dragon",
+        1
+       ],
+       [
+        "art:fish",
+        6
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dragon",
+        1
+       ],
+       [
+        "art:fish",
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The dragon is big now. Amy sits on its back.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:dragon",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:dragon",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "They fly over the trees and the houses.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dragon",
+        1
+       ],
+       [
+        "art:tree",
+        2
+       ],
+       [
+        "art:home",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dragon",
+        1
+       ],
+       [
+        "art:tree",
+        2
+       ],
+       [
+        "art:castle",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "They fly up high and see the moon and the stars.",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:dragon",
+        1
+       ],
+       [
+        "art:crescent",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dragon",
+        1
+       ],
+       [
+        "art:sun",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Good night, little dragon. See you tomorrow!",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:dragon",
+        1
+       ],
+       [
+        "art:bed",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:dragon",
+        1
+       ],
+       [
+        "art:bed",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "They need lots and lots of stone blocks.",
+   "build": [
+    "stone blocks",
+    "lots and lots of stone blocks",
+    "They need lots and lots of stone blocks."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "block:cobble",
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Then Amy builds two tall towers.",
+   "build": [
+    "two tall towers",
+    "Then Amy builds two tall towers."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:tower",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Amy finds a big purple egg in the cave.",
+   "build": [
+    "in the cave",
+    "a big purple egg in the cave",
+    "Amy finds a big purple egg in the cave."
+   ],
+   "scene": {
+    "bg": "cave",
+    "items": [
+     [
+      "art:dragon_egg",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Does it like fish? Yes! It eats six fish.",
+   "build": [
+    "It eats six fish.",
+    "Does it like fish? Yes! It eats six fish."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:dragon",
+      1
+     ],
+     [
+      "art:fish",
+      6
+     ]
+    ]
+   }
+  }
+ ]
+}

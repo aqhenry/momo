@@ -1,0 +1,624 @@
+{
+ "id": "snowy",
+ "title": "Snowy Mountain",
+ "zh": "雪山",
+ "source": "MC 主题 · 雪人、冰屋、小狼",
+ "stories": [
+  {
+   "id": "snowfun",
+   "title": "Fun in the Snow",
+   "pages": [
+    {
+     "text": "It is very cold on the mountain. Everything is white.",
+     "scene": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:kid_cold",
+        1
+       ],
+       [
+        "block:snow",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:kid_hot",
+        1
+       ],
+       [
+        "block:snow",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Sam and Amy want to make a snowman.",
+     "scene": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:snowman",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:igloo",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "They put a pumpkin on top. Now the snowman has a face!",
+     "scene": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:snowman",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:pumpkin",
+        1
+       ],
+       [
+        "block:snow",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Look! A little fox is running in the snow.",
+     "scene": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:fox",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:rabbit",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The fox is hungry. Amy gives it a fish.",
+     "scene": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:fox",
+        1
+       ],
+       [
+        "art:fish",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:fox",
+        1
+       ],
+       [
+        "art:carrot",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "It is windy and cold. Let's build an igloo!",
+     "scene": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:igloo",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:cabin",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Inside the igloo, they make a little campfire.",
+     "scene": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:igloo",
+        1
+       ],
+       [
+        "block:campfire_block",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:igloo",
+        1
+       ],
+       [
+        "block:ice",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Now they are warm. They drink some hot milk.",
+     "scene": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:milk",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:kid_cold",
+        1
+       ],
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:milk",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Good night, snowy mountain! Good night, snowman!",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:snowman",
+        1
+       ],
+       [
+        "art:crescent",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:snowman",
+        1
+       ],
+       [
+        "art:sun",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "snowy",
+   "title": "Snowy the Wolf",
+   "pages": [
+    {
+     "text": "Amy sees a grey wolf in the snow.",
+     "scene": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:wolf",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:fox",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The wolf is hungry. Amy gives it a bone.",
+     "scene": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:wolf",
+        1
+       ],
+       [
+        "sprite:bone",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:wolf",
+        1
+       ],
+       [
+        "sprite:fish_item",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "One bone, two bones, three bones! Now the wolf is happy.",
+     "scene": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:wolf",
+        1
+       ],
+       [
+        "sprite:bone",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:wolf",
+        1
+       ],
+       [
+        "sprite:bone",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The wolf is Amy's pet now. She calls him Snowy.",
+     "scene": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:wolf",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:wolf",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Snowy and Amy walk into the forest.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:wolf",
+        1
+       ],
+       [
+        "art:tree",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "snow",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:wolf",
+        1
+       ],
+       [
+        "art:igloo",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Look! Two rabbits are under a tree.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:rabbit",
+        2
+       ],
+       [
+        "art:tree",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:rabbit",
+        3
+       ],
+       [
+        "art:tree",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "It is getting dark. A big spider is coming!",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:spider",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:zombie",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Woof! Woof! Snowy barks, and the spider runs away.",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:wolf",
+        1
+       ],
+       [
+        "art:spider",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:wolf",
+        1
+       ],
+       [
+        "art:zombie",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Amy and Snowy get home safely. Good wolf, Snowy!",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:wolf",
+        1
+       ],
+       [
+        "art:cabin",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "night",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:wolf",
+        1
+       ],
+       [
+        "art:tree",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "Now they are warm. They drink some hot milk.",
+   "build": [
+    "some hot milk",
+    "They drink some hot milk.",
+    "Now they are warm. They drink some hot milk."
+   ],
+   "scene": {
+    "bg": "snow",
+    "items": [
+     [
+      "art:kid",
+      1
+     ],
+     [
+      "art:girl",
+      1
+     ],
+     [
+      "art:milk",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Look! A little fox is running in the snow.",
+   "build": [
+    "in the snow",
+    "a little fox is running in the snow",
+    "Look! A little fox is running in the snow."
+   ],
+   "scene": {
+    "bg": "snow",
+    "items": [
+     [
+      "art:fox",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "The wolf is hungry. Amy gives it a bone.",
+   "build": [
+    "a bone",
+    "Amy gives it a bone.",
+    "The wolf is hungry. Amy gives it a bone."
+   ],
+   "scene": {
+    "bg": "snow",
+    "items": [
+     [
+      "art:wolf",
+      1
+     ],
+     [
+      "sprite:bone",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Look! Two rabbits are under a tree.",
+   "build": [
+    "under a tree",
+    "two rabbits are under a tree",
+    "Look! Two rabbits are under a tree."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:rabbit",
+      2
+     ],
+     [
+      "art:tree",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,575 @@
+{
+ "id": "deepmine",
+ "title": "Deep in the Mine",
+ "zh": "矿洞深处",
+ "source": "MC 主题 · 挖矿、熔炉",
+ "stories": [
+  {
+   "id": "diamonds",
+   "title": "Amy Finds Diamonds",
+   "pages": [
+    {
+     "text": "Amy has a stone pickaxe. She wants to find diamonds.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "sprite:pick_stone",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "sprite:sword",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "She goes down into a big, dark cave.",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:girl",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:tree",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "It is too dark! She puts three torches on the wall.",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:torch",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:torch",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Look! Black spots in the stone. That is coal.",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "block:coal_ore",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "cave",
+      "items": [
+       [
+        "block:iron_ore",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "She digs deeper and finds some iron.",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "block:iron_ore",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "cave",
+      "items": [
+       [
+        "block:coal_ore",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Oh no! Hot lava! Be careful, Amy!",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "block:magma",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "block:ice",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "She builds a stone wall next to the lava.",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "block:cobble",
+        3
+       ],
+       [
+        "block:magma",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "cave",
+      "items": [
+       [
+        "block:planks",
+        3
+       ],
+       [
+        "block:magma",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Now she sees something shiny and blue.",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "block:diamond",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "cave",
+      "items": [
+       [
+        "block:gold",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Diamonds! One, two, three, four, five diamonds!",
+     "scene": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:diamond",
+        5
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "cave",
+      "items": [
+       [
+        "art:diamond",
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Amy runs home and shows the diamonds to Mum.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:mom",
+        1
+       ],
+       [
+        "art:diamond",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:girl",
+        1
+       ],
+       [
+        "art:dad",
+        1
+       ],
+       [
+        "art:diamond",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "furnace",
+   "title": "The Hot Furnace",
+   "pages": [
+    {
+     "text": "Sam has some iron ore and some coal.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "block:iron_ore",
+        1
+       ],
+       [
+        "block:coal_ore",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "block:iron_ore",
+        1
+       ],
+       [
+        "block:diamond",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "He puts them into the furnace.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "block:furnace",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "block:crafting_table",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The fire is very hot. Sam waits and waits.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "block:furnace",
+        1
+       ],
+       [
+        "sprite:flame",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "block:furnace",
+        1
+       ],
+       [
+        "block:ice",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Ding! Now he has three iron ingots.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:ingot",
+        3
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:ingot",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "He makes a bucket and an iron pickaxe.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bucket",
+        1
+       ],
+       [
+        "sprite:pick_iron",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bucket",
+        1
+       ],
+       [
+        "sprite:sword",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "He fills the bucket with water from the river.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bucket",
+        1
+       ],
+       [
+        "art:pond",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:milk",
+        1
+       ],
+       [
+        "art:cow",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Now he can make a little pond next to his house.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pond",
+        1
+       ],
+       [
+        "art:cabin",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pond",
+        1
+       ],
+       [
+        "art:tree",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "He puts two fish in the pond. Swim, fish, swim!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pond",
+        1
+       ],
+       [
+        "art:fish",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:pond",
+        1
+       ],
+       [
+        "art:frog",
+        2
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "She wants to find diamonds.",
+   "build": [
+    "find diamonds",
+    "She wants to find diamonds."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:girl",
+      1
+     ],
+     [
+      "sprite:pick_stone",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "She digs deeper and finds some iron.",
+   "build": [
+    "some iron",
+    "finds some iron",
+    "She digs deeper and finds some iron."
+   ],
+   "scene": {
+    "bg": "cave",
+    "items": [
+     [
+      "block:iron_ore",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Ding! Now he has three iron ingots.",
+   "build": [
+    "three iron ingots",
+    "Now he has three iron ingots.",
+    "Ding! Now he has three iron ingots."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "sprite:ingot",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "text": "He fills the bucket with water from the river.",
+   "build": [
+    "from the river",
+    "with water from the river",
+    "He fills the bucket with water from the river."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:bucket",
+      1
+     ],
+     [
+      "art:pond",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

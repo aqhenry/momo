@@ -1,0 +1,631 @@
+{
+ "id": "newworld",
+ "title": "A New World",
+ "zh": "方块新世界",
+ "source": "MC 主题 · 第一天和第一个晚上",
+ "stories": [
+  {
+   "id": "firstnight",
+   "title": "The First Night",
+   "pages": [
+    {
+     "text": "Sam wakes up in a new world. Everything is made of blocks!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "block:grass",
+        1
+       ],
+       [
+        "block:log",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:tree",
+        1
+       ],
+       [
+        "art:flower",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "He sees a big tree. He hits the tree and gets some wood.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:tree",
+        1
+       ],
+       [
+        "block:log",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:tree",
+        1
+       ],
+       [
+        "block:cobble",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "One, two, three, four. Now Sam has four logs.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "block:log",
+        4
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "block:log",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "He makes a crafting table with the wood.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "block:crafting_table",
+        1
+       ],
+       [
+        "block:planks",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "block:furnace",
+        1
+       ],
+       [
+        "block:planks",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Then he makes a wooden pickaxe.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:pick_wood",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:sword",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "He digs some stone with his new pickaxe.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:pick_wood",
+        1
+       ],
+       [
+        "block:cobble",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "sprite:pick_wood",
+        1
+       ],
+       [
+        "block:sand",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Oh no! The sun is going down. Night is coming!",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:sunset",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Sam builds a little house and puts a torch inside.",
+     "scene": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:cabin",
+        1
+       ],
+       [
+        "art:torch",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "dusk",
+      "items": [
+       [
+        "art:cabin",
+        1
+       ],
+       [
+        "art:flower",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "At night, two zombies walk around the house.",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:cabin",
+        1
+       ],
+       [
+        "art:zombie",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "night",
+      "items": [
+       [
+        "art:cabin",
+        1
+       ],
+       [
+        "art:zombie",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "But Sam is safe in his bed. Good night, Sam!",
+     "scene": {
+      "bg": "night",
+      "items": [
+       [
+        "art:bed",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:bed",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "breakfast",
+   "title": "Breakfast Time",
+   "pages": [
+    {
+     "text": "It is morning. Sam is very hungry.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ],
+       [
+        "art:kid_hungry",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sun",
+        1
+       ],
+       [
+        "art:kid_thirsty",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "He walks to the farm. He sees three chickens and a cow.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:chicken",
+        3
+       ],
+       [
+        "art:cow",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:chicken",
+        2
+       ],
+       [
+        "art:cow",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The chickens have some eggs. Sam takes two eggs.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:chicken",
+        1
+       ],
+       [
+        "art:egg",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:chicken",
+        1
+       ],
+       [
+        "art:egg",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The cow gives him a bucket of milk.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:cow",
+        1
+       ],
+       [
+        "art:milk",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:sheep",
+        1
+       ],
+       [
+        "art:milk",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "He finds some wheat in the field.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:wheat_gold",
+        2
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:carrot",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Wheat, milk and eggs make a big cake!",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:wheat_gold",
+        1
+       ],
+       [
+        "art:milk",
+        1
+       ],
+       [
+        "art:egg",
+        1
+       ],
+       [
+        "art:cake",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:wheat_gold",
+        1
+       ],
+       [
+        "art:milk",
+        1
+       ],
+       [
+        "art:egg",
+        1
+       ],
+       [
+        "art:bread",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Sam shares the cake with his dog.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:dog",
+        1
+       ],
+       [
+        "art:cake",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ],
+       [
+        "art:cat",
+        1
+       ],
+       [
+        "art:cake",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Yum! Now Sam is not hungry. He is happy.",
+     "scene": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid",
+        1
+       ]
+      ]
+     },
+     "alt": {
+      "bg": "day",
+      "items": [
+       [
+        "art:kid_hungry",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shadow": [
+  {
+   "text": "Everything is made of blocks!",
+   "build": [
+    "made of blocks",
+    "Everything is made of blocks!"
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:kid",
+      1
+     ],
+     [
+      "block:grass",
+      1
+     ],
+     [
+      "block:log",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "He makes a crafting table with the wood.",
+   "build": [
+    "with the wood",
+    "a crafting table with the wood",
+    "He makes a crafting table with the wood."
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "block:crafting_table",
+      1
+     ],
+     [
+      "block:planks",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "text": "At night, two zombies walk around the house.",
+   "build": [
+    "around the house",
+    "two zombies walk around the house",
+    "At night, two zombies walk around the house."
+   ],
+   "scene": {
+    "bg": "night",
+    "items": [
+     [
+      "art:cabin",
+      1
+     ],
+     [
+      "art:zombie",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Wheat, milk and eggs make a big cake!",
+   "build": [
+    "a big cake",
+    "milk and eggs make a big cake",
+    "Wheat, milk and eggs make a big cake!"
+   ],
+   "scene": {
+    "bg": "day",
+    "items": [
+     [
+      "art:wheat_gold",
+      1
+     ],
+     [
+      "art:milk",
+      1
+     ],
+     [
+      "art:egg",
+      1
+     ],
+     [
+      "art:cake",
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

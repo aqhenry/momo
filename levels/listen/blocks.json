@@ -3,6 +3,7 @@
  "title": "Build and Dig",
  "zh": "盖房子和挖矿",
  "source": "方块世界 · 数数和颜色",
+ "easy": true,
  "stories": [
   {
    "id": "house",
@@ -174,7 +175,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   },
   {
    "id": "cave",
@@ -330,7 +332,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   }
  ],
  "shadow": [

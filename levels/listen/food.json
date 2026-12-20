@@ -3,6 +3,7 @@
  "title": "I'm Hungry",
  "zh": "好饿呀",
  "source": "食物 · I'm hungry, Here you are",
+ "easy": true,
  "stories": [
   {
    "id": "hungry",
@@ -166,7 +167,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   },
   {
    "id": "zlunch",
@@ -330,7 +332,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   }
  ],
  "shadow": [

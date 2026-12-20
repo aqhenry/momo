@@ -175,6 +175,15 @@ export const BLOCKS = {
   hourglass_block:  { name: '沙漏方块', rarity: 2, set: 'clock' },
   sundial_block:    { name: '日晷方块', rarity: 2, set: 'clock' },
   tower_clock:      { name: '钟楼大钟', rarity: 3, obtain: 'achieve', glow: true },
+  // 汉字工坊 (yuwen-u6): drop set and achievements
+  scroll_block:     { name: '卷轴方块', rarity: 1, set: 'workshop' },
+  inkstone_block:   { name: '砚台方块', rarity: 1, set: 'workshop' },
+  lectern_block:    { name: '讲台方块', rarity: 2, set: 'workshop' },
+  cartography_block: { name: '制图台', rarity: 2, set: 'workshop' },
+  couplet_block:    { name: '对联方块', rarity: 3, obtain: 'achieve' },
+  red_star_block:   { name: '红星方块', rarity: 3, obtain: 'achieve', glow: true },
+  jade_plate_block: { name: '白玉盘', rarity: 3, obtain: 'achieve', glow: true },
+  hanzi_table:      { name: '汉字合成台', rarity: 3, obtain: 'achieve', glow: true },
   // daily dungeon check-in streaks (js/battle.js)
   campfire_block:   { name: '篝火方块', rarity: 2, obtain: 'achieve', glow: true },
   lantern_block:    { name: '灯笼方块', rarity: 3, obtain: 'achieve', glow: true },
@@ -199,6 +208,7 @@ export const BLOCKS = {
   trophy_sports:    { name: '运动会旗帜', rarity: 3, obtain: 'achieve' },
   trophy_night:     { name: '夜晚旗帜', rarity: 3, obtain: 'achieve' },
   trophy_clock:     { name: '钟楼旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_hanzi:     { name: '工坊旗帜', rarity: 3, obtain: 'achieve' },
 };
 
 // blocks of a rarity that can drop in an adventure using `set` (base blocks always can)
@@ -231,6 +241,7 @@ function bannerOf(px, bg, fg, emblem) {
     dots: (x, y) => [[5, 5], [10, 6], [6, 10], [10, 10]].some(([cx, cy]) => Math.hypot(x - cx, y - cy) < 1.5),
     hive: (x, y) => y >= 3 && y <= 11 && Math.abs(x - 7.5) < 4.5 - Math.abs(y - 8) * 0.45 && y % 2 === 1,
     clock: (x, y) => Math.abs(Math.hypot(x - 7.5, y - 7) - 3.6) < 0.7 || (x === 7 && y >= 4 && y <= 7) || (y === 7 && x >= 7 && x <= 9),
+    tian: (x, y) => x >= 4 && x <= 10 && y >= 3 && y <= 9 && (x === 4 || x === 10 || y === 3 || y === 9 || x === 7 || y === 6),
   }[emblem];
   const rgb = [1, 3, 5].map(i => parseInt(bg.slice(i, i + 2), 16));
   each((x, y) => {
@@ -239,6 +250,16 @@ function bannerOf(px, bg, fg, emblem) {
     const frame = x === 0 || y === 0 || x === 15 || y === 15;
     px(x, y, rod ? '#ffd23a' : cloth ? (x === 2 || x === 13 ? shade(rgb, 0.8) : E(x, y) ? fg : bg) : frame ? '#5a3a1e' : '#8a6038');
   });
+}
+// a five-pointed star (point up) for 16x16 textures
+function inStar(x, y, cx, cy, R, r0 = R * 0.42) {
+  const pts = Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r0 : R; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; });
+  let inside = false;
+  for (let i = 0, j = 9; i < 10; j = i++) {
+    const [xi, yi] = pts[i], [xj, yj] = pts[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
 }
 const edgeK = (x, y) => (x === 0 || y === 0 ? 1.18 : x === 15 || y === 15 ? 0.75 : 1);
 
@@ -792,6 +813,47 @@ Object.assign(PAINT, {
   trophy_sports: px => bannerOf(px, '#d6343a', '#ffffff', 'star'),
   trophy_night: px => bannerOf(px, '#1f2a5a', '#ffe680', 'circle'),
   trophy_clock: px => bannerOf(px, '#2a5aa0', '#ffd23a', 'clock'),
+  trophy_hanzi: px => bannerOf(px, '#c8282a', '#ffd23a', 'tian'),
+  scroll_block: (px, r) => each((x, y) => {
+    const roll = (y === 2 || y === 13) && x >= 2 && x <= 13;
+    const paper = y > 2 && y < 13 && x >= 3 && x <= 12;
+    const ink = paper && (x === 6 || x === 9) && y >= 4 && y <= 11 && y % 3 !== 0;
+    px(x, y, roll ? '#8a5a2e' : ink ? '#2a2a32' : paper ? shade([242, 230, 200], 0.95 + r() * 0.08) : shade([110, 72, 40], edgeK(x, y) * (0.9 + r() * 0.12)));
+  }),
+  inkstone_block: (px, r) => each((x, y) => {
+    const d = Math.hypot((x - 7.5) / 5.5, (y - 8.5) / 4);
+    px(x, y, d < 0.85 ? (y < 7 ? '#3a3a50' : '#14141c') : d < 1.2 ? shade([86, 90, 100], 0.9 + r() * 0.15) : shade([46, 48, 56], edgeK(x, y) * (0.9 + r() * 0.15)));
+  }),
+  lectern_block: (px, r) => each((x, y) => {
+    const book = y >= 2 && y <= 7 && x >= 2 && x <= 13, spine = book && (x === 7 || x === 8);
+    const line = book && !spine && (y === 4 || y === 6) && x % 5 !== 2;
+    px(x, y, spine ? '#8a3a2a' : line ? '#9a9aa2' : book ? '#f4efe0' : y % 4 === 3 ? '#6b4a2a' : shade([168, 118, 64], edgeK(x, y) * (0.9 + r() * 0.12)));
+  }),
+  cartography_block: (px, r) => each((x, y) => {
+    const paper = x >= 2 && x <= 13 && y >= 2 && y <= 13, rim = paper && (x === 2 || x === 13 || y === 2 || y === 13);
+    const land = paper && Math.sin(x * 0.9) + Math.cos(y * 0.7) > 0.4;
+    px(x, y, rim ? '#c8a870' : land ? '#6aaa4a' : paper ? '#5aa0e0' : shade([110, 72, 40], edgeK(x, y) * (0.9 + r() * 0.12)));
+  }),
+  couplet_block: (px, r) => each((x, y) => {
+    const edge = x === 0 || y === 0 || x === 15 || y === 15;
+    const strip = (x >= 2 && x <= 5) || (x >= 10 && x <= 13);
+    const glyph = strip && y >= 2 && y <= 13 && (y % 4 === 1 ? x !== 2 && x !== 13 && x !== 5 && x !== 10 : y % 4 === 2 && (x === 3 || x === 12));
+    px(x, y, edge ? '#8a1a1a' : glyph ? '#ffd23a' : strip ? '#e0302e' : shade([150, 22, 28], 0.9 + r() * 0.1));
+  }),
+  red_star_block: (px, r) => each((x, y) => {
+    px(x, y, inStar(x + 0.5, y + 0.5, 8, 8.6, 6.8) ? ((x + y) % 7 === 0 ? '#fff2a0' : '#ffd23a') : shade([206, 32, 30], edgeK(x, y) * (0.92 + r() * 0.1)));
+  }),
+  jade_plate_block: (px, r) => each((x, y) => {
+    const d = Math.hypot(x - 7.5, y - 7.5);
+    px(x, y, d < 5.8 ? shade([236, 244, 236], (d < 4 ? 1 : 0.9) * (0.96 + r() * 0.06) * (x + y < 13 ? 1.04 : 0.95)) : d < 6.6 ? '#a8c8b4' : r() > 0.94 ? '#fff6c0' : shade([30, 40, 90], 0.85 + r() * 0.2));
+  }),
+  hanzi_table: (px, r) => each((x, y) => {
+    const frame = x <= 1 || y <= 1 || x >= 14 || y >= 14;
+    const box = x === 2 || x === 13 || y === 2 || y === 13;
+    const mid = (x === 7 && y % 2 === 0) || (y === 7 && x % 2 === 0);
+    const ink = (x === 5 || x === 10) && y >= 4 && y <= 11 || (y === 4 || y === 11) && x >= 5 && x <= 10 || y === 7 && x >= 5 && x <= 10;
+    px(x, y, frame ? ((x + y) % 5 === 0 ? '#ffd23a' : shade([138, 90, 46], 0.9 + r() * 0.15)) : box ? '#d8403a' : ink ? '#26262e' : mid ? '#e8a0a0' : '#f8f0dc');
+  }),
   gear_block: (px, r) => each((x, y) => {
     const d = Math.hypot(x - 7.5, y - 7.5), a = Math.atan2(y - 7.5, x - 7.5);
     const gear = d < 7.2 && (d < 5.4 || Math.cos(a * 8) > 0.2), hole = d < 2;

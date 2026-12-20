@@ -89,6 +89,8 @@ def level_lines(level):
                 out += flat(part.get('say'), part.get('after'), part.get('hint'), part.get('ask'))
             if it['type'] == 'create':
                 out += it.get('words', [])
+            if it['type'] == 'zicraft':   # 汉字合成台 (js/items/hanzi.js): tapping a tile says its name
+                out += list(it.get('names', {}).values())
             if it['type'] in ('read', 'recite'):   # tapping a character says its pinyin
                 over = it.get('tapSay', {})
                 out += [over.get(p, p) for p in ' '.join(it['py']).split()]

@@ -3,6 +3,7 @@
  "title": "How Are You?",
  "zh": "你好吗",
  "source": "1A Unit 2 · How are you? I'm ...",
+ "easy": true,
  "stories": [
   {
    "id": "how",
@@ -158,7 +159,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   },
   {
    "id": "hotcold",
@@ -338,7 +340,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   }
  ],
  "shadow": [

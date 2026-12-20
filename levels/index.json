@@ -1,5 +1,16 @@
 [
   {
+    "id": "yuwen-u6",
+    "chapter": 16,
+    "subject": "语文",
+    "title": "汉字工坊",
+    "subtitle": "第六单元识字 · 对韵歌 日月明 小书包 升国旗 · 汉字合成台 · 古朗月行",
+    "date": "2026-12-20",
+    "block": "hanzi_table",
+    "path": "levels/yuwen-u6/level.json",
+    "audioProfile": "jqx-b"
+  },
+  {
     "id": "math-clock",
     "chapter": 15,
     "subject": "数学",

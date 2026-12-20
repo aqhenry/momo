@@ -3,6 +3,7 @@
  "title": "My Pets",
  "zh": "我的宠物",
  "source": "1A Unit 5 · pets, Go fishing",
+ "easy": true,
  "stories": [
   {
    "id": "pets",
@@ -150,7 +151,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   },
   {
    "id": "fishing",
@@ -306,7 +308,8 @@
       ]
      }
     }
-   ]
+   ],
+   "review": true
   }
  ],
  "shadow": [

@@ -102,6 +102,8 @@ export function planStories(packs, heard = listenState().heard) {
 export function packProgress(packs, heard = listenState().heard) {
   const { cur } = planStories(packs, heard);
   return packs.map((p, k) => {
+    // the first, simple packs (easy, all stories review): only review now
+    if (p.easy) return { pack: p, days: p.stories.map(s => (heard[keyOf(p, s)] || []).length), state: 'easy' };
     const days = p.stories.filter(s => !s.review).map(s => Math.min(KNOW, (heard[keyOf(p, s)] || []).length));
     return { pack: p, days, state: cur < 0 || k < cur ? (days.every(d => d >= KNOW) ? 'known' : 'part') : k === cur ? 'now' : days.some(Boolean) ? 'part' : 'later' };
   });
@@ -196,6 +198,7 @@ export async function screenListen(app, { loadIndex, loadLevel, go, topBar, back
     words.forEach(w => w.classList.add('said'));
   }
   const wordSpans = text => text.split(/\s+/).filter(Boolean).map(w => h('span.ls-word', w));
+  const textCls = text => (text.length > 44 ? '.long' : '');   // the longer two-sentence pages of the MC packs
 
   async function listenPass(entry, first) {
     const story = entry.story;
@@ -208,7 +211,7 @@ export async function screenListen(app, { loadIndex, loadLevel, go, topBar, back
       const page = story.pages[k];
       dots.forEach((d, j) => { d.className = `ls-dot${j < k ? ' done' : j === k ? ' now' : ''}`; });
       const words = wordSpans(page.text);
-      const text = h('div.ls-text', words);
+      const text = h(`div.ls-text${textCls(page.text)}`, words);
       stage.replaceChildren(h('button.ls-page', { onclick: () => { sfx.tap(); say(page.text); } }, sceneEl(page.scene, 'ls-scene')), text);
       // the first picture is already there while the story is introduced
       if (k === 0) await say([first ? (listenedToday() > 3 ? S.listenResume : S.listenIntro) : S.listenMore, entry.days.length || story.review ? null : S.listenNew, S.listenStory, story.title].filter(Boolean));
@@ -237,7 +240,7 @@ export async function screenListen(app, { loadIndex, loadLevel, go, topBar, back
       const alt = page.alt || others[Math.floor(Math.random() * others.length)]?.scene;
       await new Promise(resolve => {
         let missed = false;
-        const text = h('div.ls-text.hidden', wordSpans(page.text));
+        const text = h(`div.ls-text.hidden${textCls(page.text)}`, wordSpans(page.text));
         const cards = shuffle([[page.scene, true], [alt, false]].filter(([s]) => s)).map(([scene, right]) => {
           const card = h('button.ls-card', { onclick: async () => {
             if (card.classList.contains('off') || !alive()) return;
