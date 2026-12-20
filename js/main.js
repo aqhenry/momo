@@ -28,7 +28,7 @@ import { renderClock } from './items/clock.js';
 import { renderBridge, renderTeacher, renderCreate, renderMine } from './items/play.js';
 import { renderShadow, renderListenPick, renderOddWord } from './items/listen.js';
 import { screenListen, listenedToday, listenDoneToday, listenState, listenDots, listenPacks, packProgress, KNOW, GOAL } from './listen.js';
-import { listTakes, takeBuffer, micAvailable, micDenied } from './mic.js';
+import { listTakes, takeBuffer, micAvailable, micDenied, micGain, louder } from './mic.js';
 import { playAudioBuffer } from './audio.js';
 import { renderHunt, renderLab, renderDictation, mountPaper } from './items/pinyin-challenge.js';
 
@@ -863,7 +863,7 @@ async function listenReport() {
   for (const tk of takes) (byDay[new Date(tk.at).toLocaleDateString('zh-CN')] ||= []).push(tk);
   const rec = Object.entries(byDay).map(([day, list]) => h('div.p-takes', h('div.p-head', day),
     list.map(tk => h('div.p-take',
-      h('button.mc-btn.small', { onclick: async () => { const b = await takeBuffer(tk).catch(() => null); if (b) playAudioBuffer(b); } }, '▶'),
+      h('button.mc-btn.small', { onclick: async () => { const b = await takeBuffer(tk).catch(() => null); if (b) playAudioBuffer(louder(b)); } }, '▶'),
       h('button.mc-btn.small', { onclick: () => speak(tk.text, { profile: 'jqx-b' }) }, '原声'),
       h('span.p-take-text', tk.text),
       h('span.p-stat', '★'.repeat(tk.tier) + '☆'.repeat(3 - tk.tier))))));
@@ -871,7 +871,7 @@ async function listenReport() {
     h('h2', '每日磨耳朵'),
     h('div.p-note', `每天 10 分钟：听故事（每个词读到时亮起）→ 再听一遍，页序打乱，每句选出对的图（另一张图只差一处，要听完整句才选得对）→ 长句子跟读（从句尾一段段加长，录下他的声音）。只有屏幕开着、并且他在回应时才计时：一句话之后 25 秒没有选图，就暂停计时。累计 ${Math.round(d.total / 60)} 分钟，连续打卡 ${d.streak} 天（最长 ${d.best} 天）。`),
     h('div.p-note', `故事包按顺序来：每天先听当前包的新故事，再复习以前听过的（最久没听的先来）。一个故事在 ${KNOW} 个不同的日子听完并选完图，就算听熟；当前包都听熟了，第二天自动开始下一个包。`),
-    h('div.p-note', `跟读检测只看他有没有开口、说了多长、音节和节奏像不像原声，用来鼓励（一到三颗星），不判对错、不打发音分。录音只存在这台 iPad 上，14 天后自动删除。麦克风：${micAvailable() ? (micDenied() ? '被拒绝了，请在 设置 → Safari / 网站设置 里允许麦克风' : '可以使用（第一次会询问是否允许）') : '这个地址不能用麦克风（需要正式的 https 网址），跟读时改为跟着说再点勾'}。`),
+    h('div.p-note', `跟读检测只看他有没有开口、说了多长、音节和节奏像不像原声，用来鼓励（一到三颗星），不判对错、不打发音分。录音只存在这台 iPad 上，14 天后自动删除。麦克风：${micAvailable() ? (micDenied() ? '被拒绝了，请在 设置 → Safari / 网站设置 里允许麦克风' : '可以使用（第一次会询问是否允许）') : '这个地址不能用麦克风（需要正式的 https 网址），跟读时改为跟着说再点勾'}。iPad 收音偏小，检测时把他的声音放大 ×${micGain().toFixed(1)}（至少 ×4，他说话一直偏小声时会自动再调大）；回放录音时音量也会自动拉齐。`),
     days,
     packRows.length ? h('h3', '故事包') : null,
     packRows,

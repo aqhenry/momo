@@ -19,6 +19,17 @@
         "--lan"
       ],
       "port": 8770
+    },
+    {
+      "name": "momo-https",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "tools/devserver.py",
+        "8771",
+        "--lan",
+        "--https"
+      ],
+      "port": 8771
     }
   ]
 }

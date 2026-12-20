@@ -13,7 +13,7 @@ import { picEl } from '../pics.js';
 import { spriteEl } from '../sprites.js';
 import { S, SHADOW } from '../phrases.js';
 import { sfx, whenQuiet, clipBuffer, playAudioBuffer, decodeAudio } from '../audio.js';
-import { record, features, envelope, judge, micAvailable, saveTake, FRAME } from '../mic.js';
+import { record, features, envelope, judge, micAvailable, saveTake, louder, FRAME } from '../mic.js';
 
 export function sceneEl(scene, cls = '') {
   if (!scene) return null;
@@ -173,7 +173,7 @@ export function renderShadow(root, item, ctx) {
         if (!selfSaid) { selfSaid = true; await ctx.say(S.shadowSelf); }
         const buf = await decodeAudio(await take.blob.arrayBuffer());
         if (my !== gen) return;
-        await playAudioBuffer(buf, model.speech * 3 + 3);
+        await playAudioBuffer(louder(buf), model.speech * 3 + 3);
       }
     } catch (e) { /* an unplayable take is still praised */ }
     if (my !== gen) return;

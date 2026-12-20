@@ -21,6 +21,47 @@ function pickMime() {
 }
 const percentile = (arr, p) => { const a = [...arr].sort((x, y) => x - y); return a[Math.min(a.length - 1, Math.floor(a.length * p))] || 0; };
 
+// ---------- input gain ----------
+// The iPad's microphones sit at its edges, so a child speaking softly towards the screen arrives quietly (louder
+// speech was judged fine, soft speech was "not heard" or told to speak up). Every take is therefore measured after
+// a software gain: at least ×4 (+12 dB), raised automatically, up to ×16, while his voice keeps arriving quietly
+// on this iPad. A loud take never takes it below ×4, so soft speech keeps working. All levels below (the meter,
+// the minimum level, "speak up") are in gained units; the thresholds relative to the room noise are unaffected.
+// The recording itself is kept as captured; louder() evens out its volume when it is played back.
+const GAIN_MIN = 4, GAIN_MAX = 16, TARGET = 0.15;   // TARGET: his usual speaking level after the gain
+export function micGain() {
+  const g = parseFloat(localStorage.getItem('momo.micGain'));
+  return g >= GAIN_MIN && g <= GAIN_MAX ? g : GAIN_MIN;
+}
+function adaptGain(env, g) {
+  const f = features(env);
+  if (!f.heard || !f.level) return;
+  const want = (TARGET / f.level) * g;                 // the gain that would have put this take at TARGET
+  const next = Math.exp(0.7 * Math.log(g) + 0.3 * Math.log(want));   // move a third of the way (in dB)
+  try { localStorage.setItem('momo.micGain', Math.min(GAIN_MAX, Math.max(GAIN_MIN, next)).toFixed(2)); } catch (e) {}
+}
+
+// His own voice played back at a comfortable level: the take scaled so its loud parts (99.5th percentile) reach
+// 0.45, about as loud as the teacher's clips (at most ×12), with a soft limit on the few peaks above 0.9.
+export function louder(buf) {
+  const c = audioContext();
+  if (!c || !buf) return buf;
+  const data = buf.getChannelData(0), step = Math.max(1, Math.floor(data.length / 60000)), sample = [];
+  for (let k = 0; k < data.length; k += step) sample.push(Math.abs(data[k]));
+  const top = percentile(sample, 0.995);                // ignores a single click
+  const g = top > 0 ? Math.min(12, 0.45 / top) : 1;
+  if (g < 1.25) return buf;
+  const out = c.createBuffer(buf.numberOfChannels, buf.length, buf.sampleRate);
+  for (let ch = 0; ch < buf.numberOfChannels; ch++) {
+    const src = buf.getChannelData(ch), dst = out.getChannelData(ch);
+    for (let k = 0; k < src.length; k++) {
+      const y = src[k] * g, a = Math.abs(y);
+      dst[k] = a <= 0.9 ? y : Math.sign(y) * (0.9 + 0.1 * Math.tanh((a - 0.9) / 0.1));
+    }
+  }
+  return out;
+}
+
 // Record until he has spoken and then paused, or nothing was heard for `maxWait` seconds.
 // expect: how long the model sentence takes (s). onLevel(0..1, voiced) drives the meter while recording.
 export async function record({ expect = 2, maxWait = 5, onLevel, onStart } = {}) {
@@ -42,6 +83,7 @@ export async function record({ expect = 2, maxWait = 5, onLevel, onStart } = {})
   an.fftSize = 2048;
   src.connect(an);
   const buf = new Float32Array(an.fftSize);
+  const gain = micGain();
   const mime = pickMime();
   let rec = null;
   const chunks = [];
@@ -61,7 +103,7 @@ export async function record({ expect = 2, maxWait = 5, onLevel, onStart } = {})
       an.getFloatTimeDomainData(buf);
       let sum = 0;
       for (let k = 0; k < buf.length; k++) sum += buf[k] * buf[k];
-      const rms = Math.sqrt(sum / buf.length);
+      const rms = Math.sqrt(sum / buf.length) * gain;
       env.push(rms);
       const k = env.length;
       // the quietest part so far is the room; speech is clearly louder than that
@@ -85,7 +127,9 @@ export async function record({ expect = 2, maxWait = 5, onLevel, onStart } = {})
   holdRecordSession(false);
   const type = rec?.mimeType || mime || 'audio/mp4';
   const blob = chunks.length ? new Blob(chunks, { type }) : null;
-  return { blob, type, env: Float32Array.from(env), heard: started >= 0 };
+  const out = Float32Array.from(env);
+  if (started >= 0) adaptGain(out, gain);
+  return { blob, type, env: out, heard: started >= 0, gain };
 }
 
 // Loudness per frame of a decoded clip (the model sentence).
@@ -110,6 +154,7 @@ export function features(env, { minLevel = 0.01, clean = false } = {}) {
   const first = voiced.indexOf(true), last = voiced.lastIndexOf(true);
   if (first < 0 || last - first < 3) return { heard: false, speech: 0, beats: 0, contour: [], peak, floor: percentile(env, 0.15) };
   const speech = voiced.filter(Boolean).length * FRAME;
+  const level = percentile(Array.from(env).filter((_, k) => voiced[k]), 0.8);   // his speaking level
   // beats: peaks of the smoothed loudness (dB) that rise clearly above the dip before them
   const db = Array.from(env, v => 20 * Math.log10(Math.max(v, 1e-5)));
   const sm = db.map((_, k) => (db[Math.max(0, k - 1)] + db[k] + db[Math.min(db.length - 1, k + 1)]) / 3);
@@ -126,7 +171,7 @@ export function features(env, { minLevel = 0.01, clean = false } = {}) {
   const res = Array.from({ length: N }, (_, i) => part[Math.min(part.length - 1, Math.floor((i * part.length) / N))]);
   const mean = res.reduce((a, b) => a + b, 0) / N;
   const sd = Math.sqrt(res.reduce((a, b) => a + (b - mean) ** 2, 0) / N) || 1;
-  return { heard: true, speech, beats, contour: res.map(v => (v - mean) / sd), peak, floor: percentile(env, 0.15) };
+  return { heard: true, speech, beats, contour: res.map(v => (v - mean) / sd), peak, level, floor: percentile(env, 0.15) };
 }
 
 // Dynamic time warping distance per step between two contours (a band keeps it from matching anything to anything).
