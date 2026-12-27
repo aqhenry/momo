@@ -1,5 +1,16 @@
 [
   {
+    "id": "yuwen-tingxie",
+    "chapter": 17,
+    "subject": "语文",
+    "title": "告示牌小镇",
+    "subtitle": "听写词语 · 听一听，自己写出来 · 复习学过的字",
+    "date": "2026-12-27",
+    "block": "signboard_block",
+    "path": "levels/yuwen-tingxie/level.json",
+    "audioProfile": "jqx-b"
+  },
+  {
     "id": "yuwen-u6",
     "chapter": 16,
     "subject": "语文",

@@ -184,6 +184,13 @@ export const BLOCKS = {
   red_star_block:   { name: '红星方块', rarity: 3, obtain: 'achieve', glow: true },
   jade_plate_block: { name: '白玉盘', rarity: 3, obtain: 'achieve', glow: true },
   hanzi_table:      { name: '汉字合成台', rarity: 3, obtain: 'achieve', glow: true },
+  // 告示牌小镇 (听写)
+  signboard_block:  { name: '告示牌方块', rarity: 1, set: 'sign' },
+  pencil_block:     { name: '铅笔方块', rarity: 1, set: 'sign' },
+  tianzige_block:   { name: '田字格方块', rarity: 2, set: 'sign' },
+  mailbox_block:    { name: '信箱方块', rarity: 2, set: 'sign' },
+  gold_pen_block:   { name: '金笔方块', rarity: 3, obtain: 'achieve', glow: true },
+  town_gate_block:  { name: '小镇牌坊', rarity: 3, obtain: 'achieve' },
   // daily dungeon check-in streaks (js/battle.js)
   campfire_block:   { name: '篝火方块', rarity: 2, obtain: 'achieve', glow: true },
   lantern_block:    { name: '灯笼方块', rarity: 3, obtain: 'achieve', glow: true },
@@ -209,6 +216,7 @@ export const BLOCKS = {
   trophy_night:     { name: '夜晚旗帜', rarity: 3, obtain: 'achieve' },
   trophy_clock:     { name: '钟楼旗帜', rarity: 3, obtain: 'achieve' },
   trophy_hanzi:     { name: '工坊旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_sign:      { name: '小镇旗帜', rarity: 3, obtain: 'achieve' },
 };
 
 // blocks of a rarity that can drop in an adventure using `set` (base blocks always can)
@@ -242,6 +250,7 @@ function bannerOf(px, bg, fg, emblem) {
     hive: (x, y) => y >= 3 && y <= 11 && Math.abs(x - 7.5) < 4.5 - Math.abs(y - 8) * 0.45 && y % 2 === 1,
     clock: (x, y) => Math.abs(Math.hypot(x - 7.5, y - 7) - 3.6) < 0.7 || (x === 7 && y >= 4 && y <= 7) || (y === 7 && x >= 7 && x <= 9),
     tian: (x, y) => x >= 4 && x <= 10 && y >= 3 && y <= 9 && (x === 4 || x === 10 || y === 3 || y === 9 || x === 7 || y === 6),
+    pen: (x, y) => (Math.abs(x + y - 14) <= 1 && x >= 5 && x <= 11 && y >= 3) || (x === 4 && y === 10),
   }[emblem];
   const rgb = [1, 3, 5].map(i => parseInt(bg.slice(i, i + 2), 16));
   each((x, y) => {
@@ -814,6 +823,39 @@ Object.assign(PAINT, {
   trophy_night: px => bannerOf(px, '#1f2a5a', '#ffe680', 'circle'),
   trophy_clock: px => bannerOf(px, '#2a5aa0', '#ffd23a', 'clock'),
   trophy_hanzi: px => bannerOf(px, '#c8282a', '#ffd23a', 'tian'),
+  trophy_sign: px => bannerOf(px, '#2f7a4a', '#ffe9a8', 'pen'),
+  signboard_block: (px, r) => each((x, y) => {
+    const board = x >= 1 && x <= 14 && y >= 2 && y <= 10, rim = board && (x === 1 || x === 14 || y === 2 || y === 10), post = y > 10 && (x === 7 || x === 8);
+    const ink = board && !rim && ((y === 5 && x >= 4 && x <= 11) || (y === 7 && x >= 4 && x <= 8));
+    px(x, y, ink ? '#3a2410' : rim ? '#6b4524' : board ? shade([198, 150, 88], 0.92 + r() * 0.14) : post ? '#7a5230' : shade([104, 160, 72], edgeK(x, y) * (0.85 + r() * 0.2)));
+  }),
+  pencil_block: (px, r) => each((x, y) => {
+    const lane = Math.floor(x / 4), i = x % 4, c = [[230, 74, 60], [255, 200, 60], [70, 150, 220], [90, 180, 90]][lane];
+    if (y < 2) px(x, y, i === 1 || i === 2 ? '#2a2a32' : '#5a3d22');
+    else if (y < 5) px(x, y, (i === 0 || i === 3) && y === 2 ? '#5a3d22' : '#edc994');
+    else if (y > 12) px(x, y, y === 13 ? '#c8ccd4' : '#f08aa0');
+    else px(x, y, shade(c, (i === 0 ? 1.15 : i === 3 ? 0.75 : 0.98) * (0.96 + r() * 0.06)));
+  }),
+  tianzige_block: (px, r) => each((x, y) => {
+    const rim = x === 0 || y === 0 || x === 15 || y === 15, frame = x === 1 || y === 1 || x === 14 || y === 14;
+    const cross = ((x === 7 || x === 8) && y % 3 !== 0) || ((y === 7 || y === 8) && x % 3 !== 0);
+    px(x, y, rim ? '#8a5a2e' : frame ? '#d8403a' : cross ? '#f0b4ae' : shade([252, 247, 232], 0.97 + r() * 0.04));
+  }),
+  mailbox_block: (px, r) => each((x, y) => {
+    const slot = y >= 4 && y <= 5 && x >= 4 && x <= 11, letter = y >= 2 && y <= 4 && x >= 5 && x <= 10;
+    const plate = y >= 8 && y <= 12 && x >= 5 && x <= 10, flap = plate && (y - 8 === Math.min(x - 5, 10 - x));
+    px(x, y, letter ? '#fbf6e6' : slot ? '#2a1214' : flap ? '#b08a50' : plate ? '#f6ecd0' : shade([206, 52, 46], edgeK(x, y) * (0.94 + r() * 0.1)));
+  }),
+  gold_pen_block: (px, r) => each((x, y) => {
+    const d = x + y - 15, body = Math.abs(d) <= 2 && x >= 5 && x <= 13 && y >= 2, tip = Math.abs(d) <= 1 && x >= 3 && x < 5, point = (x === 2 && y === 13);
+    const line = y === 14 && x >= 2 && x <= 11;
+    px(x, y, point || line ? '#2a2a50' : tip ? '#f4efe0' : body ? shade([255, 206, 58], (d < 0 ? 1.12 : d > 1 ? 0.78 : 0.96)) : shade([58, 70, 130], edgeK(x, y) * (0.92 + r() * 0.12)));
+  }),
+  town_gate_block: (px, r) => each((x, y) => {
+    const roof = y <= 3 && x >= 1 - (y > 1) && x <= 14 + (y > 1), tile = roof && (x + y) % 3 === 0;
+    const beam = y >= 5 && y <= 8, name = y >= 6 && y <= 7 && x >= 5 && x <= 10 && x % 2 === 1, post = y > 8 && ((x >= 2 && x <= 4) || (x >= 11 && x <= 13));
+    px(x, y, tile ? '#2f5f56' : roof ? '#3f8a7c' : name ? '#fff2b0' : beam ? '#c8322c' : post ? shade([190, 46, 40], x % 3 === 2 ? 1.12 : 0.9) : y > 13 ? '#8a8f98' : shade([150, 200, 236], 0.95 + r() * 0.08));
+  }),
   scroll_block: (px, r) => each((x, y) => {
     const roll = (y === 2 || y === 13) && x >= 2 && x <= 13;
     const paper = y > 2 && y < 13 && x >= 3 && x <= 12;

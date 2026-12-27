@@ -127,6 +127,8 @@ export function fitTarget(body) {
   if (left) return left;
   // handwriting: the character grid keeps its size (it maps touches itself); only the prompt above it may shrink
   if (body.querySelector('.tzg-writer')) return body.querySelector(':scope > .prompt');
+  // 听写: the boxes are sized to the panel by js/items/write.js
+  if (body.querySelector('.ww')) return null;
   // a clock whose hands are dragged keeps its size too (touches are mapped onto it); its side column may shrink
   if (body.querySelector('.clk-live')) return body.querySelector('.clk-side');
   return body;

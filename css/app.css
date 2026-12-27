@@ -1304,3 +1304,54 @@ img.ow-art { width: 170px; height: 170px; padding: 0; animation: bob 2.4s ease-i
 .node-block .pic-clock .clock-svg { width: 56px; height: 56px; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.4)); }
 .br-q .pic-clock .clock-svg { width: clamp(180px, 31vh, 260px); height: clamp(180px, 31vh, 260px); }
 .br-q > .pic-clock { padding: 6px; }
+
+/* ---------- 听写词语 (js/items/write.js): one big 田字格 per character, written with a finger ---------- */
+.ww-body { overflow: hidden; }
+.ww { display: flex; align-items: center; justify-content: center; gap: 28px; width: 100%; }
+.ww-cells { display: flex; gap: 36px; }
+.ww-cell { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.ww-py { height: 44px; font-family: var(--py); font-size: 40px; line-height: 44px; color: var(--ink); }
+.ww-box { touch-action: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; transition: box-shadow .2s; }
+.ww-ink { position: absolute; inset: 0; display: block; touch-action: none; }
+.ww-ghost { position: absolute; inset: 0; pointer-events: none; }
+.ww-model { display: none; position: absolute; top: 8px; right: 8px; width: calc(var(--ww) * .36); height: calc(var(--ww) * .36); font-size: calc(var(--ww) * .31); line-height: 1; align-items: center; justify-content: center;
+  background: #f3fbef; box-shadow: 0 0 0 4px #4fb33a; color: #2f8a3a; pointer-events: none; animation: pop .3s; }
+.ww-tools { display: flex; gap: 14px; }
+.ww-tool { min-height: 60px; min-width: 136px; padding: 0 14px; font-size: 22px; gap: 8px; }
+.ww-tool .sprite { width: 32px; height: 32px; }
+.ww-tool:disabled { opacity: .4; }
+.ww-judge { display: none; }
+.ww-side { display: flex; flex-direction: column; gap: 30px; width: 122px; }
+.ww-listen { width: 122px; min-height: 112px; padding: 0; }
+.ww-listen .sprite { width: 64px; height: 64px; }
+.ww-ok { width: 122px; min-height: 150px; padding: 0; flex-direction: column; gap: 6px; font-size: 24px; opacity: .55; }
+.ww-ok .sprite { width: 68px; height: 68px; }
+.ww-ok.ready { opacity: 1; animation: pop .3s; }
+.ww-cell.bad .ww-box { box-shadow: 0 0 0 8px #ef8a1d, 0 0 0 11px #3b2a14, 0 14px 0 3px rgba(0,0,0,.25); }
+.ww-cell.good .ww-box { box-shadow: 0 0 0 8px #4fb33a, 0 0 0 11px #3b2a14, 0 14px 0 3px rgba(0,0,0,.25); }
+.ww-cell.good .ww-tools { visibility: hidden; }
+.ww-cell.good .ww-model { display: flex; width: calc(var(--ww) * .2); height: calc(var(--ww) * .2); font-size: calc(var(--ww) * .17); }
+.ww-cell.compare .ww-model { display: flex; top: calc(var(--ww) * .27); right: calc(var(--ww) * .025); width: calc(var(--ww) * .46); height: calc(var(--ww) * .46); font-size: calc(var(--ww) * .43); }
+.ww-cell.compare .tzg-bg { opacity: .25; }
+.ww-cell.compare .ww-box { box-shadow: 0 0 0 8px #e0a020, 0 0 0 11px #3b2a14, 0 14px 0 3px rgba(0,0,0,.25); }
+.ww-cell.compare .ww-tools { display: none; }
+.ww-cell.compare .ww-judge { display: flex; }
+.ww-cell.demo .ww-tools { visibility: hidden; }
+.paper-word { font-size: 150px; line-height: 1.15; letter-spacing: 12px; padding: 0 24px; }
+
+/* his own words on wooden signs (reward screen) */
+.reward-signs { display: flex; flex-wrap: wrap; gap: 14px 16px; justify-content: center; margin: 8px 0 12px; animation: pop .4s 1.5s both; }
+.sign { position: relative; display: flex; gap: 2px; padding: 3px 8px; background: repeating-linear-gradient(#c49a5c 0 11px, #b5894b 11px 13px); box-shadow: 0 0 0 3px #6b4a24; }
+.sign::after { content: ''; position: absolute; left: calc(50% - 4px); top: calc(100% + 3px); width: 8px; height: 8px; background: #6b4a24; }
+
+/* 听写本 (parent page) */
+.p-inks { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 12px; }
+.p-ink { background: rgba(255,255,255,.55); padding: 6px 8px; }
+.p-ink-row { display: flex; gap: 8px; }
+.p-ink-cell { width: 92px; text-align: center; }
+.p-ink-cell .ink { background: #fff; box-shadow: 0 0 0 2px #b0a080; }
+.p-ink-cell.v-right .ink { box-shadow: 0 0 0 2px #4fb33a; }
+.p-ink-cell.v-wrong .ink { box-shadow: 0 0 0 2px #d0503a; }
+.p-ink-cell.v-self .ink, .p-ink-cell.v-unsure .ink { box-shadow: 0 0 0 2px #e0a020; }
+.p-ink-note { font-size: 13px; line-height: 1.25; margin-top: 3px; }
+.p-copy { width: 100%; height: 90px; margin-top: 8px; font-size: 12px; }

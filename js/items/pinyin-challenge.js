@@ -256,6 +256,7 @@ export function renderDictation(root, item, ctx) {
 }
 
 export function mountPaper(root, items, { profile } = {}) {
+  const words = items[0].type === 'writeWord';       // 听写词语 (characters) or 拼音
   const say = text => speak(text, { profile });
   const order = shuffle(items);
   let i = 0;
@@ -265,7 +266,7 @@ export function mountPaper(root, items, { profile } = {}) {
   const answer = h('div.paper.paper-answer', { hidden: true });
   const listen = h('button.mc-btn.big', { onclick: () => say(order[i].say) }, spriteEl('speaker'), '听题目');
   const reveal = h('button.mc-btn.go', { onclick: () => {
-    answer.replaceChildren(gridSVG(order[i].word, 32, { minWidth: 220 }));
+    answer.replaceChildren(words ? h('div.paper-word.t-kai', order[i].word) : gridSVG(order[i].word, 32, { minWidth: 220 }));
     answer.hidden = false;
     reveal.disabled = true;
     next.hidden = false;
@@ -275,7 +276,7 @@ export function mountPaper(root, items, { profile } = {}) {
     i++;
     if (i === order.length) {
       root.replaceChildren(h('div.challenge-title', '纸上听写完成啦！'),
-        h('div.challenge-help', '和家长一起看看：小 i、两点、声调，都写对了吗？'),
+        h('div.challenge-help', words ? '和家长一起看看：有没有少一笔、多一笔？写错的字，订正一遍。' : '和家长一起看看：小 i、两点、声调，都写对了吗？'),
         h('button.mc-btn.go', { onclick: () => mountPaper(root, items, { profile }) }, '再练一轮'));
       return;
     }
@@ -283,7 +284,7 @@ export function mountPaper(root, items, { profile } = {}) {
   } }, '下一题');
   root.replaceChildren(heading, note, progress, listen, answer, h('div.row-btns', reveal, next));
   show();
-  say(S.paperIntro);
+  say(words ? S.paperWords : S.paperIntro);
 
   function show() {
     progress.textContent = `第 ${i + 1} / ${order.length} 题`;

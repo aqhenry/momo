@@ -23,6 +23,8 @@ import { renderRead, renderTap, renderRecite } from './items/text.js';
 import { renderPointRead } from './items/english.js';
 import { renderCalc, renderCraft, renderPattern, renderFour } from './items/math.js';
 import { renderZiCraft } from './items/hanzi.js';
+import { renderWriteWord, verdictNote } from './items/write.js';
+import { writings, unpack, inkEl, clearWritings, signsOf } from './writing.js';
 import { render as renderMathExplore } from './items/math-explore.js';
 import { renderClock } from './items/clock.js';
 import { renderBridge, renderTeacher, renderCreate, renderMine } from './items/play.js';
@@ -59,6 +61,7 @@ const ITEM_TYPES = {
   oddWord: renderOddWord,
   clock: renderClock,
   zicraft: renderZiCraft,
+  writeWord: renderWriteWord,
 };
 
 const app = document.getElementById('app');
@@ -545,7 +548,8 @@ async function screenPlay(levelId, stageId, opts = {}) {
     async function reveal() {
       solved = true;
       body.classList.add('revealed');
-      try { ctx.reveal?.(); } catch (e) { console.error(e); }
+      let demo = null;
+      try { demo = ctx.reveal?.(); } catch (e) { console.error(e); }
       ui?.missed();
       if (!current._redo) store.recordItem(current._key, false, today());
       slots[i].className = 'hb-slot missed';
@@ -558,6 +562,7 @@ async function screenPlay(levelId, stageId, opts = {}) {
         hotbar.append(slot);
       }
       await say([again ? S.reveal : S.revealLast, snd, current.after]);
+      await Promise.resolve(demo).catch(() => {});
       await wait(600);
       if (!body.isConnected || location.hash !== here) return;
       advance(i);
@@ -568,11 +573,13 @@ async function screenPlay(levelId, stageId, opts = {}) {
       solved = true;
       body.classList.add('revealed');
       let shown = false;
-      try { if (ctx.reveal) { ctx.reveal(); shown = true; } } catch (e) { console.error(e); }
+      let demo = null;            // 听写 writes the answer stroke by stroke: wait for it
+      try { if (ctx.reveal) { demo = ctx.reveal(); shown = true; } } catch (e) { console.error(e); }
       q.reveals++;
       const again = q.reveals <= 2;
       saveRun(again ? i : i + 1, again ? { i, attempts, reveals: q.reveals } : null);
       await say([shown ? S.growShow : null, snd, current.after]);
+      await Promise.resolve(demo).catch(() => {});
       await wait(again ? 900 : 500);
       if (!body.isConnected || location.hash !== here) return;
       if (again) {
@@ -597,6 +604,8 @@ async function screenPlay(levelId, stageId, opts = {}) {
       if (explainHearts && i === 0) { say([S.challengeIntro, ...current._ask]); return; }
       if (explainGrowth && i === 0) { say([S.growIntro, ...current._ask]); return; }
       if (run && i === startAt) { say([S.growResume, pre, ...current._ask]); return; }
+      // 听写 is explained before the word, so the word is the last thing he hears
+      if (current.type === 'writeWord' && !wroteBefore) { wroteBefore = true; say([pre, S.wwGuide, ...current._ask]); return; }
       if (current._redo && !items[i - 1]?._redo) { say([S.redo, ...current._ask]); return; }
       const prev = items[i - 1];
       const guide = kid && (i === 0 || prev.type !== current.type || (current.type === 'clock' && prev.mode !== current.mode))
@@ -654,12 +663,14 @@ async function screenPlay(levelId, stageId, opts = {}) {
   else show(startAt);
 }
 
+let wroteBefore = false;      // 听写 explained since the app was opened
+
 // Everything an item might say, so its clips are fetched before they're needed.
 function itemTexts(it) {
   const opts = (it.options || []).map(o => (typeof o === 'string' ? o : o.say || o.text));
   // the new play types' own lines (js/items/play.js): bridge planks, homework lines to correct, words to make
   const parts = [...(it.steps || []), ...(it.lines || []).filter(l => typeof l === 'object'), ...(it.blocks || [])].flatMap(p => [p.say, p.after, p.hint, p.ask]);
-  return [it.say, it.after, it.hint, it.text, it.heard, ...(it.build || []), it.prompt?.picSay, it.read, it.sound && `♪${it.sound}`, ...(it.strokes || []), ...(it.pieces || []), ...opts, ...parts, ...(it.words || []), ...PRAISE, ...FIXED];
+  return [it.say, it.after, it.hint, it.text, it.heard, ...(it.build || []), it.prompt?.picSay, it.read, it.sound && `♪${it.sound}`, ...(it.strokes || []), ...(it.pieces || []), ...opts, ...parts, ...(it.words || []), ...Object.values(it.tips || {}), ...PRAISE, ...FIXED];
 }
 
 // How many wrong tries a question gets in challenge mode before its answer is shown. A choice never gets
@@ -673,12 +684,13 @@ function triesFor(it, growth = false) {
   if (it.type === 'oddWord') return 3;
   if (it.type === 'choice') return growth ? Math.min(2, it.options.length - 1) : Math.max(1, Math.min(2, it.options.length - 2));
   if (it.type === 'teacher') return 4;
-  if (['letterHunt', 'dictation', 'pointRead', 'order', 'four', 'mine', 'create'].includes(it.type)) return 3;
+  if (['letterHunt', 'dictation', 'writeWord', 'pointRead', 'order', 'four', 'mine', 'create'].includes(it.type)) return 3;
   return 2;
 }
 
 function showReward(level, stageIdx, stars, chest, fresh, earned, replay, achieved = [], pack = {}, grown = null) {
   const next = level.stages[stageIdx + 1];
+  const signs = signsOf(level.stages[stageIdx].items.filter(it => it.type === 'writeWord').map(it => it.word));
   const practice = ['practice', 'challenge', 'growth'].includes(level.rewardPolicy);
   app.innerHTML = '';
   const kind = chest.kind === 'wood' ? 'chest' : `chest_${chest.kind}`;
@@ -713,8 +725,14 @@ function showReward(level, stageIdx, stars, chest, fresh, earned, replay, achiev
       grown?.bricks.length ? h('div.reward-bricks',
         h('div.rbk-row', grown.bricks.map((b, k) => b ? brickEl(b.s, b.c, k) : null)),
         grown.fixed ? h('div.rbk-cap', spriteEl('check'), `金砖 ${grown.fixed} 块：你改正的地方`) : null) : null,
+      // 听写: the words he wrote right, in his own hand, on wooden signs
+      signs.length ? h('div.reward-signs', signs.map(cells => h('div.sign', cells.map(c => inkEl(c, signs.length > 6 ? 38 : 46, { color: '#2a1a0c' }))))) : null,
       h('div.reward-sub', `这一关一共得到 ${earned.length + chest.blocks.length + achieved.length + Object.values(pack).reduce((a, n) => a + n, 0)} 个方块`),
       btns)));
+  // many rewards at once (signs, achievements, gold blocks): shrink the panel rather than cut it off
+  const panel = blocks.closest('.reward');
+  const fitReward = () => { panel.style.zoom = ''; const k = (appHeight() - 16) / panel.offsetHeight; if (k < 1) panel.style.zoom = Math.floor(k * 100) / 100; };
+  fitReward();
   const lines = [stageDone(stars)];
   if (grown?.fixed) lines.push(grown.fixed <= 12 ? fixedSummary(grown.fixed) : FIXED[1]);
   if (replay) lines.push(S.replayChest);
@@ -736,6 +754,7 @@ function showReward(level, stageIdx, stars, chest, fresh, earned, replay, achiev
         h(`div.inv-slot.r${rar}`, iconEl(b), fresh[i] ? h('span.new-tag', '新') : null),
         h('div.rb-name', { style: { color: RARITY[rar].color } }, BLOCKS[b].name)));
     });
+    fitReward();
     btns.style.visibility = '';
     if (achieved.length) {
       setTimeout(() => {
@@ -768,12 +787,12 @@ async function screenExplore() {
 // Paper practice has no automatic grading or block rewards: the child and parent check the writing.
 async function screenPaper(levelId) {
   const level = await loadLevel(levelId);
-  const stage = level.stages.find(s => s.id === level.paperStage);
-  if (!stage) throw new Error('这个冒险还没有纸上听写。');
+  const items = level.stages.filter(s => [level.paperStage].flat().includes(s.id)).flatMap(s => s.items).filter(it => ['dictation', 'writeWord'].includes(it.type));
+  if (!items.length) throw new Error('这个冒险还没有纸上听写。');
   const body = h('div.mc-panel.paper-practice');
   app.append(h('div.screen',
     topBar(backBtn(`#/level/${levelId}`), h('div.plate', spriteEl('book'), '纸上听写'), ''), body));
-  mountPaper(body, stage.items, { profile: level.audioProfile });
+  mountPaper(body, items, { profile: level.audioProfile });
 }
 
 // ---------- collection book ----------
@@ -818,13 +837,14 @@ async function screenParent() {
     }
     box.append(h('div.mc-panel.p-level',
       h('h2', `${meta.subject} · ${lv.title}`),
-      h('div.p-note', lv.note || ''),
+      h('div.p-note', lv.parentNote || lv.note || ''),
       lv.rewardPolicy === 'practice' ? h('div.p-note', '练习完成并订正即可获得三星；首次答对情况仅供复习参考，重练不减少奖励。') : null,
       lv.rewardPolicy === 'growth' ? h('div.p-note', '成长模式：不扣心、不会失败。答错时方块裂开，先给提示，提示不够就显示答案，再让他自己重做一遍；自己改对的题变成金砖。每答一题自动保存，退出后回来接着做，不会从头再来。做完即三星；“一次答对”是第一次就对的题数，“改正”是错了以后自己改对的题数。') : null,
       lv.rewardPolicy === 'challenge' ? h('div.p-note', '挑战模式：每关 5 颗心，答错一次少一颗，心用完本关失败；每题最多两次机会，错了会显示答案并在最后重考；星星和宝箱按一次答对率（90% 三星、70% 两星）。') : null,
       rows,
       h('button.mc-btn.small', { onclick: () => { if (confirm('清空这个任务的进度？')) { store.resetLevel(lv.id); route(); } } }, '重置这个任务')));
   }
+  box.append(writingReport());
   box.append(await listenReport());
   box.append(h('div.mc-panel',
     h('h2', '方块'),
@@ -838,6 +858,29 @@ async function screenParent() {
       h('button.mc-btn.small', { onclick: () => go('#/level/demo-growth') }, '新玩法试玩'),
       h('button.mc-btn.small.danger', { onclick: () => { if (confirm('清空所有进度、方块和建造？不能恢复。')) { store.resetAll(); route(); } } }, '清空全部数据'))));
   app.append(h('div.screen', topBar(backBtn('#/'), h('div.plate', '家长页面'), ''), box));
+}
+
+// 听写本 for the parent: what he wrote and how it was read, newest first
+function writingReport() {
+  const list = writings().reverse();
+  const byDay = {};
+  for (const w of list.slice(0, 80)) (byDay[new Date(w.at).toLocaleDateString('zh-CN')] ||= []).push(w);
+  const panel = h('div.mc-panel.p-level',
+    h('h2', '听写本'),
+    h('div.p-note', '他每次点“写好了”时写下的字，和程序的判断。写对：直接通过；少一笔、多一笔、像别的字：提示他自己改；拿不准的字不算错，把标准字放在旁边让他自己对照（“自己对照：一样”的，请您再看一眼）。笔迹只存在这台 iPad 上，最多留最近 240 次。'),
+    list.length ? null : h('div.p-note', '还没有听写记录。'),
+    Object.entries(byDay).map(([day, ws]) => h('div', h('div.p-head', day), h('div.p-inks', ws.map(w =>
+      h('div.p-ink', h('div.p-ink-row', w.cells.map(c => h(`div.p-ink-cell.v-${c.v}`, inkEl(unpack(c.s), 64), h('div.p-ink-note', `${c.c} ${verdictNote(c)}`)))), h('div.p-stat', w.w)))))));
+  if (list.length) {
+    const out = h('textarea.p-copy', { readonly: 'readonly', hidden: true });
+    const copy = h('button.mc-btn.small', { onclick: async () => {
+      const text = JSON.stringify(writings());
+      try { await navigator.clipboard.writeText(text); copy.textContent = '已复制'; } catch (e) { out.value = text; out.hidden = false; out.select(); }
+    } }, '复制笔迹数据');
+    panel.append(h('div.p-note', '觉得哪个字判得不准？点“复制笔迹数据”发给开发的人，可以照着他真实的笔迹调整。'),
+      h('div.row-btns', copy, h('button.mc-btn.small', { onclick: () => { if (confirm('清空听写本里的笔迹？关卡进度不受影响。')) { clearWritings(); route(); } } }, '清空听写本')), out);
+  }
+  return panel;
 }
 
 // 每日磨耳朵 for the parent: minutes and picture checks per day, and his 跟读 recordings (kept 14 days on this iPad)

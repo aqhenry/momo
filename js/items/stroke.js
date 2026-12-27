@@ -2,15 +2,17 @@
 // `outline: false` is 听写: nothing is shown, he writes from memory; a wrong stroke twice flashes a hint.
 import { h, promptEl } from '../ui.js';
 
-const loader = (char, done, fail) =>
+export const charLoader = (char, done, fail) =>
   fetch(`vendor/hanzi/${encodeURIComponent(char)}.json`).then(r => r.json()).then(done).catch(fail);
+
+export const GRID = `<svg class="tzg-bg" viewBox="0 0 100 100"><rect x="1" y="1" width="98" height="98"/>
+    <line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/>
+    <line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg>`;
 
 export function render(root, item, ctx) {
   const size = Math.min(320, Math.round(window.innerHeight * 0.42));
   const box = h('div.tianzige', { style: { width: size + 'px', height: size + 'px' } });
-  box.innerHTML = `<svg class="tzg-bg" viewBox="0 0 100 100"><rect x="1" y="1" width="98" height="98"/>
-    <line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/>
-    <line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg>`;
+  box.innerHTML = GRID;
   const target = h('div.tzg-writer');
   box.append(target);
 
@@ -27,7 +29,7 @@ export function render(root, item, ctx) {
     showCharacter: false, showOutline: item.outline !== false,
     strokeColor: '#222', outlineColor: '#d8d8d8', drawingColor: '#1d6fe0', highlightColor: '#5aa83a',
     drawingWidth: 28, showHintAfterMisses: 2, strokeAnimationSpeed: 1, delayBetweenStrokes: 400,
-    charDataLoader: loader,
+    charDataLoader: charLoader,
   });
 
   let misses = 0, done = 0;

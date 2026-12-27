@@ -18,7 +18,8 @@
     "math-clock",
     "demo-growth",
     "battle",
-    "yuwen-u6"
+    "yuwen-u6",
+    "yuwen-tingxie"
   ],
   "check_models": [
     "qwen/qwen3.8-omni-flash",
@@ -87,7 +88,9 @@
     "小时不识月，": "小时不<|phoneme_start|>shi2<|phoneme_end|>月，",
     "背得真好！小时不识月，呼作白玉盘。又疑瑶台镜，飞在青云端。": "背得真好！小时不<|phoneme_start|>shi2<|phoneme_end|>月，呼作白玉盘。又疑瑶台镜，飞在青云端。",
     "日积月累：唐朝诗人李白写的《古朗月行》。先听一听，再跟着读。读完点我读好了。": "日积月累：唐朝诗人李白写的《古朗月<|phoneme_start|>xing2<|phoneme_end|>》。先听一听，再跟着读。读完点我读好了。",
-    "现在不看书，大声背一背《古朗月行》！想不起来，就点方块挖开看一看。背完点我背好了。": "现在不看书，大声背一背《古朗月<|phoneme_start|>xing2<|phoneme_end|>》！想不起来，就点方块挖开看一看。背完点我背好了。"
+    "现在不看书，大声背一背《古朗月行》！想不起来，就点方块挖开看一看。背完点我背好了。": "现在不看书，大声背一背《古朗月<|phoneme_start|>xing2<|phoneme_end|>》！想不起来，就点方块挖开看一看。背完点我背好了。",
+    "《古朗月行》里，诗人小时候不认识什么？": "《古朗月<|phoneme_start|>xing2<|phoneme_end|>》里，诗人小时候不认识什么？",
+    "小时不识月，呼作白玉盘。": "小时不<|phoneme_start|>shi2<|phoneme_end|>月，呼作白玉盘。"
   },
   "english": {
     "model": "elevenlabs/eleven-v3",
