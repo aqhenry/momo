@@ -3,6 +3,9 @@
 // Local test aid, not part of the app. In the browser at the iPad's size (1194×834), on localhost:
 //   const a = await import('/test/layout_audit.js'); const r = await a.audit();          // every adventure
 //   await a.audit({ levels: ['math-u4'] })                                                  // one adventure
+//   await a.audit({ battle: true })          // in the lower panel of a boss fight, only the types that battles use
+// Dictation questions are also measured after the first key (the second set of keys) and at the tones.
+// All adventures take about 15 minutes in one tab: split the levels over a few tabs.
 // r.problems lists {key, type, what, px}; r.text is a readable summary.
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -49,6 +52,14 @@ export function measure(panel = document.querySelector('.play-panel')) {
     if (px > 2 && (!worst || px > worst.px)) worst = { what: `cut off: ${name(el)} in ${name(box)}`, px };
   }
   if (worst) out.push(worst);
+  // two things to tap lying on top of each other
+  const taps = [...body.querySelectorAll('button')].filter(b => { const cs = getComputedStyle(b); return cs.visibility !== 'hidden' && cs.pointerEvents !== 'none' && b.getBoundingClientRect().width > 2; });
+  overlap: for (let i = 0; i < taps.length; i++) for (let j = i + 1; j < taps.length; j++) {
+    if (taps[i].contains(taps[j]) || taps[j].contains(taps[i])) continue;
+    const a = taps[i].getBoundingClientRect(), b = taps[j].getBoundingClientRect();
+    const px = Math.min(Math.min(a.right, b.right) - Math.max(a.left, b.left), Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+    if (px > 4) { out.push({ what: `overlap: ${name(taps[i])} and ${name(taps[j])}`, px }); break overlap; }
+  }
   // text wider than its own fixed box
   for (const el of body.querySelectorAll('*')) {
     // (SVG text is checked by "cut off" above: an svg clips what leaves it)
@@ -74,7 +85,22 @@ export function zoomOf(panel = document.querySelector('.play-panel')) {
   return el ? Number(el.dataset.fit) : 1;
 }
 
-export async function audit({ levels, settle = 700, progress } = {}) {
+// the later screens of a question that changes while he answers
+async function* phases(it) {
+  yield '';
+  if (it.type !== 'dictation') return;
+  const press = async el => { el?.click(); await sleep(300); };
+  await press(document.querySelector('.letter-key'));
+  yield ' (second keys)';
+  await press([...document.querySelectorAll('.letter-key')].find(k => k.textContent === 'a'));
+  await press(document.querySelector('.step-go'));
+  yield ' (tones)';
+}
+
+export async function audit({ levels, settle = 700, progress, battle = false } = {}) {
+  const types = battle ? (await import('/js/battle.js')).QUIZ : null;
+  document.getElementById('audit-panel')?.remove();
+  if (battle) document.head.append(Object.assign(document.createElement('style'), { id: 'audit-panel', textContent: '.play-panel { max-height: 508px; }' }));
   const index = await fetch('levels/index.json').then(r => r.json());
   const ids = levels || index.map(l => l.id);
   const problems = [];
@@ -92,18 +118,28 @@ export async function audit({ levels, settle = 700, progress } = {}) {
       // play.items may be shuffled; each keeps its stable _key (level/stage/index)
       for (let k = 0; k < play.items.length; k++) {
         const it = play.items[k];
+        if (types && !types.has(it.type)) continue;
         play.show(k);
         await sleep(settle);
         play.stopSpeaking();
         count++;
         const type = it.type + (it.mode ? ':' + it.mode : '');
-        for (const p of measure()) problems.push({ key: it._key, type, ...p });
+        for await (const at of phases(it)) {
+          let found = measure();
+          if (found.length) {          // a background tab draws hardly any frames, and scenes fit their pictures on a frame: wait for two
+            await Promise.race([new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), sleep(6000)]);
+            await sleep(300);
+            found = measure();
+          }
+          for (const p of found) problems.push({ key: it._key + at, type, ...p });
+        }
         const z = zoomOf();
         if (z < 1) zoomed.push({ key: it._key, type, z });
       }
     }
   }
   window.__play?.stopSpeaking();
+  document.getElementById('audit-panel')?.remove();
   zoomed.sort((a, b) => a.z - b.z);
   const text = `${count} questions at ${innerWidth}×${innerHeight}, ${problems.length} problems, ${zoomed.length} shrunk to fit\n` +
     problems.map(p => `${p.key} [${p.type}] ${p.what} (${p.px}px)`).join('\n') +

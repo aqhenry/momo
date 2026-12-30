@@ -1,5 +1,16 @@
 [
   {
+    "id": "yuwen-u7",
+    "chapter": 18,
+    "subject": "语文",
+    "title": "月亮船",
+    "subtitle": "第七单元复习 · 小小的船 两件宝 · 看汉字写拼音 · 看拼音写词语",
+    "date": "2026-12-30",
+    "block": "moon_boat_block",
+    "path": "levels/yuwen-u7/level.json",
+    "audioProfile": "jqx-b"
+  },
+  {
     "id": "yuwen-tingxie",
     "chapter": 17,
     "subject": "语文",

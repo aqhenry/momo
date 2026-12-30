@@ -11,6 +11,7 @@ stroke-order demo needs them).
 """
 import json
 import pathlib
+import re
 import urllib.parse
 import urllib.request
 
@@ -32,7 +33,9 @@ ALIKE = '士干于千末未夫太犬井广严人入八己已巳由甲申旦白�
 def level_chars():
     write, trace = set(), set()
     for f in (ROOT / 'levels').glob('*/level.json'):
-        for stage in json.loads(f.read_text()).get('stages', []):
+        text = f.read_text()
+        trace |= set(re.findall(r'"stroke:(.):\d', text))            # pictures of a character with a red stroke (js/pics.js)
+        for stage in json.loads(text).get('stages', []):
             for it in stage['items']:
                 if it['type'] == 'writeWord':
                     write |= set(it['word'])

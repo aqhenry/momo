@@ -27,6 +27,7 @@ import { renderWriteWord, verdictNote } from './items/write.js';
 import { writings, unpack, inkEl, clearWritings, signsOf } from './writing.js';
 import { render as renderMathExplore } from './items/math-explore.js';
 import { renderClock } from './items/clock.js';
+import { render as renderAround } from './items/around.js';
 import { renderBridge, renderTeacher, renderCreate, renderMine } from './items/play.js';
 import { renderShadow, renderListenPick, renderOddWord } from './items/listen.js';
 import { screenListen, listenedToday, listenDoneToday, listenState, listenDots, listenPacks, packProgress, KNOW, GOAL } from './listen.js';
@@ -62,6 +63,7 @@ const ITEM_TYPES = {
   clock: renderClock,
   zicraft: renderZiCraft,
   writeWord: renderWriteWord,
+  around: renderAround,
 };
 
 const app = document.getElementById('app');
@@ -262,7 +264,8 @@ async function screenLevel(id) {
   // snake path: rows left→right, then right→left
   const layout = () => {
     const w = board.clientWidth;
-    const cols = Math.max(3, Math.min(5, Math.floor(w / 210)));
+    // a long adventure gets six in a row when they fit, so that the boss stays on the first screen
+    const cols = nodes.length > 15 && w >= 1080 ? 6 : Math.max(3, Math.min(5, Math.floor(w / 210)));
     const rowH = 200;
     const pts = nodes.map((n, i) => {
       const r = Math.floor(i / cols), c = i % cols;
@@ -608,8 +611,9 @@ async function screenPlay(levelId, stageId, opts = {}) {
       if (current.type === 'writeWord' && !wroteBefore) { wroteBefore = true; say([pre, S.wwGuide, ...current._ask]); return; }
       if (current._redo && !items[i - 1]?._redo) { say([S.redo, ...current._ask]); return; }
       const prev = items[i - 1];
-      const guide = kid && (i === 0 || prev.type !== current.type || (current.type === 'clock' && prev.mode !== current.mode))
+      const guide = kid && (i === 0 || prev.type !== current.type || (['clock', 'around'].includes(current.type) && prev.mode !== current.mode))
         ? current.type === 'dictation' ? speech.letters : current.type === 'pinyinLab' ? speech.labGuide
+          : current.type === 'around' ? (current.mode === 'shadow' ? S.arSunGuide : S.arPlaceGuide)
           : current.type === 'clock' && current.mode === 'set' ? S.clockSetGuide
           : current.type === 'clock' && current.mode === 'turn' ? S.clockTurnGuide
           : src.inputMode === 'write' && current.type === 'clock' && current.mode === 'write' ? speech.write
@@ -669,7 +673,7 @@ let wroteBefore = false;      // 听写 explained since the app was opened
 function itemTexts(it) {
   const opts = (it.options || []).map(o => (typeof o === 'string' ? o : o.say || o.text));
   // the new play types' own lines (js/items/play.js): bridge planks, homework lines to correct, words to make
-  const parts = [...(it.steps || []), ...(it.lines || []).filter(l => typeof l === 'object'), ...(it.blocks || [])].flatMap(p => [p.say, p.after, p.hint, p.ask]);
+  const parts = [...(it.steps || []), ...(it.lines || []).filter(l => typeof l === 'object'), ...(it.blocks || []), ...(it.tiles || []).filter(t => typeof t === 'object')].flatMap(p => [p.say, p.after, p.hint, p.ask]);
   return [it.say, it.after, it.hint, it.text, it.heard, ...(it.build || []), it.prompt?.picSay, it.read, it.sound && `♪${it.sound}`, ...(it.strokes || []), ...(it.pieces || []), ...opts, ...parts, ...(it.words || []), ...Object.values(it.tips || {}), ...PRAISE, ...FIXED];
 }
 
@@ -684,7 +688,7 @@ function triesFor(it, growth = false) {
   if (it.type === 'oddWord') return 3;
   if (it.type === 'choice') return growth ? Math.min(2, it.options.length - 1) : Math.max(1, Math.min(2, it.options.length - 2));
   if (it.type === 'teacher') return 4;
-  if (['letterHunt', 'dictation', 'writeWord', 'pointRead', 'order', 'four', 'mine', 'create'].includes(it.type)) return 3;
+  if (['letterHunt', 'dictation', 'writeWord', 'pointRead', 'order', 'four', 'mine', 'create', 'around'].includes(it.type)) return 3;
   return 2;
 }
 

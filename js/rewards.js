@@ -43,7 +43,7 @@ export function difficulty(item) {
   if (item.type === 'spell') return item.word.trim().split(/\s+/).length > 1 ? 3 : 2;
   if (item.type === 'stroke' || item.type === 'tapText' || item.type === 'writeWord') return 3;
   if (item.type === 'clock') return item.mode === 'set' || item.mode === 'write' ? 2 : 1;
-  if (item.type === 'blend' || item.type === 'order' || item.type === 'craft' || item.type === 'pattern' || item.type === 'zicraft') return 2;
+  if (item.type === 'blend' || item.type === 'order' || item.type === 'craft' || item.type === 'pattern' || item.type === 'zicraft' || item.type === 'around') return 2;
   if (item.type === 'calc') {
     const blanks = (item.eq.match(/□|○/g) || []).length;
     if (blanks >= 3 || item.eq.includes('○') && item.scene) return 3;          // writing a whole equation

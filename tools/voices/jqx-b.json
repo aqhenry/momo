@@ -19,7 +19,8 @@
     "demo-growth",
     "battle",
     "yuwen-u6",
-    "yuwen-tingxie"
+    "yuwen-tingxie",
+    "yuwen-u7"
   ],
   "check_models": [
     "qwen/qwen3.8-omni-flash",
@@ -90,7 +91,31 @@
     "日积月累：唐朝诗人李白写的《古朗月行》。先听一听，再跟着读。读完点我读好了。": "日积月累：唐朝诗人李白写的《古朗月<|phoneme_start|>xing2<|phoneme_end|>》。先听一听，再跟着读。读完点我读好了。",
     "现在不看书，大声背一背《古朗月行》！想不起来，就点方块挖开看一看。背完点我背好了。": "现在不看书，大声背一背《古朗月<|phoneme_start|>xing2<|phoneme_end|>》！想不起来，就点方块挖开看一看。背完点我背好了。",
     "《古朗月行》里，诗人小时候不认识什么？": "《古朗月<|phoneme_start|>xing2<|phoneme_end|>》里，诗人小时候不认识什么？",
-    "小时不识月，呼作白玉盘。": "小时不<|phoneme_start|>shi2<|phoneme_end|>月，呼作白玉盘。"
+    "小时不识月，呼作白玉盘。": "小时不<|phoneme_start|>shi2<|phoneme_end|>月，呼作白玉盘。",
+    "小小的船。弯弯的月儿小小的船，小小的船儿两头尖。我在小小的船里坐，只看见闪闪的星星蓝蓝的天。": "小小的船。弯弯的月儿小小的船，小小的船儿两头尖。我在小小的船里坐，<|phoneme_start|>zhi3<|phoneme_end|>看见闪闪的星星蓝蓝的天。",
+    "只看见的只，zhǐ。": "<|phoneme_start|>zhi3<|phoneme_end|>看见的只，zhǐ。",
+    "弯弯的月儿小小的船，小小的船儿两头尖。我在小小的船里坐，只看见闪闪的星星蓝蓝的天。": "弯弯的月儿小小的船，小小的船儿两头尖。我在小小的船里坐，<|phoneme_start|>zhi3<|phoneme_end|>看见闪闪的星星蓝蓝的天。",
+    "只看见闪闪的星星蓝蓝的天。": "<|phoneme_start|>zhi3<|phoneme_end|>看见闪闪的星星蓝蓝的天。",
+    "现在不看书，大声背一背《小小的船》！想不起来，就点方块挖开看一看。背完点我背好了。": "现在不看书，大声<|phoneme_start|>bei4<|phoneme_end|>一<|phoneme_start|>bei4<|phoneme_end|>《小小的船》！想不起来，就点方块挖开看一看。背完点我背好了。",
+    "背得真好！弯弯的月儿小小的船，小小的船儿两头尖。我在小小的船里坐，只看见闪闪的星星蓝蓝的天。": "背得真好！弯弯的月儿小小的船，小小的船儿两头尖。我在小小的船里坐，<|phoneme_start|>zhi3<|phoneme_end|>看见闪闪的星星蓝蓝的天。",
+    "太阳和影子玩捉迷藏！拖着太阳，绕着他转一圈，看看影子跑到哪里去了。": "太阳和影子玩捉迷藏！拖着太阳，绕着他<|phoneme_start|>zhuan4<|phoneme_end|>一圈，看看影子跑到哪里去了。",
+    "现在不看书，大声背一背！想不起来，就点方块挖开看一看。背完点我背好了。": "现在不看书，大声<|phoneme_start|>bei4<|phoneme_end|>一<|phoneme_start|>bei4<|phoneme_end|>！想不起来，就点方块挖开看一看。背完点我背好了。",
+    "现在不看书，大声背一背《两件宝》！想不起来，就点方块挖开看一看。背完点我背好了。": "现在不看书，大声<|phoneme_start|>bei4<|phoneme_end|>一<|phoneme_start|>bei4<|phoneme_end|>《两件宝》！想不起来，就点方块挖开看一看。背完点我背好了。",
+    "写两个字。第一个字，了，好了的了。": "写两个字。第一个字，了，好<|phoneme_start|>le5<|phoneme_end|>的<|phoneme_start|>le5<|phoneme_end|>。",
+    "了，是弯钩。才，是竖钩。": "<|phoneme_start|>le5<|phoneme_end|>，是弯钩。才，是竖钩。",
+    "了字，先写横撇，再写弯钩。": "<|phoneme_start|>le5<|phoneme_end|>字，先写横撇，再写弯钩。",
+    "种瓜得瓜，种豆得豆。前人栽树，后人乘凉。千里之行，始于足下。百尺竿头，更进一步。": "<|phoneme_start|>zhong4<|phoneme_end|>瓜<|phoneme_start|>de2<|phoneme_end|>瓜，<|phoneme_start|>zhong4<|phoneme_end|>豆<|phoneme_start|>de2<|phoneme_end|>豆。前人栽树，后人<|phoneme_start|>cheng2<|phoneme_end|>凉。千里之<|phoneme_start|>xing2<|phoneme_end|>，始于足下。百尺竿头，<|phoneme_start|>geng4<|phoneme_end|>进一步。",
+    "种瓜得瓜，下半句是什么？": "<|phoneme_start|>zhong4<|phoneme_end|>瓜<|phoneme_start|>de2<|phoneme_end|>瓜，下半句是什么？",
+    "种瓜得瓜，种豆得豆。": "<|phoneme_start|>zhong4<|phoneme_end|>瓜<|phoneme_start|>de2<|phoneme_end|>瓜，<|phoneme_start|>zhong4<|phoneme_end|>豆<|phoneme_start|>de2<|phoneme_end|>豆。",
+    "前人栽树，后人乘凉。": "前人栽树，后人<|phoneme_start|>cheng2<|phoneme_end|>凉。",
+    "千里之行，下半句是什么？": "千里之<|phoneme_start|>xing2<|phoneme_end|>，下半句是什么？",
+    "千里之行，始于足下。": "千里之<|phoneme_start|>xing2<|phoneme_end|>，始于足下。",
+    "百尺竿头，更进一步。": "百尺竿头，<|phoneme_start|>geng4<|phoneme_end|>进一步。",
+    "更进一步，就是再往前走一步。": "<|phoneme_start|>geng4<|phoneme_end|>进一步，就是再往前走一步。",
+    "现在不看书，大声背一背这四句话！想不起来，就点方块挖开看一看。背完点我背好了。": "现在不看书，大声<|phoneme_start|>bei4<|phoneme_end|>一<|phoneme_start|>bei4<|phoneme_end|>这四句话！想不起来，就点方块挖开看一看。背完点我背好了。",
+    "背得真好！种瓜得瓜，种豆得豆。前人栽树，后人乘凉。千里之行，始于足下。百尺竿头，更进一步。": "背得真好！<|phoneme_start|>zhong4<|phoneme_end|>瓜<|phoneme_start|>de2<|phoneme_end|>瓜，<|phoneme_start|>zhong4<|phoneme_end|>豆<|phoneme_start|>de2<|phoneme_end|>豆。前人栽树，后人<|phoneme_start|>cheng2<|phoneme_end|>凉。千里之<|phoneme_start|>xing2<|phoneme_end|>，始于足下。百尺竿头，<|phoneme_start|>geng4<|phoneme_end|>进一步。",
+    "按住太阳，拖着它转一转。影子到了对的地方，就点绿色的勾。": "按住太阳，拖着它<|phoneme_start|>zhuan4<|phoneme_end|>一<|phoneme_start|>zhuan4<|phoneme_end|>。影子到了对的地方，就点绿色的勾。",
+    "他的脸朝着哪一边，哪一边就是前面。": "他的脸<|phoneme_start|>chao2<|phoneme_end|>着哪一边，哪一边就是前面。"
   },
   "english": {
     "model": "elevenlabs/eleven-v3",

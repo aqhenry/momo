@@ -35,6 +35,21 @@ export function split(syl) {
   return { initial: ini, final: syl.slice(ini.length) };
 }
 
+// What went wrong in a written syllable, for a hint that names the trap (js/phrases.js S[…]). n/l, 平翘舌 and 前后鼻音
+// are the pairs southern children mix up most.
+const FLAT = [['z', 'zh'], ['c', 'ch'], ['s', 'sh']];
+export function pinyinSlip(got, want) {
+  const a = split(stripTone(got)), b = split(stripTone(want));
+  if (a.initial !== b.initial) {
+    const both = [a.initial, b.initial];
+    if (both.includes('n') && both.includes('l')) return 'pySlipNL';
+    if (FLAT.some(p => p.every(x => both.includes(x)))) return 'pySlipFlat';
+    return 'pySlipInitial';
+  }
+  if (a.final !== b.final) return a.final.replace(/ng$/, 'n') === b.final.replace(/ng$/, 'n') ? 'pySlipNasal' : 'pySlipFinal';
+  return 'pySlipTone';
+}
+
 // Join spoken components, preserving tones while applying the j/q/x + ü spelling rule.
 // This is separate from split(), which existing exercises use for written letter tiles.
 export function joinSounds(parts) {

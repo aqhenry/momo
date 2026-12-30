@@ -191,6 +191,15 @@ export const BLOCKS = {
   mailbox_block:    { name: '信箱方块', rarity: 2, set: 'sign' },
   gold_pen_block:   { name: '金笔方块', rarity: 3, obtain: 'achieve', glow: true },
   town_gate_block:  { name: '小镇牌坊', rarity: 3, obtain: 'achieve' },
+  // 月亮船 (第七单元复习)
+  paper_boat_block: { name: '纸船方块', rarity: 1, set: 'moonboat' },
+  night_cloud_block: { name: '夜云方块', rarity: 1, set: 'moonboat' },
+  star_glass:       { name: '星星玻璃', rarity: 2, set: 'moonboat', glow: true },
+  telescope_block:  { name: '望远镜方块', rarity: 2, set: 'moonboat' },
+  moon_boat_block:  { name: '月亮船方块', rarity: 3, obtain: 'achieve', glow: true },
+  two_treasures_block: { name: '两件宝方块', rarity: 3, obtain: 'achieve' },
+  compass_rose_block: { name: '罗盘方块', rarity: 3, obtain: 'achieve' },
+  galaxy_block:     { name: '银河方块', rarity: 4, obtain: 'achieve', glow: true },
   // daily dungeon check-in streaks (js/battle.js)
   campfire_block:   { name: '篝火方块', rarity: 2, obtain: 'achieve', glow: true },
   lantern_block:    { name: '灯笼方块', rarity: 3, obtain: 'achieve', glow: true },
@@ -217,6 +226,7 @@ export const BLOCKS = {
   trophy_clock:     { name: '钟楼旗帜', rarity: 3, obtain: 'achieve' },
   trophy_hanzi:     { name: '工坊旗帜', rarity: 3, obtain: 'achieve' },
   trophy_sign:      { name: '小镇旗帜', rarity: 3, obtain: 'achieve' },
+  trophy_moonboat:  { name: '月亮船旗帜', rarity: 3, obtain: 'achieve' },
 };
 
 // blocks of a rarity that can drop in an adventure using `set` (base blocks always can)
@@ -250,6 +260,7 @@ function bannerOf(px, bg, fg, emblem) {
     hive: (x, y) => y >= 3 && y <= 11 && Math.abs(x - 7.5) < 4.5 - Math.abs(y - 8) * 0.45 && y % 2 === 1,
     clock: (x, y) => Math.abs(Math.hypot(x - 7.5, y - 7) - 3.6) < 0.7 || (x === 7 && y >= 4 && y <= 7) || (y === 7 && x >= 7 && x <= 9),
     tian: (x, y) => x >= 4 && x <= 10 && y >= 3 && y <= 9 && (x === 4 || x === 10 || y === 3 || y === 9 || x === 7 || y === 6),
+    crescent: (x, y) => Math.hypot(x - 7.5, y - 6.5) < 4.3 && Math.hypot(x - 7.5, y - 3.8) > 4,
     pen: (x, y) => (Math.abs(x + y - 14) <= 1 && x >= 5 && x <= 11 && y >= 3) || (x === 4 && y === 10),
   }[emblem];
   const rgb = [1, 3, 5].map(i => parseInt(bg.slice(i, i + 2), 16));
@@ -824,6 +835,58 @@ Object.assign(PAINT, {
   trophy_clock: px => bannerOf(px, '#2a5aa0', '#ffd23a', 'clock'),
   trophy_hanzi: px => bannerOf(px, '#c8282a', '#ffd23a', 'tian'),
   trophy_sign: px => bannerOf(px, '#2f7a4a', '#ffe9a8', 'pen'),
+  trophy_moonboat: px => bannerOf(px, '#28327a', '#ffd84a', 'crescent'),
+  paper_boat_block: (px, r) => each((x, y) => {
+    // a folded paper boat on blue water
+    const c = Math.abs(x - 7.5), hull = y >= 8 && y <= 11 && c <= 6.5 - (y - 8), sail = y >= 3 && y < 8 && c <= (y - 2.5) * 0.75;
+    const fold = (hull && y === 8) || (sail && Math.abs(x - 7.5) < 0.6);
+    const wave = y > 11 && (x + y * 2) % 5 < 2;
+    px(x, y, fold ? '#c9d2dc' : hull ? (x > 7 ? '#e6ebf2' : '#ffffff') : sail ? (x > 7 ? '#dfe6ee' : '#f8fafc') : wave ? '#9ad8f4' : y > 10 ? '#3a90d0' : shade([92, 176, 226], edgeK(x, y) * (0.95 + r() * 0.08)));
+  }),
+  night_cloud_block: (px, r) => each((x, y) => {
+    const puff = [[4, 9, 3], [8, 7, 3.6], [11.5, 9.5, 2.8]].some(([a, b, d]) => Math.hypot(x - a, y - b) < d) || (y >= 9 && y <= 11 && x >= 3 && x <= 12);
+    const under = puff && y >= 11;
+    px(x, y, under ? '#7a86b8' : puff ? shade([196, 206, 236], 1.08 - (y - 4) * 0.025 + r() * 0.03) : r() > 0.95 ? '#fff2b0' : shade([44, 54, 112], edgeK(x, y) * (0.92 + r() * 0.1)));
+  }),
+  star_glass: (px, r) => each((x, y) => {
+    const frame = x === 0 || y === 0 || x === 15 || y === 15, star = inStar(x + 0.5, y + 0.5, 8, 8.4, 5.6);
+    px(x, y, frame ? '#dfe8ff' : star ? (x + y < 14 ? '#fff6b8' : '#ffd84a') : (x - y + 16) % 7 === 0 ? '#8fa8f0' : shade([88, 112, 206], 0.95 + r() * 0.08));
+  }),
+  telescope_block: (px, r) => each((x, y) => {
+    // a brass telescope pointing up at a star
+    const d = x + y - 15, along = x - y, tube = Math.abs(d) <= (along > 2 ? 2 : 1) && x >= 3 && x <= 12 && y >= 3 && y <= 12;
+    const ring = tube && (along === 2 || along === 3 || along === -5), glass = tube && along >= 8;
+    const leg = y > 10 && ((x === 7 && y > 9) || x === 6 - (y - 11) || x === 8 + (y - 11));
+    const star = (x === 13 && y >= 1 && y <= 3) || (y === 2 && x >= 12 && x <= 14);
+    px(x, y, star ? '#fff2a0' : glass ? '#bfe8ff' : ring ? '#8a5a18' : tube ? shade([222, 166, 62], d < 0 ? 1.15 : d > 0 ? 0.8 : 1) : leg ? '#7a5230' : shade([38, 46, 98], edgeK(x, y) * (0.9 + r() * 0.14)));
+  }),
+  moon_boat_block: (px, r) => each((x, y) => {
+    // the crescent moon as a boat on a starry sky
+    const moon = Math.hypot(x - 7.5, y - 7) < 6.2 && Math.hypot(x - 7.5, y - 3.6) > 5.8;
+    const star = [[3, 2], [12, 3], [8, 4]].some(([a, b]) => Math.abs(x - a) + Math.abs(y - b) <= (a === 8 ? 1 : 0));
+    px(x, y, moon ? (y > 11 ? '#e8b020' : x < 7 ? '#fff0a0' : '#ffd84a') : star ? '#ffffff' : y > 13 ? '#3a4a9a' : shade([30, 36, 92], edgeK(x, y) * (0.95 + r() * 0.1)));
+  }),
+  two_treasures_block: (px, r) => each((x, y) => {
+    // 双手和大脑: a brain above two hands
+    const brain = Math.hypot((x - 7.5) / 1.35, y - 4.5) < 3.2, groove = brain && (x === 7 || (y === 4 && (x === 4 || x === 11)) || (y === 6 && (x === 5 || x === 10)));
+    const hand = y >= 9 && y <= 13 && ((x >= 2 && x <= 6) || (x >= 9 && x <= 13)), gap = hand && y <= 10 && (x === 3 || x === 5 || x === 10 || x === 12);
+    const rim = x === 0 || y === 0 || x === 15 || y === 15;
+    px(x, y, rim ? '#c8901c' : groove ? '#c25f7c' : brain ? '#f7a6ba' : hand && !gap ? (y === 13 ? '#3f8fd8' : x === 6 || x === 13 ? '#d08c58' : '#eeb082') : shade([255, 226, 130], 0.96 + r() * 0.06));
+  }),
+  compass_rose_block: (px, r) => each((x, y) => {
+    // 东南西北: a compass rose, the point to the east (the sunrise) in red
+    const dx = x - 7.5, dy = y - 7.5, d = Math.hypot(dx, dy), ax = Math.abs(dx), ay = Math.abs(dy);
+    const long = Math.min(ax, ay) < 1.9 - Math.max(ax, ay) * 0.27 && d < 6.6, mid = Math.abs(ax - ay) < 0.7 && d < 3.8;
+    const ring = d >= 6.4 && d < 7.4;
+    px(x, y, long ? (ax > ay && dx > 0 ? '#e0403a' : (dx > 0) === (dy > 0) ? '#2a5aa0' : '#4a86d8') : mid ? '#c8a050' : ring ? '#a8803a' : d < 6.4 ? shade([248, 238, 212], 0.97 + r() * 0.05) : shade([122, 82, 44], edgeK(x, y) * (0.9 + r() * 0.12)));
+  }),
+  galaxy_block: (px, r) => each((x, y) => {
+    // a spiral of stars
+    const dx = x - 7.5, dy = y - 7.5, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+    const arm = Math.abs((((a * 2 + d * 0.95) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) < 1.05 && d < 7.6;
+    const k = r();
+    px(x, y, d < 1.6 ? '#fffbe0' : d < 2.6 ? '#ffe28a' : arm ? (k > 0.82 ? '#ffffff' : d < 5 ? '#c89aff' : '#7aa8ff') : k > 0.95 ? '#ffffff' : shade([34, 20, 74], 0.85 + k * 0.4));
+  }),
   signboard_block: (px, r) => each((x, y) => {
     const board = x >= 1 && x <= 14 && y >= 2 && y <= 10, rim = board && (x === 1 || x === 14 || y === 2 || y === 10), post = y > 10 && (x === 7 || x === 8);
     const ink = board && !rim && ((y === 5 && x >= 4 && x <= 11) || (y === 7 && x >= 4 && x <= 8));

@@ -1361,6 +1361,77 @@ def flag():
     return p.finish()
 
 
+@pic
+def kid_back():
+    # the boy seen from behind, with his schoolbag (前后左右: his left is the left of the picture)
+    p = Pic()
+    p.rect((12, 23, 14, 28), '#4a5a8a'); p.rect((17, 23, 19, 28), '#4a5a8a')      # legs
+    p.rect((11, 28, 14, 30), '#e0503a'); p.rect((17, 28, 20, 30), '#e0503a')      # shoes
+    p.layer(lambda d, c: d.rounded_rectangle((9, 13, 22, 24), radius=3, fill=c), '#3f9ae0')   # jumper
+    p.rect((7, 15, 9, 21), '#3f9ae0'); p.rect((22, 15, 24, 21), '#3f9ae0')        # arms
+    p.rect((7, 21, 9, 23), '#f6c9a0'); p.rect((22, 21, 24, 23), '#f6c9a0')        # hands
+    p.layer(lambda d, c: d.rounded_rectangle((11, 13, 20, 22), radius=2, fill=c), '#f0902a')  # schoolbag
+    p.rect((13, 17, 18, 20), '#ffc05a')
+    p.rect((15, 17, 16, 18), '#8a4a1a', bevel=False)
+    p.rect((7, 6, 8, 10), '#f6c9a0'); p.rect((23, 6, 24, 10), '#f6c9a0')          # ears
+    p.rect((14, 11, 17, 13), '#f0b88c', bevel=False)                               # neck
+    p.layer(lambda d, c: d.rounded_rectangle((8, 1, 23, 12), radius=5, fill=c), '#3a2a22')    # hair
+    p.px([(15, 3), (16, 4), (15, 5)], '#5a4436')
+    return p.finish()
+
+
+@pic
+def moon_boat():
+    # 弯弯的月儿小小的船: a crescent moon as a boat, the boy sitting in it, two stars
+    p = Pic()
+    p.layer(lambda d, c: d.pieslice((2, 3, 29, 30), 0, 180, fill=c), '#ffd23f')
+    hole = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
+    ImageDraw.Draw(hole).ellipse((4, -3, 27, 21), fill=(255, 255, 255, 255))
+    px, ph = p.img.load(), hole.load()
+    for y in range(SIZE):
+        for x in range(SIZE):
+            if ph[x, y][3]:
+                px[x, y] = (0, 0, 0, 0)
+    p.px([(8, 23), (12, 26), (21, 26), (24, 22)], '#fff2b0')
+    p.layer(lambda d, c: d.rounded_rectangle((12, 14, 19, 22), radius=2, fill=c), '#3f9ae0')
+    p.ellipse((11, 6, 20, 15), '#f8d2ae')
+    p.layer(lambda d, c: d.pieslice((10, 4, 21, 15), 180, 360, fill=c), '#3a2a22')
+    p.px([(13, 11), (18, 11)], '#2a1d18'); p.px([(15, 13), (16, 13)], '#c04050')
+    for cx, cy in ((5, 5), (27, 4)):
+        p.px([(cx, cy), (cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)], '#ffe98a')
+    return p.finish()
+
+
+@pic
+def hands():
+    # 双手: two open hands
+    p = Pic()
+    for x0, flip in ((1, False), (17, True)):
+        f = lambda x: x0 + (13 - x if flip else x)
+        box = lambda a, b, c, d: (min(f(a), f(c)), b, max(f(a), f(c)), d)
+        for k, top in ((0, 9), (3, 6), (6, 5), (9, 7)):
+            p.layer(lambda d, c, k=k, top=top: d.rounded_rectangle(box(k + 1, top, k + 2, 17), radius=1, fill=c), '#f6c9a0')
+        p.layer(lambda d, c: d.rounded_rectangle(box(1, 14, 11, 24), radius=2, fill=c), '#f6c9a0')
+        p.poly([(f(11), 16), (f(13), 13), (f(13), 17), (f(10), 21)], '#f6c9a0')
+        p.rect(box(3, 24, 9, 28), '#3f9ae0')
+        p.line([(f(3), 18), (f(8), 19)], '#d89a70')
+    return p.finish()
+
+
+@pic
+def brain():
+    # 大脑: a friendly brain with a spark
+    p = Pic()
+    for box in ((3, 9, 16, 22), (15, 9, 28, 22), (7, 5, 18, 16), (14, 5, 25, 16), (6, 15, 16, 25), (15, 15, 25, 25)):
+        p.ellipse(box, '#f29ab0')
+    p.line([(15, 6), (16, 12), (15, 18), (16, 24)], '#c25f7c')
+    for pts in ([(7, 13), (10, 12), (11, 15)], [(6, 19), (9, 18), (11, 20)], [(24, 13), (21, 12), (20, 15)], [(25, 19), (22, 18), (20, 20)], [(11, 8), (13, 10)], [(20, 8), (18, 10)]):
+        p.line(pts, '#c25f7c')
+    p.rect((14, 25, 17, 29), '#e07c96')
+    p.poly([(27, 1), (24, 6), (27, 6), (25, 10), (31, 4), (28, 4), (30, 1)], '#ffd23a')
+    return p.finish()
+
+
 def main():
     names = sys.argv[1:] or [n for n in DRAW if not (ART / f'{n}.png').exists()]
     for n in names:
